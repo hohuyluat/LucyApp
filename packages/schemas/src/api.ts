@@ -1,0 +1,75 @@
+import { z } from "zod";
+
+export const ERROR_CODES = {
+  UNAUTHENTICATED: 401,
+  FORBIDDEN: 403,
+  NOT_FOUND: 404,
+  VALIDATION: 422,
+  RATE_LIMITED: 429,
+  INSUFFICIENT_FUNDS: 409,
+  LEVEL_TOO_LOW: 409,
+  ALREADY_OWNED: 409,
+  INVENTORY_FULL: 409,
+  NO_CONTENT: 409,
+  FEATURE_DISABLED: 403,
+  CONFLICT: 409,
+  /** Máy chủ chạy nhưng chưa nối được cơ sở dữ liệu */
+  UNAVAILABLE: 503,
+} as const;
+export type ErrorCode = keyof typeof ERROR_CODES;
+
+export const RegisterBody = z.object({
+  email: z.string().email().max(200),
+  password: z.string().min(8).max(200),
+  display_name: z.string().trim().min(2).max(20),
+  accept_terms: z.literal(true),
+  toeic_target: z.union([z.literal(500), z.literal(750), z.literal(850)]).optional(),
+  invite_code: z.string().max(40).optional(),
+  turnstile_token: z.string().max(2048).optional(),
+});
+export const ForgotBody = z.object({ email: z.string().email().max(200), turnstile_token: z.string().max(2048).optional() });
+export const ResetBody = z.object({ token: z.string().min(20).max(200), password: z.string().min(8).max(200) });
+export const DeleteAccountBody = z.object({ password: z.string().min(1).max(200) });
+export const ConsentBody = z.object({ terms_version: z.string().min(1).max(20) });
+export const ContentReportBody = z.object({
+  word_id: z.string().min(1).max(40),
+  kind: z.enum(["WRONG_MEANING", "WRONG_AUDIO", "BAD_VIDEO", "TYPO", "OTHER"]),
+  note: z.string().trim().max(200).optional(),
+});
+export const FeedbackBody = z.object({
+  score: z.number().int().min(1).max(5),
+  comment: z.string().trim().max(500).optional(),
+  lesson_id: z.string().max(20).optional(),
+  milestone: z.union([z.literal(3), z.literal(10)]),
+});
+export const LoginBody = z.object({ email: z.string().email(), password: z.string().min(1) });
+
+export const StartLessonBody = z.object({ zone: z.string().optional() });
+
+export const SubmitStageBody = z.object({
+  session_id: z.string().min(1),
+  stage_idx: z.number().int().min(0).max(2),
+  attempt_id: z.string().min(1).max(100),
+  answers: z.array(z.object({ qid: z.string(), value: z.string().max(500), ms: z.number().int().min(0).max(600000).optional() })).max(50),
+});
+export const ClaimChestBody = z.object({ session_id: z.string().min(1) });
+
+export const PurchaseBody = z.object({
+  sku: z.string().min(1),
+  qty: z.number().int().min(1).max(10).default(1),
+  idempotency_key: z.string().min(8).max(100),
+});
+export const EquipBody = z.object({ sku: z.string().min(1) });
+
+/** Gói câu hỏi: EASY = bài độ khó 1–2, MEDIUM = 3, HARD = 4–5, MIX = theo level như bài học. */
+export const ARCADE_PACKS = ["EASY", "MEDIUM", "HARD", "MIX"] as const;
+export const ArcadeStartBody = z.object({
+  game: z.enum(["MONSTER", "RUNNER"]),
+  difficulty: z.enum(ARCADE_PACKS).default("MIX"),
+  /** "ALL" hoặc mã vùng (chủ đề) đã mở khóa */
+  zone: z.string().min(1).max(40).default("ALL"),
+});
+export const ArcadeFinishBody = z.object({
+  run_id: z.string().min(1).max(40),
+  answers: z.array(z.object({ rid: z.string().max(60), value: z.string().max(100), ms: z.number().int().min(0).max(600_000).optional(), hope: z.boolean().optional() })).max(50),
+});

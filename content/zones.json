@@ -1,0 +1,4 @@
+{
+  "_comment": "Danh sách vùng nội dung. Phải khớp app_config.zones (US-0.7). Mỗi vùng cần ≥ 45 từ (3 bài) để đủ đa dạng.",
+  "zones": ["OFFICE", "LOGISTICS", "AIRPORT", "HOTEL", "RESTAURANT", "FINANCE", "MEETING", "TRAVEL"]
+}

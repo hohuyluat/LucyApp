@@ -1,0 +1,16 @@
+# MongoDB replica set một node (cần cho multi-document transaction) — US-0.2
+services:
+  mongo:
+    image: mongo:7
+    command: ["--replSet", "rs0", "--bind_ip_all", "--port", "27027"]
+    ports: ["27027:27027"]
+    healthcheck:
+      test: >
+        mongosh --quiet --port 27027 --eval
+        "try { rs.status().ok } catch (e) { rs.initiate({_id:'rs0',members:[{_id:0,host:'localhost:27027'}]}).ok }"
+      interval: 3s
+      timeout: 10s
+      retries: 20
+    volumes: ["mongo-data:/data/db"]
+volumes:
+  mongo-data:

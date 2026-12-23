@@ -1,0 +1,19 @@
+{
+  "_doc": "US-0.11 / DEC-17 / NFR-02: sản phẩm không dùng AI (kể cả lúc dựng nội dung). Sửa danh sách này khi cần chặn thêm.",
+  "packages": [
+    "openai", "@anthropic-ai/sdk", "@anthropic-ai/bedrock-sdk", "@anthropic-ai/vertex-sdk", "@google/generative-ai", "@google/genai",
+    "@google-cloud/aiplatform", "@google-cloud/vertexai", "@google-cloud/text-to-speech", "@azure/openai", "microsoft-cognitiveservices-speech-sdk",
+    "@elevenlabs/elevenlabs-js", "elevenlabs", "replicate", "cohere-ai", "@mistralai/mistralai", "groq-sdk", "@huggingface/inference",
+    "@aws-sdk/client-bedrock-runtime", "@aws-sdk/client-polly", "langchain", "@langchain/core", "@langchain/openai", "ai", "@ai-sdk/openai",
+    "@ai-sdk/anthropic", "@ai-sdk/google", "llamaindex", "together-ai", "@perplexity-ai/perplexity_ai"
+  ],
+  "hostnames": [
+    "api.openai.com", "api.anthropic.com", "generativelanguage.googleapis.com", "aiplatform.googleapis.com", "texttospeech.googleapis.com",
+    "api.elevenlabs.io", "api.replicate.com", "api.cohere.ai", "api.cohere.com", "api.mistral.ai", "api.groq.com", "api-inference.huggingface.co",
+    "api.together.xyz", "api.perplexity.ai", "bedrock-runtime.", "openai.azure.com", "cognitiveservices.azure.com", "api.deepseek.com", "api.x.ai"
+  ],
+  "env_names": [
+    "OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GEMINI_API_KEY", "GOOGLE_API_KEY", "ELEVENLABS_API_KEY", "REPLICATE_API_TOKEN", "COHERE_API_KEY",
+    "MISTRAL_API_KEY", "GROQ_API_KEY", "AZURE_OPENAI_API_KEY", "AZURE_SPEECH_KEY", "HUGGINGFACE_API_KEY", "TOGETHER_API_KEY"
+  ]
+}

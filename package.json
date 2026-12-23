@@ -1,0 +1,34 @@
+{
+  "name": "lucyapp",
+  "private": true,
+  "packageManager": "pnpm@10.34.4",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "pnpm --filter web dev",
+    "play": "node scripts/dev.mjs",
+    "play:prod": "node scripts/dev.mjs --prod",
+    "build": "pnpm --filter web build",
+    "lint": "pnpm -r --if-present lint && node scripts/guard/no-ai.mjs && node scripts/guard/secrets.mjs",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm -r --if-present test && node --test scripts/guard/no-ai.test.mjs scripts/guard/secrets.test.mjs",
+    "guard:no-ai": "node scripts/guard/no-ai.mjs",
+    "db:up": "docker compose up -d --wait mongo",
+    "db:init": "pnpm --filter web db:init",
+    "db:seed": "pnpm --filter web db:seed",
+    "backup": "bash scripts/ops/backup.sh",
+    "restore:drill": "bash scripts/ops/restore-drill.sh",
+    "content": "pnpm --filter web content",
+    "db:bootstrap": "pnpm --filter web db:bootstrap",
+    "pack:windows": "pnpm --filter web pack:windows"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "postcss": ">=8.5.23"
+    }
+  }
+}

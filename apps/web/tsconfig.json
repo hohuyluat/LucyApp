@@ -1,0 +1,38 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "jsx": "preserve",
+    "allowJs": false,
+    "noEmit": true,
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ]
+    }
+  },
+  "include": [
+    ".next-verify/types/**/*.ts",
+    ".next-win/types/**/*.ts",
+    ".next/types/**/*.ts",
+    "next-env.d.ts",
+    "scripts",
+    "src",
+    "test",
+    "vitest.config.ts",
+    ".next-chk/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}

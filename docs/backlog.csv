@@ -1,0 +1,111 @@
+﻿ID,Epic,Tiêu đề,Ưu tiên,Điểm,Phase,Phụ thuộc,Truy vết,Số AC,File
+US-0.1,EPIC-00,Khởi tạo monorepo Next.js + TypeScript + Tailwind,P0,3,Phase 1,,"FR-14, §1",4,stories/EPIC-00-foundation.md
+US-0.2,EPIC-00,MongoDB Atlas + môi trường dev có transaction,P0,3,Phase 1,US-0.1,"NFR-03, G-24",4,stories/EPIC-00-foundation.md
+US-0.3,EPIC-00,CI/CD và môi trường staging/production,P0,3,Phase 1,US-0.1,"§10, §11, G-26",4,stories/EPIC-00-foundation.md
+US-0.4,EPIC-00,Khung package `game-engine` và `schemas`,P0,2,Phase 1,US-0.1,"DEC-08, FR-04",3,stories/EPIC-00-foundation.md
+US-0.6,EPIC-00,"Nền tảng bảo mật: header/CSP, rate-limit, quản lý secret",P0,3,Phase 1,US-0.1,"NFR-05, §7",4,stories/EPIC-00-foundation.md
+US-0.7,EPIC-00,`app_config` và feature flag,P0,3,Phase 1,"US-0.2, US-0.4",DEC-05,5,stories/EPIC-00-foundation.md
+US-0.11,EPIC-00,"Rào chắn ""không dùng AI""",P0,2,Phase 1,US-0.3,"DEC-17, NFR-02",4,stories/EPIC-00-foundation.md
+US-1.1,EPIC-01,Đăng ký bằng Email/Mật khẩu,P0,3,Phase 1,"US-0.2, US-0.6, US-1.12","FR-01, NFR-05",5,stories/EPIC-01-auth-onboarding-profile.md
+US-1.3,EPIC-01,"Đăng nhập, phiên làm việc, đăng xuất",P0,5,Phase 1,US-1.1,"FR-01, NFR-05, DEC-12",5,stories/EPIC-01-auth-onboarding-profile.md
+US-1.12,EPIC-01,Đồng ý Điều khoản & Chính sách quyền riêng tư khi đăng ký,P0,1,Phase 1,,"NFR-09, §7",2,stories/EPIC-01-auth-onboarding-profile.md
+US-2.1,EPIC-02,Schema nội dung v3 và validator ngữ nghĩa,P0,5,Phase 1,US-0.4,"TS §3, G-03, G-04",4,stories/EPIC-02-content-seeding.md
+US-2.2,EPIC-02,"Danh sách từ gốc, vùng (zone) và độ khó từ CSV",P0,3,Phase 1,US-0.1,"OQ-07, DEC-14",4,stories/EPIC-02-content-seeding.md
+US-2.3,EPIC-02,"Nhập dữ liệu từ nguồn mở (từ điển, câu ví dụ)",P0,8,Phase 1,"US-2.1, US-2.2, US-0.11","NFR-02, G-23",5,stories/EPIC-02-content-seeding.md
+US-2.4,EPIC-02,"Audio: lấy từ nguồn có giấy phép, dự phòng giọng đọc trình duyệt",P0,5,Phase 1,US-2.3,"NFR-01, NFR-02",4,stories/EPIC-02-content-seeding.md
+US-2.6,EPIC-02,"Gom thành bài 15 từ, ghi MongoDB, `word_bank`, nhiễu tính sẵn",P0,5,Phase 1,"US-2.1, US-2.11, US-0.2","TS §2, §3",5,stories/EPIC-02-content-seeding.md
+US-2.7,EPIC-02,Kiểm tra tự động và báo cáo QA,P0,5,Phase 1,"US-2.1, US-2.4, US-2.6","G-23, BR-14",4,stories/EPIC-02-content-seeding.md
+US-2.10,EPIC-02,Publish / Unpublish theo bài,P0,2,Phase 1,US-2.7,BR-14,3,stories/EPIC-02-content-seeding.md
+US-2.11,EPIC-02,"Dựng câu hỏi bằng luật (rule-based, không AI)",P0,8,Phase 1,US-2.3,"G-04, DEC-15",6,stories/EPIC-02-content-seeding.md
+US-3.1,EPIC-03,"Design tokens, font và CSS nền",P0,3,Phase 1,US-0.1,"v2 §4.1–4.4, NFR-06",4,stories/EPIC-03-game-ui-roadmap-challenge.md
+US-3.5,EPIC-03,"Audio manager (nhạc nền, SFX, mở khóa autoplay)",P0,3,Phase 1,US-0.1,"NFR-15, BR-13",4,stories/EPIC-03-game-ui-roadmap-challenge.md
+US-4.1,EPIC-04,"Engine lõi: PRNG có seed, kế hoạch câu hỏi, sinh nhiễu",P0,8,Phase 1,"US-0.4, US-2.1","FR-04, DEC-08, TS §4.1",7,stories/EPIC-04-minigames-arena.md
+US-5.1,EPIC-05,Hàm SRS (ladder 1/3/7/14/30),P0,5,Phase 1,US-0.4,"FR-05, BR-09, TS §4.5",5,stories/EPIC-05-srs-streak-reminder.md
+US-6.1,EPIC-06,Lõi sổ cái Ví (Xu),P0,8,Phase 1,US-0.2,"FR-07, NFR-03, TS §2.5",6,stories/EPIC-06-wallet-shop-payment.md
+US-7.1,EPIC-07,Đường cong Level & áp dụng XP (có trần level),P0,5,Phase 1,"US-0.4, US-0.7","BR-05, DEC-13",4,stories/EPIC-07-level-progression.md
+US-7.5,EPIC-07,Trần Xu mỗi ngày & chống cày,P0,3,Phase 1,"US-0.7, US-6.1","BR-04, G-10",5,stories/EPIC-07-level-progression.md
+US-0.5,EPIC-00,"Quan sát: Sentry, log có cấu trúc, health check",P1,3,Phase 2,US-0.3,NFR-11,3,stories/EPIC-00-foundation.md
+US-0.10,EPIC-00,Khung i18n tiếng Việt,P1,2,Phase 2,US-0.1,NFR-14,2,stories/EPIC-00-foundation.md
+US-1.4,EPIC-01,Đăng nhập Google OAuth,P1,3,Phase 2,US-1.3,FR-01,3,stories/EPIC-01-auth-onboarding-profile.md
+US-1.6,EPIC-01,Onboarding & quà tân thủ,P0,5,Phase 2,"US-1.3, US-3.1, US-3.2, US-3.4, US-6.1, US-6.13, US-1.9","FR-01, BR-15, Màn hình 1",5,stories/EPIC-01-auth-onboarding-profile.md
+US-1.9,EPIC-01,"Cập nhật mục tiêu, múi giờ, cài đặt",P0,2,Phase 2,US-1.3,FR-01,3,stories/EPIC-01-auth-onboarding-profile.md
+US-2.5,EPIC-02,Hình minh họa: emoji/icon/ảnh mở,P0,5,Phase 2,US-2.3,"G-03, OQ-02",4,stories/EPIC-02-content-seeding.md
+US-2.8,EPIC-02,Mốc nội dung: 30 bài đầu (450 từ) đã duyệt,P0,5,Phase 2,"US-2.3, US-2.4, US-2.5, US-2.7, US-2.11","R-01, R-07",4,stories/EPIC-02-content-seeding.md
+US-3.2,EPIC-03,`GameButton3D`,P0,3,Phase 2,"US-3.1, US-3.5",v2 §4.2,5,stories/EPIC-03-game-ui-roadmap-challenge.md
+US-3.3,EPIC-03,"`TopHudBar`, `CoinPill`, `FireProgressBar`, thanh Level/XP",P0,5,Phase 2,"US-3.1, US-3.4","v2 §4.3 màn 2,3, BR-05",4,stories/EPIC-03-game-ui-roadmap-challenge.md
+US-3.4,EPIC-03,`MascotOwl` (Linh vật Cú) và biểu cảm,P0,5,Phase 2,US-3.1,"v2 §4.2, OQ-06",4,stories/EPIC-03-game-ui-roadmap-challenge.md
+US-3.6,EPIC-03,"App shell: `BottomNav3D`, `DesktopSidebar`, layout",P0,3,Phase 2,"US-3.2, US-3.3",v2 §4.3 màn 2,4,stories/EPIC-03-game-ui-roadmap-challenge.md
+US-3.7,EPIC-03,Màn hình Bản đồ Đảo Vùng học (Zone Map),P0,8,Phase 2,"US-3.3, US-3.6, US-2.6, US-7.3","FR-02, BR-01, BR-07, Màn hình 2",5,stories/EPIC-03-game-ui-roadmap-challenge.md
+US-3.11,EPIC-03,`MediaCard` mặc định (ảnh + audio) và fallback video,P0,5,Phase 2,"US-3.1, US-3.2, US-3.5","NFR-04, BR-13, G-02",6,stories/EPIC-03-game-ui-roadmap-challenge.md
+US-3.12,EPIC-03,`QuickQuizGrid` — câu đố nghĩa tức thì,P0,5,Phase 2,"US-3.2, US-4.1","FR-04, G-04, Màn hình 3",4,stories/EPIC-03-game-ui-roadmap-challenge.md
+US-3.13,EPIC-03,"`FloatingWordCard`, ví dụ và phát âm",P1,3,Phase 2,"US-3.11, US-3.5","v2 §4.2, Màn hình 3",3,stories/EPIC-03-game-ui-roadmap-challenge.md
+US-3.14,EPIC-03,Bộ điều khiển luồng chặng (state machine) và khôi phục tiến độ,P0,8,Phase 2,"US-3.11, US-3.12, US-4.8, US-7.3","BR-02, FR-02, Màn hình 3",6,stories/EPIC-03-game-ui-roadmap-challenge.md
+US-3.15,EPIC-03,Màn hình Tổng kết bài & Mở Rương Kho Báu,P0,5,Phase 2,"US-3.14, US-3.4, US-6.1, US-7.4","BR-03, BR-04, Màn hình 5",5,stories/EPIC-03-game-ui-roadmap-challenge.md
+US-3.16,EPIC-03,Trạng thái loading / lỗi / rỗng / offline cho màn hình lõi,P0,3,Phase 2,US-3.1,"PRD §8, NFR-12",3,stories/EPIC-03-game-ui-roadmap-challenge.md
+US-4.7,EPIC-04,Đường ống câu sai → hàng đợi SRS,P0,3,Phase 2,"US-4.8, US-5.1",BR-09,4,stories/EPIC-04-minigames-arena.md
+US-4.8,EPIC-04,Chấm lại ở server: `submit-stage`,P0,5,Phase 2,"US-4.1, US-5.4","DEC-08, G-10, TS §4.2",5,stories/EPIC-04-minigames-arena.md
+US-5.3,EPIC-05,Streak theo múi giờ + Khiên tự dùng + mốc thưởng,P0,5,Phase 2,"US-0.4, US-0.7","BR-08, TS §4.4",4,stories/EPIC-05-srs-streak-reminder.md
+US-5.4,EPIC-05,"Nộp chặng/hoàn thành bài trong một transaction (điểm, Xu, level, quà)",P0,8,Phase 2,"US-0.2, US-5.1, US-5.3, US-6.1, US-7.1, US-7.2, US-7.5","FR-02, NFR-03, TS §4.2",5,stories/EPIC-05-srs-streak-reminder.md
+US-6.13,EPIC-06,Dịch vụ kho đồ & tặng vật phẩm,P0,5,Phase 2,"US-0.2, US-6.1","BR-11, BR-12, DEC-16",6,stories/EPIC-06-wallet-shop-payment.md
+US-6.14,EPIC-06,Danh mục vật phẩm ban đầu & quy tắc định giá,P0,3,Phase 2,"US-0.2, US-0.7","BR-10, FR-08, PRD §6",4,stories/EPIC-06-wallet-shop-payment.md
+US-7.2,EPIC-07,Thưởng lên level & tặng vật phẩm,P0,5,Phase 2,"US-7.1, US-6.1, US-6.13","BR-06, DEC-16",5,stories/EPIC-07-level-progression.md
+US-7.3,EPIC-07,Vùng học (zone) mở khóa theo level & bộ chọn bài ngẫu nhiên,P0,8,Phase 2,"US-7.1, US-2.6","BR-01, BR-07, DEC-14",5,stories/EPIC-07-level-progression.md
+US-7.4,EPIC-07,"Giao diện Level/XP: thanh XP, modal lên level, trạng thái MAX",P0,5,Phase 2,"US-3.3, US-7.2","BR-05, BR-06",4,stories/EPIC-07-level-progression.md
+US-8.1,EPIC-08,Phân quyền Admin & nhật ký thao tác,P0,3,Phase 2,US-1.3,"FR-10, TS §2.7",4,stories/EPIC-08-admin-content-ops.md
+US-8.2,EPIC-08,"Danh sách bài học, QA checklist, publish",P0,5,Phase 2,"US-8.1, US-2.7","BR-14, G-08",4,stories/EPIC-08-admin-content-ops.md
+US-9.1,EPIC-09,Thu thập sự kiện (client + server),P0,5,Phase 2,"US-1.3, US-0.6","FR-11, TS §9",5,stories/EPIC-09-analytics-kpi.md
+US-1.5,EPIC-01,Quên & đặt lại mật khẩu,P1,3,Phase 3,"US-1.1, US-5.7","FR-01, G-15",3,stories/EPIC-01-auth-onboarding-profile.md
+US-1.8,EPIC-01,Màn hình Hồ sơ,P1,5,Phase 3,"US-1.9, US-3.3, US-3.4, US-7.1",Màn hình 7,5,stories/EPIC-01-auth-onboarding-profile.md
+US-1.11,EPIC-01,Chống lạm dụng đăng ký,P1,3,Phase 3,US-1.1,G-15,4,stories/EPIC-01-auth-onboarding-profile.md
+US-3.9,EPIC-03,`ChallengeFrame` và `YouTubeClipPlayer`,P1,8,Phase 3,"US-3.1, US-3.2, US-3.5, US-3.11","FR-03, BR-13, G-02, Màn hình 3",6,stories/EPIC-03-game-ui-roadmap-challenge.md
+US-3.10,EPIC-03,`InteractiveSubtitle` (phụ đề song ngữ tương tác),P1,5,Phase 3,US-3.9,"FR-03, Màn hình 3",4,stories/EPIC-03-game-ui-roadmap-challenge.md
+US-4.2,EPIC-04,"`GameShell`, `FeedbackPopup`, combo, kết quả vòng",P0,5,Phase 3,"US-4.1, US-3.2, US-3.3, US-3.4","FR-04, BR-03, Màn hình 4",5,stories/EPIC-04-minigames-arena.md
+US-4.3,EPIC-04,Phản xạ 5 giây — kiểu Part 2 (`Part2BombReflex`),P0,5,Phase 3,US-4.2,"FR-04, NFR-06, Màn hình 4",5,stories/EPIC-04-minigames-arena.md
+US-4.4,EPIC-04,Giải mã hồ sơ — Điền từ vào câu (kiểu Part 5) (`Part5EmailGame`),P0,5,Phase 3,US-4.2,"FR-04, G-04, Màn hình 4",4,stories/EPIC-04-minigames-arena.md
+US-4.5,EPIC-04,Lắp ráp phản xạ — Ghép câu (`SentenceBlocks`),P0,5,Phase 3,US-4.2,"FR-04, Màn hình 4",4,stories/EPIC-04-minigames-arena.md
+US-4.6,EPIC-04,Thám tử hiện trường — Nghe & chọn hình (`Part1ImageGame`),P0,5,Phase 3,"US-4.2, US-2.5","FR-04, G-03, Màn hình 4",4,stories/EPIC-04-minigames-arena.md
+US-5.2,EPIC-05,Trộn từ ôn vào bài,P0,3,Phase 3,"US-5.1, US-7.3","FR-05, BR-02",4,stories/EPIC-05-srs-streak-reminder.md
+US-5.7,EPIC-05,Bộ gửi Email (Push để sau),P1,3,Phase 3,US-0.6,FR-06,4,stories/EPIC-05-srs-streak-reminder.md
+US-5.10,EPIC-05,"Trải nghiệm Streak: dùng Khiên, đứt chuỗi, sắp đứt",P1,3,Phase 3,"US-5.3, US-3.3",BR-08,3,stories/EPIC-05-srs-streak-reminder.md
+US-6.7,EPIC-06,"Cửa hàng: giao diện, định giá và API mua",P0,8,Phase 3,"US-6.1, US-6.13, US-6.14, US-3.6","FR-08, BR-10, Màn hình 6",6,stories/EPIC-06-wallet-shop-payment.md
+US-6.8,EPIC-06,"Kho đồ: xem, trang bị, hiển thị trên Cú/Avatar",P0,5,Phase 3,"US-6.7, US-3.4","FR-08, BR-11, Màn hình 7",4,stories/EPIC-06-wallet-shop-payment.md
+US-8.3,EPIC-08,Chỉnh sửa nội dung từ vựng,P1,5,Phase 3,"US-8.2, US-2.1",G-23,3,stories/EPIC-08-admin-content-ops.md
+US-8.4,EPIC-08,"Clip Studio: chọn clip, cắt đoạn, nhập phụ đề thật",P1,8,Phase 3,"US-8.1, US-2.1","G-01, G-02, DEC-09, R-01",6,stories/EPIC-08-admin-content-ops.md
+US-8.6,EPIC-08,Xử lý báo lỗi nội dung từ người dùng,P1,3,Phase 3,"US-8.1, US-3.11",R-07,3,stories/EPIC-08-admin-content-ops.md
+US-9.2,EPIC-09,Job tổng hợp KPI,P1,5,Phase 3,US-9.1,PRD §4.1,4,stories/EPIC-09-analytics-kpi.md
+US-9.3,EPIC-09,Dashboard KPI cho Admin,P1,5,Phase 3,"US-9.2, US-8.1",FR-11,3,stories/EPIC-09-analytics-kpi.md
+US-9.4,EPIC-09,Thu thập phản hồi trong ứng dụng (beta),P1,2,Phase 3,US-9.1,PRD §4.3,2,stories/EPIC-09-analytics-kpi.md
+US-10.1,EPIC-10,"PWA: manifest, service worker, cài đặt, cache bài đang chơi",P1,5,Phase 3,US-3.6,NFR-12,5,stories/EPIC-10-pwa-compliance-hardening.md
+US-10.8,EPIC-10,Vận hành Beta kín (50–100 người),P0,3,Phase 3,US-9.1,"PRD §3, §4.3",4,stories/EPIC-10-pwa-compliance-hardening.md
+US-0.8,EPIC-00,Sao lưu & diễn tập khôi phục,P0,2,Phase 4,US-0.2,NFR-08,2,stories/EPIC-00-foundation.md
+US-1.10,EPIC-01,Xuất dữ liệu & xóa tài khoản,P1,3,Phase 4,"US-1.3, US-6.1","BR-16, NFR-09",3,stories/EPIC-01-auth-onboarding-profile.md
+US-2.9,EPIC-02,Mở rộng kho bài theo lô,P1,3,Phase 4,US-2.8,G1,3,stories/EPIC-02-content-seeding.md
+US-2.12,EPIC-02,Sổ giấy phép & trang ghi công nguồn dữ liệu,P0,2,Phase 4,US-2.7,"G-23, NFR-09",3,stories/EPIC-02-content-seeding.md
+US-6.9,EPIC-06,Mua & dùng Khiên Streak (bằng Xu),P1,2,Phase 4,"US-6.7, US-5.3","BR-08, BR-10",3,stories/EPIC-06-wallet-shop-payment.md
+US-8.7,EPIC-08,Quản trị danh mục cửa hàng,P1,3,Phase 4,US-8.1,FR-08,3,stories/EPIC-08-admin-content-ops.md
+US-8.8,EPIC-08,Tra cứu ví & điều chỉnh Xu/vật phẩm thủ công,P1,5,Phase 4,"US-8.1, US-6.1, US-6.13","BR-10, BR-12",3,stories/EPIC-08-admin-content-ops.md
+US-10.2,EPIC-10,Rà soát trợ năng,P1,5,Phase 4,"US-3.14, US-4.2",NFR-06,4,stories/EPIC-10-pwa-compliance-hardening.md
+US-10.3,EPIC-10,Ngân sách hiệu năng & test thiết bị tầm thấp,P1,5,Phase 4,US-3.14,"NFR-13, R-08",3,stories/EPIC-10-pwa-compliance-hardening.md
+US-10.4,EPIC-10,Trang pháp lý & chính sách,P0,3,Phase 4,"US-1.12, US-2.12","NFR-09, G-16",4,stories/EPIC-10-pwa-compliance-hardening.md
+US-10.5,EPIC-10,Rà soát bảo mật,P0,5,Phase 4,"US-6.7, US-1.3","NFR-05, §7",4,stories/EPIC-10-pwa-compliance-hardening.md
+US-10.6,EPIC-10,Bộ test E2E (Playwright),P1,8,Phase 4,"US-3.14, US-6.8",§10,5,stories/EPIC-10-pwa-compliance-hardening.md
+US-10.7,EPIC-10,Kiểm thử tải,P1,3,Phase 4,"US-4.8, US-6.7",NFR-10,3,stories/EPIC-10-pwa-compliance-hardening.md
+US-10.9,EPIC-10,Checklist launch & kế hoạch rollback,P0,2,Phase 4,"US-10.4, US-10.5, US-0.8, US-2.12",PRD §9.3,3,stories/EPIC-10-pwa-compliance-hardening.md
+US-0.9,EPIC-00,[Làm sau] Scheduler ngoài gọi endpoint cron,P2,3,Later,US-0.3,"DEC-11, G-12",3,stories/EPIC-00-foundation.md
+US-1.2,EPIC-01,[Làm sau] Xác minh email,P1,2,Later,"US-1.1, US-5.7","FR-01, BR-17",4,stories/EPIC-01-auth-onboarding-profile.md
+US-1.7,EPIC-01,[Làm sau] Quản lý đăng ký Web Push,P1,3,Later,"US-1.3, US-0.6","FR-06, R-05",4,stories/EPIC-01-auth-onboarding-profile.md
+US-4.9,EPIC-04,Đấu trường TOEIC (Arena),P2,8,Later,"US-4.1, US-4.2","FR-12, G-07",3,stories/EPIC-04-minigames-arena.md
+US-5.6,EPIC-05,[Làm sau] Cron gửi nhắc học (claim-trước-khi-gửi),P1,8,Later,"US-0.9, US-5.7, US-1.7","FR-06, BR-17",5,stories/EPIC-05-srs-streak-reminder.md
+US-5.8,EPIC-05,[Làm sau] Mẫu thông điệp nhập vai,P1,2,Later,US-5.6,"PRD §1.2, v2 §1.2",3,stories/EPIC-05-srs-streak-reminder.md
+US-5.9,EPIC-05,"[Làm sau] Chế độ ""Ôn nhanh"" sau khi xong bài ngày",P2,3,Later,"US-5.2, US-4.2",Post-MVP,2,stories/EPIC-05-srs-streak-reminder.md
+US-6.0,EPIC-06,[Làm sau] Đăng ký tài khoản merchant cổng thanh toán,P1,1,Later,,"R-03, OQ-03, G-16",3,stories/EPIC-06-wallet-shop-payment.md
+US-6.2,EPIC-06,[Làm sau] Danh mục SKU Kim cương & Pro,P1,2,Later,US-0.7,"PRD §6.3, OQ-04",2,stories/EPIC-06-wallet-shop-payment.md
+US-6.3,EPIC-06,[Làm sau] Tạo đơn VietQR + lớp `PaymentProvider`,P1,5,Later,"US-6.0, US-6.1, US-6.2","FR-07, TS §6",5,stories/EPIC-06-wallet-shop-payment.md
+US-6.4,EPIC-06,"[Làm sau] Webhook thanh toán (chữ ký, idempotent, ACID)",P1,8,Later,US-6.3,"NFR-03, NFR-05, BR-17",6,stories/EPIC-06-wallet-shop-payment.md
+US-6.5,EPIC-06,[Làm sau] Popup VietQR (UI) và trạng thái thời gian thực,P1,5,Later,"US-6.3, US-3.2",BR-17,4,stories/EPIC-06-wallet-shop-payment.md
+US-6.6,EPIC-06,[Làm sau] Job đối soát đơn thanh toán,P1,5,Later,"US-6.4, US-0.9","R-09, TS §6",3,stories/EPIC-06-wallet-shop-payment.md
+US-6.10,EPIC-06,"[Làm sau] Kích hoạt, gia hạn và hết hạn gói Pro",P1,5,Later,US-6.4,"BR-17, DEC-06",5,stories/EPIC-06-wallet-shop-payment.md
+US-6.11,EPIC-06,[Làm sau] Lịch sử nạp & biên nhận,P1,2,Later,"US-6.4, US-1.8",Màn hình 8,2,stories/EPIC-06-wallet-shop-payment.md
+US-6.12,EPIC-06,[Làm sau] Cảnh báo bất thường giao dịch,P2,3,Later,"US-6.4, US-0.5",R-09,2,stories/EPIC-06-wallet-shop-payment.md
+US-7.6,EPIC-07,Bảng xếp hạng toàn thời gian *(tùy chọn)*,P2,3,Later,US-7.1,FR-09,2,stories/EPIC-07-level-progression.md
+US-8.5,EPIC-08,[Làm sau] Job kiểm tra sức khỏe video định kỳ,P1,5,Later,"US-8.4, US-0.9","NFR-04, G-02",4,stories/EPIC-08-admin-content-ops.md

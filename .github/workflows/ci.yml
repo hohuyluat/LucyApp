@@ -1,0 +1,63 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      # US-0.11: rào chắn không-AI (và test chứng minh nó fail khi có vi phạm)
+      - run: node --test scripts/guard/no-ai.test.mjs
+      - run: node scripts/guard/no-ai.mjs
+      # US-0.6: quét secret
+      - run: node --test scripts/guard/secrets.test.mjs
+      - run: node scripts/guard/secrets.mjs
+      - run: pnpm typecheck
+      # US-10.5 #3: không còn lỗ hổng High/Critical trong phụ thuộc chạy production
+      - run: pnpm audit --prod --audit-level=high
+      # Mongo replica set một node cho integration test (US-0.2)
+      - run: docker compose up -d --wait mongo
+      - run: pnpm test
+        env:
+          JWT_SECRET: ci-only-secret-ci-only-secret-ci-only-secret
+          MONGODB_URI: mongodb://localhost:27027/?replicaSet=rs0&directConnection=true
+      - run: pnpm build
+        env:
+          MONGODB_URI: mongodb://localhost:27027/?replicaSet=rs0&directConnection=true
+          JWT_SECRET: ci-only-secret-ci-only-secret-ci-only-secret
+      # US-10.6: E2E trình duyệt thật (mobile + desktop) trên bản build; lưu trace khi fail
+      - run: pnpm --filter web exec playwright install --with-deps chromium
+      - name: Khởi tạo DB + dữ liệu dev
+        run: pnpm db:init && pnpm db:seed
+        env:
+          JWT_SECRET: ci-only-secret-ci-only-secret-ci-only-secret
+          MONGODB_URI: mongodb://localhost:27027/lucyapp?replicaSet=rs0&directConnection=true
+          MONGODB_DB: lucyapp
+          APP_ORIGIN: http://localhost:3100
+      - name: E2E (HTTP + bảo mật + trình duyệt)
+        run: |
+          PORT=3100 pnpm --filter web start &
+          npx --yes wait-on http://localhost:3100/api/health
+          BASE_URL=http://localhost:3100 pnpm --filter web exec tsx scripts/e2e-smoke.ts
+          BASE_URL=http://localhost:3100 pnpm --filter web exec tsx scripts/security-smoke.ts
+          pnpm --filter web exec playwright test
+        env:
+          JWT_SECRET: ci-only-secret-ci-only-secret-ci-only-secret
+          MONGODB_URI: mongodb://localhost:27027/lucyapp?replicaSet=rs0&directConnection=true
+          MONGODB_DB: lucyapp
+          APP_ORIGIN: http://localhost:3100
+          BASE_URL: http://localhost:3100
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-trace
+          path: |
+            apps/web/test-results
+            apps/web/playwright-report

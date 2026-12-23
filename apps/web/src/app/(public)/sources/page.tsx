@@ -1,0 +1,27 @@
+"use client";
+import { useEffect, useState } from "react";
+import { t } from "@/i18n";
+
+interface Row { type: string; license: string; attribution: string; count: number }
+
+/** US-2.12/10.4: trang nguồn dữ liệu — đọc từ dữ liệu đã publish, không gõ tay. */
+export default function SourcesPage() {
+  const [rows, setRows] = useState<Row[] | null>(null);
+  const [err, setErr] = useState(false);
+  useEffect(() => { fetch("/api/sources").then((r) => r.json()).then((d) => setRows(d.rows)).catch(() => setErr(true)); }, []);
+  return (
+    <main id="main" className="flex flex-col gap-3">
+      <h1 className="text-2xl font-extrabold">{t("legal.sources")}</h1>
+      <p className="muted text-sm">{t("sources.intro")}</p>
+      <p className="text-sm">{t("sources.art")} <a href="/art/LICENSE.txt">{t("sources.art_license")}</a></p>
+      {err && <p role="alert">{t("common.network_error")}</p>}
+      {!rows && !err && <p role="status">{t("common.loading")}</p>}
+      {rows && (
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={t("sources.table")}><table className="w-full text-sm">
+          <thead><tr className="text-left"><th scope="col" className="p-2">{t("sources.type")}</th><th scope="col" className="p-2">{t("sources.license")}</th><th scope="col" className="p-2">{t("sources.attribution")}</th><th scope="col" className="p-2">{t("sources.count")}</th></tr></thead>
+          <tbody>{rows.map((r, i) => <tr key={i} className="border-t" style={{ borderColor: "var(--line)" }}><td className="p-2">{r.type}</td><td className="p-2">{r.license}</td><td className="p-2">{r.attribution}</td><td className="p-2">{r.count}</td></tr>)}</tbody>
+        </table></div>
+      )}
+    </main>
+  );
+}

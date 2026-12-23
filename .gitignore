@@ -1,0 +1,14 @@
+*.tsbuildinfo
+.env
+.env.local
+.next
+apps/web/playwright-report/
+apps/web/test-results/
+coverage
+dist
+load/tokens.json
+node_modules
+content/.cache
+.next-win
+.cache/
+backups/

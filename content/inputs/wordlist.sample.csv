@@ -1,0 +1,5 @@
+word,pos,meaning_vi,zone,difficulty,visual_hint,family_noun,family_verb,family_adj,family_adv,reply_group
+invoice,noun,hóa đơn,OFFICE,1,🧾,invoice,invoice,,,object
+schedule,noun,lịch trình,OFFICE,1,📅,schedule,schedule,,,object
+shipment,noun,lô hàng,LOGISTICS,2,📦,shipment,ship,,,object
+approve,verb,phê duyệt,OFFICE,2,✅,approval,approve,approved,,action
