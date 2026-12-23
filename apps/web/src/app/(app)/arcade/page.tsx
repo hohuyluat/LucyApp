@@ -6,6 +6,8 @@ import { t } from "@/i18n";
 import { api, ApiError } from "@/lib/api";
 import { useSession } from "@/components/SessionProvider";
 import { ArcadeSession } from "@/components/arcade/ArcadeSession";
+import { ViewToggle } from "@/components/three/ViewToggle";
+import { useView3D } from "@/lib/view3d";
 import { Art } from "@/components/ui/Art";
 import { GameButton } from "@/components/ui/GameButton";
 
@@ -37,6 +39,7 @@ export default function ArcadePage() {
   const [zone, setZone] = useState<string>("ALL");
   const [info, setInfo] = useState<Info | null>(null);
   const [err, setErr] = useState("");
+  const view = useView3D(me);
   const load = useCallback(() => api<Info>("/api/arcade").then((d) => {
     setInfo(d);
     setErr("");
@@ -124,6 +127,7 @@ export default function ArcadePage() {
             <h2 id={`g-${g.id}`} className="text-2xl font-black">{t(g.name)}</h2>
             <p className="muted text-sm flex-1">{t(g.desc)}</p>
             {info && <span className="pill text-sm"><Art emoji="🏆" size={18} />{t("arcade.best", { n: info.best[g.id] })}</span>}
+            {g.id === "RUNNER" && view.available && <ViewToggle on={view.on} />}
             <GameButton variant="warn" size="lg" block onClick={() => setPlaying({ game: g.id, n: 0, difficulty, zone })}>{t(g.play)}</GameButton>
           </section>
         ))}

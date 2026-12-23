@@ -7,6 +7,8 @@ async function open(page: Page, o: { unlimited?: boolean } = {}) {
   const u = await makeUser();
   if (o.unlimited) await (await db()).c.users.updateOne({ _id: new ObjectId(u.id) }, { $set: { "settings.unlimited_time": true } });
   await loginUI(page, u.email);
+  // các ca ở đây kiểm bản 2D; bản 3D của game chạy ở world3d.spec.ts
+  await page.evaluate(() => localStorage.setItem("lucy.view", "2d"));
   await page.goto("/arcade");
   await expect(page.getByRole("heading", { name: "Giải trí" })).toBeVisible();
   return u;

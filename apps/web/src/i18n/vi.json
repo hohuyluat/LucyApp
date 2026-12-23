@@ -680,5 +680,19 @@
     "step3": "Nếu Windows báo \"Windows protected your PC\": chọn More info → Run anyway.",
     "step4": "Muốn dừng hẳn: đóng cửa sổ Lucy, hoặc bấm đúp Dung-Lucy.bat.",
     "nav": "Tải app"
+  },
+  "world": {
+    "view": "Kiểu hiển thị",
+    "canvas": "Thị trấn Lucy 3D",
+    "hint": "Chạm mặt đất để đi, chạm tòa nhà để vào học · Máy tính: bấm vào khung cảnh rồi dùng W A S D hoặc phím mũi tên, Enter để vào",
+    "going": "Đang tới {zone}…",
+    "enter": "Vào {zone}",
+    "locked": "{zone} đang khóa. Cần Lv {lv}, bạn đang ở Lv {now}.",
+    "soon": "{zone} đang xây, sắp có bài học.",
+    "need_lv": "Cần Lv {lv}",
+    "slow": "Máy đang chạy 3D hơi chậm. Bản 2D sẽ mượt hơn.",
+    "to_2d": "Chuyển sang 2D",
+    "runner_hint": "Vuốt trái/phải hoặc ← → đổi làn · chạm hoặc Space để nhảy · ↑ tăng tốc · H đặt sao",
+    "run_r1": "Vuốt trái/phải để đổi làn, chạm để nhảy."
   }
 }

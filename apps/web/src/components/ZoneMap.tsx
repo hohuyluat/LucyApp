@@ -1,9 +1,9 @@
 "use client";
 import { t } from "@/i18n";
 import { Art } from "./ui/Art";
+import { ICON } from "./zone-icons";
 
 export interface ZoneInfo { zone_id: string; name_vi: string; min_level: number; unlocked: boolean; lesson_count: number; played?: number }
-const ICON: Record<string, string> = { OFFICE: "🏢", LOGISTICS: "📦", AIRPORT: "✈️", HOTEL: "🏨", RESTAURANT: "🍽️", SHOPPING: "🛍️", HEALTH: "🩺", INTERVIEW: "🎤", TOEIC: "🏆" };
 
 /**
  * US-3.8: danh sách vùng. Chỉ vùng ĐÃ CÓ BÀI hiện thành thẻ lớn (có thanh tiến độ); vùng chưa có bài / đang khóa

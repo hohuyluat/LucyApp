@@ -1,11 +1,12 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ComponentType } from "react";
 import { arcadeBegin, arcadeStep, HOPE_EVERY, multiplierOf, type ArcadeGame, type ArcadeRound, type ArcadeState, type ArcadeStep } from "@lucy/game-engine";
 import type { ARCADE_PACKS } from "@lucy/schemas";
 import { t } from "@/i18n";
 import { api, ApiError, type Award, type Me } from "@/lib/api";
 import { speakText } from "@/lib/audio";
 import { haptic, playSfx } from "@/lib/sfx";
+import { useView3D } from "@/lib/view3d";
 import { Art } from "@/components/ui/Art";
 import { GameButton } from "@/components/ui/GameButton";
 import { Confetti } from "@/components/ui/Modal";
@@ -13,6 +14,8 @@ import { Rewards } from "@/components/lesson/Lesson";
 import { LevelUpModal } from "@/components/LevelUpModal";
 import { EggShooter } from "./EggShooter";
 import { ObstacleRun } from "./ObstacleRun";
+import { SceneBoundary } from "@/components/three/SceneBoundary";
+import type { StageProps } from "./types";
 
 type Pack = (typeof ARCADE_PACKS)[number];
 interface Run { run_id: string; lives: number; rounds: ArcadeRound[]; rewarded_left: number }
@@ -36,6 +39,8 @@ const RULES: Record<ArcadeGame, string[]> = {
   MONSTER: ["arcade.egg_r1", "arcade.egg_r2", "arcade.egg_r3"],
   RUNNER: ["arcade.run_r1", "arcade.run_r2", "arcade.run_r3"],
 };
+
+const RULES_3D = ["world.run_r1", "arcade.run_r2", "arcade.run_r3"];
 
 /** Khung chung toàn màn hình: nhận đề từ server, giữ mạng/điểm/combo, nộp kết quả để server chấm lại và trả thưởng. */
 export function ArcadeSession({
@@ -66,6 +71,14 @@ export function ArcadeSession({
   const roundStart = useRef(0);
   const started = useRef(false);
   const record = useRef(best);
+
+  // Bản 3D tải trong lúc đếm ngược; chưa kịp thì ván này chơi 2D, không bắt người chơi chờ. Chốt một lần lúc vào chơi để không đổi giữa ván.
+  const view = useView3D(me);
+  const want3d = game === "RUNNER" && view.on;
+  const scene = useRef<ComponentType<StageProps & { onLost: () => void }> | null>(null);
+  const [use3d, setUse3d] = useState(false);
+  useEffect(() => { if (want3d) import("@/components/three/Runner3D").then((m) => { scene.current = m.default; }, () => {}); }, [want3d]);
+  useLayoutEffect(() => { if (phase === "play") setUse3d(!!scene.current); }, [phase]);
 
   const start = useCallback(async () => {
     setErr("");
@@ -170,6 +183,7 @@ export function ArcadeSession({
   }, [picked, advance]);
 
   const Stage = game === "MONSTER" ? EggShooter : ObstacleRun;
+  const Stage3D = use3d ? scene.current : null;
   const ok = !!round && picked === round.answer;
   const rank = result ? (result.correct >= (run?.rounds.length ?? 10) ? 3 : result.correct >= 7 ? 2 : result.correct >= 4 ? 1 : 0) : 0;
   const hopeProgress = state.combo % HOPE_EVERY;
@@ -180,6 +194,7 @@ export function ArcadeSession({
   const finalScore = useCountUp(result?.score ?? 0, !!result && !reduced);
   const accuracy = result && result.played > 0 ? Math.round((result.correct / result.played) * 100) : 0;
   const theme = game === "MONSTER" ? "th-egg" : "th-run";
+  const stageProps: StageProps | null = run && round ? { round, index: idx, total: run.rounds.length, picked, step, state, hopeArmed, onToggleHope: toggleHope, onPick: pick, unlimited: !!me.settings.unlimited_time, reduced, sfx: me.settings.sfx, equipped: me.equipped } : null;
   const feedback = picked === null || !round ? "" : ok
     ? `${t("game.correct")} +${step?.gained ?? 0}`
     : `${step?.shielded && !step?.hope_placed ? t("arcade.shield_saved") : picked === "" ? t("game.timeout") : t("game.wrong")} · ${round.answer} = ${round.meaning_vi}`;
@@ -235,7 +250,7 @@ export function ArcadeSession({
               <div className="intro-card">
                 <Art emoji={game === "MONSTER" ? "🥚" : "🏃"} size={88} className="bob" />
                 <h2>{t(game === "MONSTER" ? "arcade.monster_name" : "arcade.runner_name")}</h2>
-                <ol aria-label={t("arcade.how_to")}>{RULES[game].map((k) => <li key={k}>{t(k)}</li>)}</ol>
+                <ol aria-label={t("arcade.how_to")}>{(want3d ? RULES_3D : RULES[game]).map((k) => <li key={k}>{t(k)}</li>)}</ol>
                 <GameButton variant="warn" size="lg" block onClick={beginCount}>{t("arcade.start")}</GameButton>
               </div>
             ) : phase === "count" ? (
@@ -245,7 +260,7 @@ export function ArcadeSession({
         </div>
       )}
 
-      {run && round && !result && phase === "play" && (
+      {stageProps && !result && phase === "play" && (
         <div className={`arena-stage ${picked !== null ? "waiting" : ""}`} onPointerDown={skip}>
           {state.combo >= 3 && (
             <div className="arena-combo" key={state.combo}>
@@ -254,7 +269,9 @@ export function ArcadeSession({
               <small>{mult >= 4 ? t("arcade.combo_max") : t("arcade.combo_next", { n: nextAt - state.combo, x: mult + 1 })}</small>
             </div>
           )}
-          <Stage round={round} index={idx} total={run.rounds.length} picked={picked} step={step} state={state} hopeArmed={hopeArmed} onToggleHope={toggleHope} onPick={pick} unlimited={!!me.settings.unlimited_time} reduced={reduced} sfx={me.settings.sfx} equipped={me.equipped} />
+          {Stage3D
+            ? <SceneBoundary fallback={<Stage {...stageProps} />}><Stage3D {...stageProps} onLost={() => setUse3d(false)} /></SceneBoundary>
+            : <Stage {...stageProps} />}
           <p role="status" aria-live="assertive" className="arena-sr">{feedback}</p>
           {busy && <p className="arena-sr" role="status">{t("lesson.submitting")}</p>}
         </div>

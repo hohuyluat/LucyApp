@@ -483,3 +483,29 @@ html[data-reduced="1"] *, html[data-reduced="1"] *::before, html[data-reduced="1
 .teaser-grid { display: flex; flex-wrap: wrap; gap: .5rem; }
 .teaser { display: inline-flex; align-items: center; gap: .4rem; padding: .35rem .8rem; border-radius: 999px; border: 2px dashed #5b4f9a; color: var(--muted); font-weight: 800; font-size: .85rem; background: #171d3b; }
 .sticky-nav { position: sticky; bottom: 0; z-index: 20; margin: 0 -1rem; padding: .75rem 1rem calc(.75rem + var(--safe-b)); background: linear-gradient(180deg, transparent, var(--bg) 35%); }
+
+/* ===== Thị trấn & game 3D (docs/07) ===== */
+.town { display: flex; flex-direction: column; gap: .7rem; }
+.town-view { position: relative; height: clamp(320px, 58vh, 620px); border-radius: var(--r-xl); overflow: hidden; border: 2px solid #ffffff2e; background: #8fd3ff; }
+.town-view.skeleton { background: linear-gradient(90deg, #1b2342 25%, #2a355f 50%, #1b2342 75%); background-size: 200% 100%; }
+.town-view:focus-visible { outline: 3px solid #fde047; outline-offset: 2px; border-radius: var(--r-xl); }
+/* vuốt dọc trên khung cảnh vẫn cuộn được trang */
+.town-view canvas { touch-action: pan-y; }
+.town-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.town-label { position: absolute; left: 0; top: 0; visibility: hidden; will-change: transform; padding: .15rem .6rem; border-radius: 999px; background: #10162bdd; border: 2px solid var(--zc); color: #fff; font-weight: 800; font-size: .85rem; white-space: nowrap; text-align: center; }
+.town-label small { display: block; font-size: .7rem; color: #ffd98a; line-height: 1.1; }
+.town-label.locked, .town-label.soon { border-color: #8d94ad; opacity: .85; }
+.town-label.current { box-shadow: 0 0 0 3px #fff9; }
+.town-status { position: absolute; left: 0; right: 0; bottom: .8rem; display: flex; flex-direction: column; align-items: center; gap: .5rem; padding-inline: .8rem; pointer-events: none; }
+.town-status button { pointer-events: auto; }
+.town-toast { padding: .4rem 1rem; border-radius: 999px; background: #10162be6; color: #fff; font-weight: 800; text-align: center; }
+.town-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: .55rem; }
+.town-chip { --zc: var(--violet); display: flex; align-items: center; gap: .6rem; width: 100%; min-height: 3.4rem; padding: .45rem .7rem; border-radius: var(--r-md); border: 2px solid color-mix(in srgb, var(--zc) 50%, transparent); background: linear-gradient(110deg, color-mix(in srgb, var(--zc) 16%, var(--card)), var(--card) 60%); color: var(--ink); text-align: left; cursor: pointer; transition: transform .15s, border-color .15s; }
+.town-chip:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--zc); }
+.town-chip.locked, .town-chip.soon { border-style: dashed; border-color: #7a68c299; background: #171d3b; }
+.town-chip.current { border-color: var(--info); }
+.view-toggle { display: inline-flex; gap: .4rem; }
+.rn-view.rn3d { background: #8fd8ff; }
+.rn3d > div:first-child { position: absolute !important; inset: 0; pointer-events: none; }
+.rn3d-pops { position: absolute; left: 50%; top: 52%; z-index: 9; pointer-events: none; }
+.rn-view.boost3d::after { content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none; background: repeating-conic-gradient(from 0deg at 50% 45%, transparent 0 5deg, #fff5 5deg 6deg); mask-image: radial-gradient(circle at 50% 45%, transparent 35%, #000 90%); }

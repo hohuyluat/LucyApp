@@ -77,6 +77,8 @@ export const FlagsSchema = z.object({
   payments_enabled: z.boolean(),
   /** game giải trí; mặc định bật để cấu hình cũ trong DB vẫn hợp lệ */
   arcade_enabled: z.boolean().default(true),
+  /** thị trấn và game 3D (docs/07); tắt → mọi người dùng bản 2D */
+  world3d_enabled: z.boolean().default(true),
 });
 export type Flags = z.infer<typeof FlagsSchema>;
 
@@ -173,7 +175,7 @@ export const DEFAULT_CONFIG: AppConfig = {
     { zone_id: "INTERVIEW", name_vi: "Phỏng vấn", min_level: 15 },
     { zone_id: "TOEIC", name_vi: "Ôn TOEIC chung", min_level: 1 },
   ],
-  flags: { shop_enabled: true, arena_enabled: false, leaderboard_enabled: false, payments_enabled: false, arcade_enabled: true },
+  flags: { shop_enabled: true, arena_enabled: false, leaderboard_enabled: false, payments_enabled: false, arcade_enabled: true, world3d_enabled: true },
   arcade: { lives: 3, rounds: 10, xp_per_correct: 6, coins_per_correct: 2, rewarded_runs_per_day: 5 },
   access: {
     registration_open: true,

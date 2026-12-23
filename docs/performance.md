@@ -15,13 +15,16 @@ Lấy từ `pnpm build` (cột "First Load JS"); dán vào đây mỗi lần ph�
 
 | Route | First Load JS (build gần nhất) |
 |---|---|
-| dùng chung mọi route | 102 kB |
-| `/` | 128 kB |
-| `/profile` | 119 kB |
-| `/shop`, `/inventory` | 118 kB |
+| dùng chung mọi route | 103 kB |
+| `/` | 144 kB |
+| `/arcade` | 152 kB |
+| `/profile` | 127 kB |
+| `/shop`, `/inventory` | 125–126 kB |
 | trang pháp lý | 103 kB |
 
-Đo ngày 2026-12-07. Đây là số Next in ra (đã nén), thấp hơn ngưỡng 250 KB; chưa có assertion tự động chặn khi vượt.
+Đo ngày 2026-12-23. Đây là số Next in ra (đã nén), thấp hơn ngưỡng 250 KB; chưa có assertion tự động chặn khi vượt.
+
+Gói 3D (Three.js + React Three Fiber + cảnh) tải riêng khi mở thị trấn hoặc game chạy 3D: ~260 KB gzip, không nằm trong các số trên. Chưa đo tốc độ khung hình trên điện thoại thật (xem `07-world-3d.md` §4).
 
 ## Kết quả Lighthouse
 _(chưa chạy)_

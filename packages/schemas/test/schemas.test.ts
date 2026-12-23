@@ -7,7 +7,7 @@ describe("app_config", () => {
     const e = DEFAULT_CONFIG.economy;
     expect([e.daily_coin_cap, e.stage_coins, e.chest_coins, e.welcome_coins]).toEqual([200, 15, 30, 50]);
     expect(DEFAULT_CONFIG.levels.max_level).toBe(30);
-    expect(DEFAULT_CONFIG.flags).toEqual({ shop_enabled: true, arena_enabled: false, leaderboard_enabled: false, payments_enabled: false, arcade_enabled: true });
+    expect(DEFAULT_CONFIG.flags).toEqual({ shop_enabled: true, arena_enabled: false, leaderboard_enabled: false, payments_enabled: false, arcade_enabled: true, world3d_enabled: true });
   });
   it("từ chối cấu hình sai", () => {
     expect(AppConfigSchema.safeParse({ ...DEFAULT_CONFIG, levels: { ...DEFAULT_CONFIG.levels, max_level: 0 } }).success).toBe(false);
