@@ -64,7 +64,7 @@ export const EquipBody = z.object({ sku: z.string().min(1) });
 /** Gói câu hỏi: EASY = bài độ khó 1–2, MEDIUM = 3, HARD = 4–5, MIX = theo level như bài học. */
 export const ARCADE_PACKS = ["EASY", "MEDIUM", "HARD", "MIX"] as const;
 export const ArcadeStartBody = z.object({
-  game: z.enum(["MONSTER", "RUNNER"]),
+  game: z.enum(["MONSTER", "RUNNER", "DELIVERY", "BEANSTALK"]),
   difficulty: z.enum(ARCADE_PACKS).default("MIX"),
   /** "ALL" hoặc mã vùng (chủ đề) đã mở khóa */
   zone: z.string().min(1).max(40).default("ALL"),
@@ -73,3 +73,13 @@ export const ArcadeFinishBody = z.object({
   run_id: z.string().min(1).max(40),
   answers: z.array(z.object({ rid: z.string().max(60), value: z.string().max(100), ms: z.number().int().min(0).max(600_000).optional(), hope: z.boolean().optional() })).max(50),
 });
+
+/** Thế giới sống: chạm/nghe từ, đọc bài, làm việc hằng ngày, nói chuyện và đề của phòng */
+export const LifeTouchBody = z.object({ place: z.string().min(1).max(40), words: z.array(z.string().min(1).max(60)).max(10).default([]), article: z.string().min(1).max(120).optional() });
+export const LifeActBody = z.object({ act: z.string().min(1).max(40), key: z.string().min(8).max(100) });
+export const LifeStartBody = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("TALK"), npc: z.string().min(1).max(20), place: z.string().min(1).max(40) }),
+  z.object({ kind: z.literal("QUIZ"), place: z.string().min(1).max(40) }),
+]);
+export const LifeFinishBody = z.object({ run_id: z.string().min(1).max(40), answers: z.array(z.object({ qid: z.string().max(80), value: z.string().max(500) })).max(20) });
+export const LifeClaimBody = z.discriminatedUnion("kind", [z.object({ kind: z.literal("DAILY") }), z.object({ kind: z.literal("STAMP"), zone: z.string().min(1).max(40) })]);

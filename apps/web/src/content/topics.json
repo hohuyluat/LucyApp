@@ -1,0 +1,5094 @@
+{
+ "OFFICE": {
+  "photos": [
+   {
+    "src": "/topics/office-1.webp",
+    "w": 960,
+    "h": 640,
+    "title": "La verrière du We Are Open Coworking Bruxelles",
+    "credit": {
+     "by": "WAO Coworking",
+     "license": "CC BY-SA 4.0",
+     "url": "https://commons.wikimedia.org/wiki/File:La_verri%C3%A8re_du_We_Are_Open_Coworking_Bruxelles.jpg",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   },
+   {
+    "src": "/topics/office-2.webp",
+    "w": 960,
+    "h": 717,
+    "title": "BIF Training Center 2",
+    "credit": {
+     "by": "CBabinot",
+     "license": "CC BY-SA 3.0",
+     "url": "https://commons.wikimedia.org/wiki/File:BIF_Training_Center_2.jpg",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+   },
+   {
+    "src": "/topics/office-3.webp",
+    "w": 960,
+    "h": 720,
+    "title": "Brooklyn Navy Yard - WechatIMG1027",
+    "credit": {
+     "by": "Blacktea00694",
+     "license": "CC BY-SA 4.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Brooklyn_Navy_Yard_-_WechatIMG1027.jpg",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   },
+   {
+    "src": "/topics/office-4.webp",
+    "w": 960,
+    "h": 720,
+    "title": "Office desk with computer and music player (Unsplash)",
+    "credit": {
+     "by": "Jeff Sheldon ugmonk",
+     "license": "CC0",
+     "url": "https://commons.wikimedia.org/wiki/File:Office_desk_with_computer_and_music_player_(Unsplash).jpg",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    }
+   }
+  ],
+  "articles": [
+   {
+    "title": "Office",
+    "text": [
+     "An office is generally a room or other area where administrative work is done. It may also be a position within an organization with specific duties attached to it. For example, the office of treasurer, or cathedral as the bishop or archbishop's office within the diocese or archdiocese. In modern use an office usually means the location where white-collar workers are employed."
+    ],
+    "credit": {
+     "by": "Simple English Wikipedia",
+     "license": "CC BY-SA 4.0",
+     "url": "https://simple.wikipedia.org/wiki/Office?oldid=10932136",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+   },
+   {
+    "title": "E-mail",
+    "text": [
+     "Electronic mail (or e-mail or email) is an Internet service that allows people who have an e-mail address (accounts) to send and receive electronic letters. Those are much like postal letters, except that they are delivered much faster than snail mail when sending over long distances, and are usually free.",
+     "Like with regular mail, users may get a lot of unwanted mail. With e-mail, this is called spam. Some programs used for sending and receiving mail can detect spam and filter it out nearly completely."
+    ],
+    "credit": {
+     "by": "Simple English Wikipedia",
+     "license": "CC BY-SA 4.0",
+     "url": "https://simple.wikipedia.org/wiki/E-mail?oldid=10438437",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+   },
+   {
+    "title": "Desk",
+    "text": [
+     "A desk is a piece of furniture where someone can sit and write, often with drawers or other places to put books, papers, pencils, pens and other things. Unlike a table, there is only one side of the desk where somebody could sit.",
+     "A computer desk will have a computer inside or on top. The keyboard and mouse will pull out from underneath the desk."
+    ],
+    "credit": {
+     "by": "Simple English Wikipedia",
+     "license": "CC BY-SA 4.0",
+     "url": "https://simple.wikipedia.org/wiki/Desk?oldid=10788543",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+   },
+   {
+    "title": "Computer",
+    "text": [
+     "The processor of a computer is made from integrated circuits (chips) that contain many transistors. Most computers are digital, which means that they represent information using binary digits, or bits. Computers come in different shapes and sizes, depending on the brand, model, and purpose. They range from small computers, such as smartphones and laptops, to large computers, such as supercomputers."
+    ],
+    "credit": {
+     "by": "Simple English Wikipedia",
+     "license": "CC BY-SA 4.0",
+     "url": "https://simple.wikipedia.org/wiki/Computer?oldid=11111282",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+   }
+  ],
+  "words": [
+   {
+    "word": "computer",
+    "pos": "noun",
+    "phonetic": "/kəmˈpjuː.tə/",
+    "meaning_vi": "máy vi tính, máy điện toán",
+    "emoji": null,
+    "example": {
+     "en": "A computer desk will have a computer inside or on top.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/computer?oldid=96580258",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-computer.webp",
+     "w": 320,
+     "h": 240,
+     "title": "IBM System360 Mainframe",
+     "credit": {
+      "by": "Erik Pitti",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:IBM_System360_Mainframe.jpg",
+      "license_url": "https://creativecommons.org/licenses/by/2.0"
+     }
+    }
+   },
+   {
+    "word": "smartphone",
+    "pos": "noun",
+    "phonetic": "/ˈsmɑːtfəʊn/",
+    "meaning_vi": "điện thoại thông minh, điện thoại tinh khôn",
+    "emoji": null,
+    "example": {
+     "en": "They range from small computers, such as smartphones and laptops, to large computers, such as supercomputers.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/smartphone?oldid=96411344",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-smartphone.webp",
+     "w": 320,
+     "h": 240,
+     "title": "Apple iPhone",
+     "credit": {
+      "by": "Pangkakit at Japanese Wikipedia",
+      "license": "CC BY 2.5",
+      "url": "https://commons.wikimedia.org/wiki/File:Apple_iPhone.jpg",
+      "license_url": "https://creativecommons.org/licenses/by/2.5"
+     }
+    }
+   },
+   {
+    "word": "integrated circuit",
+    "pos": "noun",
+    "phonetic": null,
+    "meaning_vi": "vi mạch, vi mạch tích hợp",
+    "emoji": null,
+    "example": {
+     "en": "The processor of a computer is made from integrated circuits (chips) that contain many transistors.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/integrated_circuit?oldid=92052300",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-integrated-circuit.webp",
+     "w": 320,
+     "h": 192,
+     "title": "DIP package sideview",
+     "credit": {
+      "by": "Tosaka",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:DIP_package_sideview.PNG",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+     }
+    }
+   },
+   {
+    "word": "transistor",
+    "pos": "noun",
+    "phonetic": "/tɹænˈzɪs.tɚ/",
+    "meaning_vi": "bóng bán dẫn",
+    "emoji": null,
+    "example": {
+     "en": "The processor of a computer is made from integrated circuits (chips) that contain many transistors.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/transistor?oldid=96422689",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-transistor.webp",
+     "w": 320,
+     "h": 268,
+     "title": "Transistors.agr",
+     "credit": {
+      "by": "ArnoldReinhold",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Transistors.agr.jpg",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+     }
+    }
+   },
+   {
+    "word": "laptop",
+    "pos": "noun",
+    "phonetic": "/ˈlæp.tɒp/",
+    "meaning_vi": "máy tính xách tay, láp-tóp",
+    "emoji": null,
+    "example": {
+     "en": "They range from small computers, such as smartphones and laptops, to large computers, such as supercomputers.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/laptop?oldid=96352224",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-laptop.webp",
+     "w": 320,
+     "h": 240,
+     "title": "Laptop Study (6951956617)",
+     "credit": {
+      "by": "Michael Coghlan",
+      "license": "CC BY-SA 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Laptop_Study_(6951956617).jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+     }
+    }
+   },
+   {
+    "word": "supercomputer",
+    "pos": "noun",
+    "phonetic": null,
+    "meaning_vi": "siêu máy tính",
+    "emoji": null,
+    "example": {
+     "en": "They range from small computers, such as smartphones and laptops, to large computers, such as supercomputers.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/supercomputer?oldid=96371704",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-supercomputer.webp",
+     "w": 320,
+     "h": 240,
+     "title": "Cray 2 Arts et Metiers dsc03940",
+     "credit": {
+      "by": "David.Monniaux",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Cray_2_Arts_et_Metiers_dsc03940.jpg",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+     }
+    }
+   },
+   {
+    "word": "desk",
+    "pos": "noun",
+    "phonetic": "/dɛsk/",
+    "meaning_vi": "bàn",
+    "emoji": null,
+    "example": {
+     "en": "A computer desk will have a computer inside or on top.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/desk?oldid=96429365",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-desk.webp",
+     "w": 320,
+     "h": 262,
+     "title": "Schreibtisch.2",
+     "credit": {
+      "by": "User:Mattes",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Schreibtisch.2.JPG"
+     }
+    }
+   },
+   {
+    "word": "furniture",
+    "pos": "noun",
+    "phonetic": "/ˈfɜː.nɪ.t͡ʃə/",
+    "meaning_vi": "đồ đạc",
+    "emoji": null,
+    "example": {
+     "en": "A desk is a piece of furniture where someone can sit and write, often with drawers or other places to put books, papers, pencils, pens and other things.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/furniture?oldid=96179888",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-furniture.webp",
+     "w": 320,
+     "h": 239,
+     "title": "Red sofa",
+     "credit": {
+      "by": "Lotus Head from Johannesburg, Gauteng, South Africa",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Red_sofa.jpg",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+     }
+    }
+   },
+   {
+    "word": "table",
+    "pos": "noun",
+    "phonetic": "/ˈteɪbl̩/",
+    "meaning_vi": "bàn",
+    "emoji": null,
+    "example": {
+     "en": "Unlike a table, there is only one side of the desk where somebody could sit.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/table?oldid=96570683",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-table.webp",
+     "w": 295,
+     "h": 221,
+     "title": "Table and chairs",
+     "credit": {
+      "by": "Original uploader was Saintswithin at simple.wikipedia",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Table_and_chairs.jpg"
+     }
+    }
+   },
+   {
+    "word": "keyboard",
+    "pos": "noun",
+    "phonetic": "/ˈki.bɔɹd/",
+    "meaning_vi": "bàn phím",
+    "emoji": null,
+    "example": {
+     "en": "The keyboard and mouse will pull out from underneath the desk.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/keyboard?oldid=96348339",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-keyboard.webp",
+     "w": 320,
+     "h": 240,
+     "title": "QWERTY HPkeyboard",
+     "credit": {
+      "by": "ChristianMan16",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:QWERTY_HPkeyboard.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+     }
+    }
+   },
+   {
+    "word": "organization",
+    "pos": "noun",
+    "phonetic": "/ˌɔː.ɡə.naɪˈzeɪ.ʃən/",
+    "meaning_vi": "tổ chức",
+    "emoji": null,
+    "example": {
+     "en": "It may also be a position within an organization with specific duties attached to it.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/organization?oldid=95866329",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "worker",
+    "pos": "noun",
+    "phonetic": "/ˈwɜː.kə/",
+    "meaning_vi": "công nhân",
+    "emoji": null,
+    "example": {
+     "en": "In modern use an office usually means the location where white-collar workers are employed.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/worker?oldid=96322834",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "account",
+    "pos": "noun",
+    "phonetic": "/əˈkaʊnt/",
+    "meaning_vi": "tài khoản",
+    "emoji": null,
+    "example": {
+     "en": "Electronic mail (or e-mail or email) is an Internet service that allows people who have an e-mail address (accounts) to send and receive electronic letters.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/account?oldid=96202302",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "mail",
+    "pos": "noun",
+    "phonetic": "/meɪl/",
+    "meaning_vi": "bưu chính, bưu điện",
+    "emoji": null,
+    "example": {
+     "en": "With e-mail, this is called spam.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/mail?oldid=96314019",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "spam",
+    "pos": "noun",
+    "phonetic": "/spæm/",
+    "meaning_vi": "thư rác",
+    "emoji": null,
+    "example": {
+     "en": "With e-mail, this is called spam.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/spam?oldid=96394391",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "processor",
+    "pos": "noun",
+    "phonetic": "/ˈpɹəʊˌsɛsə(ɹ)/",
+    "meaning_vi": "bộ xử lý",
+    "emoji": null,
+    "example": {
+     "en": "The processor of a computer is made from integrated circuits (chips) that contain many transistors.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/processor?oldid=95496016",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "information",
+    "pos": "noun",
+    "phonetic": "/ˌɪn.fəˈmeɪ.ʃn̩/",
+    "meaning_vi": "thông tin",
+    "emoji": null,
+    "example": {
+     "en": "Most computers are digital, which means that they represent information using binary digits, or bits.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/information?oldid=95732847",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "sit",
+    "pos": "verb",
+    "phonetic": "/sɪt/",
+    "meaning_vi": "ngồi",
+    "emoji": null,
+    "example": {
+     "en": "Unlike a table, there is only one side of the desk where somebody could sit.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/sit?oldid=96443851",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "mouse",
+    "pos": "noun",
+    "phonetic": "/maʊs/",
+    "meaning_vi": "chuột",
+    "emoji": null,
+    "example": {
+     "en": "The keyboard and mouse will pull out from underneath the desk.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/mouse?oldid=96435451",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   }
+  ],
+  "grammar": [
+   {
+    "rule": "article",
+    "uses": [
+     {
+      "before": "An",
+      "target": "office",
+      "after": "is generally a room or other area where administrative work is done.",
+      "note": "Sau mạo từ 'an' cần một danh từ (hoặc tính từ đứng trước danh từ).",
+      "vi": null
+     },
+     {
+      "before": "It may also be a",
+      "target": "position",
+      "after": "within an organization with specific duties attached to it.",
+      "note": "Sau mạo từ 'a' cần một danh từ (hoặc tính từ đứng trước danh từ).",
+      "vi": null
+     },
+     {
+      "before": "In modern use an office usually means the",
+      "target": "location",
+      "after": "where white-collar workers are employed.",
+      "note": "Sau mạo từ 'the' cần một danh từ (hoặc tính từ đứng trước danh từ).",
+      "vi": null
+     }
+    ]
+   },
+   {
+    "rule": "preposition",
+    "uses": [
+     {
+      "before": "For example, the office of",
+      "target": "treasurer",
+      "after": ", or cathedral as the bishop or archbishop's office within the diocese or archdiocese.",
+      "note": "Sau giới từ 'of' cần một danh từ hoặc V-ing.",
+      "vi": null
+     },
+     {
+      "before": "With",
+      "target": "e-mail",
+      "after": ", this is called spam.",
+      "note": "Sau giới từ 'with' cần một danh từ hoặc V-ing.",
+      "vi": null
+     },
+     {
+      "before": "Some programs used for",
+      "target": "sending",
+      "after": "and receiving mail can detect spam and filter it out nearly completely.",
+      "note": "Sau giới từ 'for' cần một danh từ hoặc V-ing.",
+      "vi": null
+     }
+    ]
+   },
+   {
+    "rule": "to-infinitive",
+    "uses": [
+     {
+      "before": "Electronic mail (or e-mail or email) is an Internet service that allows people who have an e-mail address (accounts) to",
+      "target": "send",
+      "after": "and receive electronic letters.",
+      "note": "Sau 'to' cần động từ nguyên mẫu (hoặc một danh từ nếu 'to' là giới từ).",
+      "vi": null
+     }
+    ]
+   },
+   {
+    "rule": "be",
+    "uses": [
+     {
+      "before": "Those are much like postal letters, except that they are",
+      "target": "delivered",
+      "after": "much faster than snail mail when sending over long distances, and are usually free.",
+      "note": "Sau 'are' có thể là tính từ, V-ing (tiếp diễn) hoặc quá khứ phân từ (bị động).",
+      "vi": null
+     },
+     {
+      "before": "The processor of a computer is",
+      "target": "made",
+      "after": "from integrated circuits (chips) that contain many transistors.",
+      "note": "Sau 'is' có thể là tính từ, V-ing (tiếp diễn) hoặc quá khứ phân từ (bị động).",
+      "vi": null
+     }
+    ]
+   },
+   {
+    "rule": "modal",
+    "uses": [
+     {
+      "before": "Like with regular mail, users may",
+      "target": "get",
+      "after": "a lot of unwanted mail.",
+      "note": "Sau động từ khiếm khuyết 'may' cần động từ nguyên mẫu không 'to'.",
+      "vi": null
+     },
+     {
+      "before": "A desk is a piece of furniture where someone can",
+      "target": "sit",
+      "after": "and write, often with drawers or other places to put books, papers, pencils, pens and other things.",
+      "note": "Sau động từ khiếm khuyết 'can' cần động từ nguyên mẫu không 'to'.",
+      "vi": null
+     },
+     {
+      "before": "The keyboard and mouse will",
+      "target": "pull",
+      "after": "out from underneath the desk.",
+      "note": "Sau động từ khiếm khuyết 'will' cần động từ nguyên mẫu không 'to'.",
+      "vi": null
+     }
+    ]
+   }
+  ]
+ },
+ "LOGISTICS": {
+  "photos": [
+   {
+    "src": "/topics/logistics-1.webp",
+    "w": 960,
+    "h": 640,
+    "title": "Food box packing facility during covid",
+    "credit": {
+     "by": "U.S. Department of Agriculture",
+     "license": "Public domain",
+     "url": "https://commons.wikimedia.org/wiki/File:Food_box_packing_facility_during_covid.jpg"
+    }
+   },
+   {
+    "src": "/topics/logistics-2.webp",
+    "w": 960,
+    "h": 720,
+    "title": "Centre, Odessa, Odessa Oblast, Ukraine - panoramio (247)",
+    "credit": {
+     "by": "Дмитрий Ванькевич",
+     "license": "CC BY-SA 3.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Centre,_Odessa,_Odessa_Oblast,_Ukraine_-_panoramio_(247).jpg",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+   },
+   {
+    "src": "/topics/logistics-3.webp",
+    "w": 939,
+    "h": 720,
+    "title": "Giurgiu - container cranes",
+    "credit": {
+     "by": "Tiia Monto",
+     "license": "CC BY-SA 4.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Giurgiu_-_container_cranes.jpg",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   },
+   {
+    "src": "/topics/logistics-4.webp",
+    "w": 960,
+    "h": 720,
+    "title": "Carcontainerequipment",
+    "credit": {
+     "by": "Claudio Elias",
+     "license": "Public domain",
+     "url": "https://commons.wikimedia.org/wiki/File:Carcontainerequipment.JPG"
+    }
+   },
+   {
+    "src": "/topics/logistics-5.webp",
+    "w": 960,
+    "h": 720,
+    "title": "Container ship sunshine spirit",
+    "credit": {
+     "by": "Thomas from USA",
+     "license": "CC BY 2.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Container_ship_sunshine_spirit.jpg",
+     "license_url": "https://creativecommons.org/licenses/by/2.0"
+    }
+   }
+  ],
+  "articles": [
+   {
+    "title": "Logistics",
+    "text": [
+     "A logistics company is an enterprise that provides services for the transportation, processing and storage of goods, assisting its customers in the process of promoting goods from the manufacturer to the consumer."
+    ],
+    "credit": {
+     "by": "Simple English Wikipedia",
+     "license": "CC BY-SA 4.0",
+     "url": "https://simple.wikipedia.org/wiki/Logistics?oldid=10693491",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+   },
+   {
+    "title": "Warehouse",
+    "text": [
+     "A warehouse is a commercial building for storage of goods. Warehouses are used by manufacturers, importers, exporters, wholesalers, transport businesses, customs, etc. They are usually large plain buildings in industrial areas of cities and towns. They have loading docks to load and unload trucks; or sometimes are loaded directly from railways, airports, or seaports. They also often have cranes and forklifts for moving goods, which are usually placed on ISO standard pallets loaded into pallet racks."
+    ],
+    "credit": {
+     "by": "Simple English Wikipedia",
+     "license": "CC BY-SA 4.0",
+     "url": "https://simple.wikipedia.org/wiki/Warehouse?oldid=9445871",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+   },
+   {
+    "title": "Forklift",
+    "text": [
+     "A forklift is a type of truck with large metal forks, used for carrying and raising things. It is commonly used in large warehouses. It may also be used outdoors to load and unload trucks and trailers."
+    ],
+    "credit": {
+     "by": "Simple English Wikipedia",
+     "license": "CC BY-SA 4.0",
+     "url": "https://simple.wikipedia.org/wiki/Forklift?oldid=11085158",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+   },
+   {
+    "title": "Truck",
+    "text": [
+     "A truck (or lorry in British English) is a motor vehicle used to transport cargo, goods, materials, or troops. The word \"truck\" comes from the Greek word \"trochos\", which means \"wheel\". Most trucks use diesel fuel. Trucks have variations in size, power, and configuration, with the smallest being mechanically similar to an automobile. Also, the road spreads the weight of the truck which means larger amounts can be carried than with trains on railroad tracks."
+    ],
+    "credit": {
+     "by": "Simple English Wikipedia",
+     "license": "CC BY-SA 4.0",
+     "url": "https://simple.wikipedia.org/wiki/Truck?oldid=11005723",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+   },
+   {
+    "title": "Harbor",
+    "text": [
+     "A harbor (American English) or harbour (British English) is a place where ships may shelter. Some harbors are used as ports to load and unload ships. The port will have quays or piers where the ships may be tied up and a transport system for taking goods inland. Often railway and road transport will be used. Goods also move by pipeline transport and by smaller ships on rivers."
+    ],
+    "credit": {
+     "by": "Simple English Wikipedia",
+     "license": "CC BY-SA 4.0",
+     "url": "https://simple.wikipedia.org/wiki/Harbor?oldid=10120058",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+   }
+  ],
+  "words": [
+   {
+    "word": "warehouse",
+    "pos": "noun",
+    "phonetic": "/ˈwɛə(ɹ)haʊs/",
+    "meaning_vi": "kho hàng, kho",
+    "emoji": null,
+    "example": {
+     "en": "A warehouse is a commercial building for storage of goods.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/warehouse?oldid=96408401",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-warehouse.webp",
+     "w": 320,
+     "h": 200,
+     "title": "Westhafen Berlin Aussicht von Beusselstr 04-2015 img1",
+     "credit": {
+      "by": "A.Savin",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Westhafen_Berlin_Aussicht_von_Beusselstr_04-2015_img1.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+     }
+    }
+   },
+   {
+    "word": "manufacturer",
+    "pos": "noun",
+    "phonetic": "/ˌmænjʊˈfæktʃəɹə/",
+    "meaning_vi": "người sản xuất",
+    "emoji": null,
+    "example": {
+     "en": "Warehouses are used by manufacturers, importers, exporters, wholesalers, transport businesses, customs, etc.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/manufacturer?oldid=96368277",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-manufacturer.webp",
+     "w": 320,
+     "h": 223,
+     "title": "Tesla auto bots",
+     "credit": {
+      "by": "Steve Jurvetson",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Tesla_auto_bots.jpg",
+      "license_url": "https://creativecommons.org/licenses/by/2.0"
+     }
+    }
+   },
+   {
+    "word": "railway",
+    "pos": "noun",
+    "phonetic": "/ˈɹeɪlˌweɪ/",
+    "meaning_vi": "đường sắt",
+    "emoji": null,
+    "example": {
+     "en": "They have loading docks to load and unload trucks; or sometimes are loaded directly from railways, airports, or seaports.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/railway?oldid=95632746",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-railway.webp",
+     "w": 320,
+     "h": 240,
+     "title": "Tren a las nubes cruzando Viaducto la Polvorilla",
+     "credit": {
+      "by": "Gavieiro Juan M",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Tren_a_las_nubes_cruzando_Viaducto_la_Polvorilla.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+     }
+    }
+   },
+   {
+    "word": "airport",
+    "pos": "noun",
+    "phonetic": "/ˈɛə.pɔːt/",
+    "meaning_vi": "sân bay, phi trường",
+    "emoji": null,
+    "example": {
+     "en": "They have loading docks to load and unload trucks; or sometimes are loaded directly from railways, airports, or seaports.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/airport?oldid=96343520",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-airport.webp",
+     "w": 320,
+     "h": 214,
+     "title": "Heathrow Terminal 5 (4694747344)",
+     "credit": {
+      "by": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Heathrow_Terminal_5_(4694747344).jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+     }
+    }
+   },
+   {
+    "word": "seaport",
+    "pos": "noun",
+    "phonetic": null,
+    "meaning_vi": "hải cảng",
+    "emoji": null,
+    "example": {
+     "en": "They have loading docks to load and unload trucks; or sometimes are loaded directly from railways, airports, or seaports.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/seaport?oldid=92689264",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-seaport.webp",
+     "w": 320,
+     "h": 240,
+     "title": "Piraeus harbor 3-2004",
+     "credit": {
+      "by": "Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Piraeus_harbor_3-2004.JPG",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+     }
+    }
+   },
+   {
+    "word": "forklift",
+    "pos": "noun",
+    "phonetic": "/ˈfɔɹklɪft/",
+    "meaning_vi": "xe nâng hạ",
+    "emoji": null,
+    "example": {
+     "en": "They also often have cranes and forklifts for moving goods, which are usually placed on ISO standard pallets loaded into pallet racks.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/forklift?oldid=94555920",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-forklift.webp",
+     "w": 320,
+     "h": 302,
+     "title": "1956 Toyota Model LA Forklift 01",
+     "credit": {
+      "by": "Mytho88",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:1956_Toyota_Model_LA_Forklift_01.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+     }
+    }
+   },
+   {
+    "word": "cargo",
+    "pos": "noun",
+    "phonetic": "/ˈkɑːɡəʊ/",
+    "meaning_vi": "hàng hóa, hàng hoá",
+    "emoji": null,
+    "example": {
+     "en": "A truck (or lorry in British English) is a motor vehicle used to transport cargo, goods, materials, or troops.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/cargo?oldid=96578075",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-cargo.webp",
+     "w": 320,
+     "h": 200,
+     "title": "75th Expeditionary Airlift Squadron Delivers Firetruck to Kenya",
+     "credit": {
+      "by": "USAFRICOM",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:75th_Expeditionary_Airlift_Squadron_Delivers_Firetruck_to_Kenya.jpg",
+      "license_url": "https://creativecommons.org/licenses/by/2.0"
+     }
+    }
+   },
+   {
+    "word": "ship",
+    "pos": "noun",
+    "phonetic": "/ʃɪp/",
+    "meaning_vi": "tàu thuỷ, tàu",
+    "emoji": null,
+    "example": {
+     "en": "Some harbors are used as ports to load and unload ships.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/ship?oldid=96583837",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-ship.webp",
+     "w": 274,
+     "h": 320,
+     "title": "Bateaugoelette",
+     "credit": {
+      "by": "Jon Sullivan",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Bateaugoelette.jpg"
+     }
+    }
+   },
+   {
+    "word": "pier",
+    "pos": "noun",
+    "phonetic": "/pɪə/",
+    "meaning_vi": "bến tàu",
+    "emoji": null,
+    "example": {
+     "en": "The port will have quays or piers where the ships may be tied up and a transport system for taking goods inland.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/pier?oldid=96369861",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-pier.webp",
+     "w": 320,
+     "h": 240,
+     "title": "Lake mapourika NZ",
+     "credit": {
+      "by": "Richard Palmer",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Lake_mapourika_NZ.jpeg",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+     }
+    }
+   },
+   {
+    "word": "logistics",
+    "pos": "noun",
+    "phonetic": "/ləˈd͡ʒɪstɪks/",
+    "meaning_vi": "hậu cần, tiếp vận",
+    "emoji": null,
+    "example": {
+     "en": "A logistics company is an enterprise that provides services for the transportation, processing and storage of goods, assisting its customers in the process of promoting goods from the manufacturer to the consumer.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/logistics?oldid=92135020",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "goods",
+    "pos": "noun",
+    "phonetic": "/ɡʊdz/",
+    "meaning_vi": "hàng hoá",
+    "emoji": null,
+    "example": {
+     "en": "A warehouse is a commercial building for storage of goods.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/goods?oldid=93697608",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "importer",
+    "pos": "noun",
+    "phonetic": "/ɪmˈpɔː(ɹ)tə(ɹ)/",
+    "meaning_vi": "người nhập khẩu, cơ quan nhập khẩu",
+    "emoji": null,
+    "example": {
+     "en": "Warehouses are used by manufacturers, importers, exporters, wholesalers, transport businesses, customs, etc.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/importer?oldid=93701175",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "exporter",
+    "pos": "noun",
+    "phonetic": null,
+    "meaning_vi": "người xuất khẩu, cơ quan xuất khẩu",
+    "emoji": null,
+    "example": {
+     "en": "Warehouses are used by manufacturers, importers, exporters, wholesalers, transport businesses, customs, etc.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/exporter?oldid=92007661",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "vehicle",
+    "pos": "noun",
+    "phonetic": "/ˈviː.ɪ.kəl/",
+    "meaning_vi": "xe cộ, xe",
+    "emoji": null,
+    "example": {
+     "en": "A truck (or lorry in British English) is a motor vehicle used to transport cargo, goods, materials, or troops.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/vehicle?oldid=96411118",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "automobile",
+    "pos": "noun",
+    "phonetic": "/ˈɔː.tə.məˌbiːl/",
+    "meaning_vi": "xe hơi, ô tô",
+    "emoji": null,
+    "example": {
+     "en": "Trucks have variations in size, power, and configuration, with the smallest being mechanically similar to an automobile.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/automobile?oldid=96577609",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "river",
+    "pos": "noun",
+    "phonetic": "/ˈɹɪvə/",
+    "meaning_vi": "sông, giang",
+    "emoji": null,
+    "example": {
+     "en": "Goods also move by pipeline transport and by smaller ships on rivers.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/river/translations?oldid=96432219",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   }
+  ],
+  "grammar": [
+   {
+    "rule": "article",
+    "uses": [
+     {
+      "before": "A",
+      "target": "warehouse",
+      "after": "is a commercial building for storage of goods.",
+      "note": "Sau mạo từ 'a' cần một danh từ (hoặc tính từ đứng trước danh từ).",
+      "vi": null
+     },
+     {
+      "before": "A",
+      "target": "forklift",
+      "after": "is a type of truck with large metal forks, used for carrying and raising things.",
+      "note": "Sau mạo từ 'a' cần một danh từ (hoặc tính từ đứng trước danh từ).",
+      "vi": null
+     },
+     {
+      "before": "A",
+      "target": "truck",
+      "after": "(or lorry in British English) is a motor vehicle used to transport cargo, goods, materials, or troops.",
+      "note": "Sau mạo từ 'a' cần một danh từ (hoặc tính từ đứng trước danh từ).",
+      "vi": null
+     }
+    ]
+   },
+   {
+    "rule": "be",
+    "uses": [
+     {
+      "before": "Warehouses are",
+      "target": "used",
+      "after": "by manufacturers, importers, exporters, wholesalers, transport businesses, customs, etc.",
+      "note": "Sau 'are' có thể là tính từ, V-ing (tiếp diễn) hoặc quá khứ phân từ (bị động).",
+      "vi": null
+     },
+     {
+      "before": "Also, the road spreads the weight of the truck which means larger amounts can be",
+      "target": "carried",
+      "after": "than with trains on railroad tracks.",
+      "note": "Sau 'be' có thể là tính từ, V-ing (tiếp diễn) hoặc quá khứ phân từ (bị động).",
+      "vi": null
+     },
+     {
+      "before": "The port will have quays or piers where the ships may be",
+      "target": "tied",
+      "after": "up and a transport system for taking goods inland.",
+      "note": "Sau 'be' có thể là tính từ, V-ing (tiếp diễn) hoặc quá khứ phân từ (bị động).",
+      "vi": null
+     }
+    ]
+   },
+   {
+    "rule": "preposition",
+    "uses": [
+     {
+      "before": "They are usually large plain buildings in industrial areas of",
+      "target": "cities",
+      "after": "and towns.",
+      "note": "Sau giới từ 'of' cần một danh từ hoặc V-ing.",
+      "vi": null
+     },
+     {
+      "before": "They also often have cranes and forklifts for",
+      "target": "moving",
+      "after": "goods, which are usually placed on ISO standard pallets loaded into pallet racks.",
+      "note": "Sau giới từ 'for' cần một danh từ hoặc V-ing.",
+      "vi": null
+     },
+     {
+      "before": "Trucks have variations in",
+      "target": "size",
+      "after": ", power, and configuration, with the smallest being mechanically similar to an automobile.",
+      "note": "Sau giới từ 'in' cần một danh từ hoặc V-ing.",
+      "vi": null
+     }
+    ]
+   },
+   {
+    "rule": "to-infinitive",
+    "uses": [
+     {
+      "before": "They have loading docks to",
+      "target": "load",
+      "after": "and unload trucks; or sometimes are loaded directly from railways, airports, or seaports.",
+      "note": "Sau 'to' cần động từ nguyên mẫu (hoặc một danh từ nếu 'to' là giới từ).",
+      "vi": null
+     }
+    ]
+   },
+   {
+    "rule": "modal",
+    "uses": [
+     {
+      "before": "A harbor (American English) or harbour (British English) is a place where ships may",
+      "target": "shelter",
+      "after": ".",
+      "note": "Sau động từ khiếm khuyết 'may' cần động từ nguyên mẫu không 'to'.",
+      "vi": null
+     }
+    ]
+   }
+  ]
+ },
+ "AIRPORT": {
+  "photos": [
+   {
+    "src": "/topics/airport-1.webp",
+    "w": 960,
+    "h": 641,
+    "title": "Helsinki airport departure hall 2",
+    "credit": {
+     "by": "kallerna",
+     "license": "CC BY-SA 4.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Helsinki_airport_departure_hall_2.jpg",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   },
+   {
+    "src": "/topics/airport-2.webp",
+    "w": 960,
+    "h": 540,
+    "title": "Check-in, Terminal 3, Frankfurt (20260517-P1075387 cropped)",
+    "credit": {
+     "by": "Matti Blume",
+     "license": "CC BY-SA 4.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Check-in,_Terminal_3,_Frankfurt_(20260517-P1075387_cropped).jpg",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.en"
+    }
+   },
+   {
+    "src": "/topics/airport-3.webp",
+    "w": 960,
+    "h": 720,
+    "title": "Kualanamu Check-in area",
+    "credit": {
+     "by": "Gerald Waldo Luis",
+     "license": "CC BY-SA 4.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Kualanamu_Check-in_area.jpg",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   },
+   {
+    "src": "/topics/airport-4.webp",
+    "w": 960,
+    "h": 720,
+    "title": "Vance Amory Airport facade, June 2006",
+    "credit": {
+     "by": "Yusuke Toyoda",
+     "license": "CC BY-SA 2.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Vance_Amory_Airport_facade,_June_2006.jpg",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+   },
+   {
+    "src": "/topics/airport-5.webp",
+    "w": 960,
+    "h": 633,
+    "title": "Helsinki airport departure hall 1",
+    "credit": {
+     "by": "kallerna",
+     "license": "CC BY-SA 4.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Helsinki_airport_departure_hall_1.jpg",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   }
+  ],
+  "articles": [
+   {
+    "title": "Airport",
+    "text": [
+     "An airport is a place where airplanes can land or take off. Most airports in the world have only a long strip of level ground called a runway. Many airports have buildings which are used to hold airplanes and passengers. A building that holds passengers waiting for their planes or luggage is called a terminal. The sections between planes and the terminal are called \"gates\". Airports also have buildings called hangars to hold planes when they are not used. Some airports have buildings to control the airport, like a control tower which tells planes where to go.",
+     "An international airport is a large airport that airplanes can use to fly to and from other countries. A domestic airport is an airport which is usually smaller and only has airplanes coming from different places in the same country. Most international airports have shops and restaurants for airplane passengers to use."
+    ],
+    "credit": {
+     "by": "Simple English Wikipedia",
+     "license": "CC BY-SA 4.0",
+     "url": "https://simple.wikipedia.org/wiki/Airport?oldid=11053082",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+   },
+   {
+    "title": "Airplane",
+    "text": [
+     "An airplane, also known as an aeroplane or just plane, is a fixed-wing aircraft. It moves by thrust from a jet engine, propeller, or rocket engine. Airplanes come in many shapes and sizes. The use of aircraft is called aviation. Airplanes are used for many things including recreation, transportation of goods and people, military, and research.",
+     "Airplanes fly between many cities all over the world, carrying people and cargo. Big cities usually have an international airport, where large airplanes can land and take off safely. Some large cities like New York City and London have more than one airport. Two major makers of airplanes are Airbus and Boeing.",
+     "Statistics show that riding in a plane is safer than driving in a car."
+    ],
+    "credit": {
+     "by": "Simple English Wikipedia",
+     "license": "CC BY-SA 4.0",
+     "url": "https://simple.wikipedia.org/wiki/Airplane?oldid=10926601",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+   }
+  ],
+  "words": [
+   {
+    "word": "airport",
+    "pos": "noun",
+    "phonetic": "/ˈɛə.pɔːt/",
+    "meaning_vi": "sân bay, phi trường",
+    "emoji": null,
+    "example": {
+     "en": "An airport is a place where airplanes can land or take off.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/airport?oldid=96343520",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-airport.webp",
+     "w": 320,
+     "h": 214,
+     "title": "Heathrow Terminal 5 (4694747344)",
+     "credit": {
+      "by": "Aero Icarus from Zürich, Switzerland",
+      "license": "CC BY-SA 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Heathrow_Terminal_5_(4694747344).jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+     }
+    }
+   },
+   {
+    "word": "airplane",
+    "pos": "noun",
+    "phonetic": "/ˈɛəˌpleɪ̯n/",
+    "meaning_vi": "máy bay, tàu bay",
+    "emoji": null,
+    "example": {
+     "en": "Airplanes come in many shapes and sizes.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/airplane?oldid=96343522",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-airplane.webp",
+     "w": 320,
+     "h": 213,
+     "title": "ANA 777-300 Taking off from JFK",
+     "credit": {
+      "by": "Quintin Soloviev",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:ANA_777-300_Taking_off_from_JFK.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+     }
+    }
+   },
+   {
+    "word": "luggage",
+    "pos": "noun",
+    "phonetic": "/ˈlʌɡɪd͡ʒ/",
+    "meaning_vi": "hành lý",
+    "emoji": null,
+    "example": {
+     "en": "A building that holds passengers waiting for their planes or luggage is called a terminal.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/luggage?oldid=95465858",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-luggage.webp",
+     "w": 213,
+     "h": 320,
+     "title": "Trunk of Questions",
+     "credit": {
+      "by": "Suyash Dwivedi",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Trunk_of_Questions.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+     }
+    }
+   },
+   {
+    "word": "terminal",
+    "pos": "noun",
+    "phonetic": "/ˈtɜːmɪnəl/",
+    "meaning_vi": "nhà ga",
+    "emoji": null,
+    "example": {
+     "en": "The sections between planes and the terminal are called \"gates\".",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/terminal?oldid=96371965",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-terminal.webp",
+     "w": 320,
+     "h": 240,
+     "title": "Heathrow Terminal 5 airside 020",
+     "credit": {
+      "by": "Dbx54",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Heathrow_Terminal_5_airside_020.JPG"
+     }
+    }
+   },
+   {
+    "word": "fly",
+    "pos": "verb",
+    "phonetic": "/flaɪ/",
+    "meaning_vi": "bay",
+    "emoji": null,
+    "example": {
+     "en": "Airplanes fly between many cities all over the world, carrying people and cargo.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/fly/translations?oldid=95800230",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-fly.webp",
+     "w": 320,
+     "h": 240,
+     "title": "Tern01",
+     "credit": {
+      "by": "Christian Bickel",
+      "license": "CC BY-SA 2.0 de",
+      "url": "https://commons.wikimedia.org/wiki/File:Tern01.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en"
+     }
+    }
+   },
+   {
+    "word": "shop",
+    "pos": "noun",
+    "phonetic": "/ʃɒp/",
+    "meaning_vi": "cửa hàng, hiệu",
+    "emoji": null,
+    "example": {
+     "en": "Most international airports have shops and restaurants for airplane passengers to use.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/shop?oldid=96174692",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-shop.webp",
+     "w": 320,
+     "h": 192,
+     "title": "Bookstore in Scarborough 01",
+     "credit": {
+      "by": "Immanuel Giel",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Bookstore_in_Scarborough_01.JPG"
+     }
+    }
+   },
+   {
+    "word": "restaurant",
+    "pos": "noun",
+    "phonetic": "/ˈɹɛs.t(ə.)ɹɒnt/",
+    "meaning_vi": "quán ăn",
+    "emoji": null,
+    "example": {
+     "en": "Most international airports have shops and restaurants for airplane passengers to use.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/restaurant?oldid=96370853",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-restaurant.webp",
+     "w": 320,
+     "h": 240,
+     "title": "Cabaret de la Boheme 1, Paris 24 August 2013",
+     "credit": {
+      "by": "flightlog",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Cabaret_de_la_Boheme_1,_Paris_24_August_2013.jpg",
+      "license_url": "https://creativecommons.org/licenses/by/2.0"
+     }
+    }
+   },
+   {
+    "word": "passenger",
+    "pos": "noun",
+    "phonetic": "/ˈpæs.ɪn.d͡ʒə/",
+    "meaning_vi": "hành khách",
+    "emoji": null,
+    "example": {
+     "en": "Many airports have buildings which are used to hold airplanes and passengers.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/passenger?oldid=96314374",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-passenger.webp",
+     "w": 178,
+     "h": 320,
+     "title": "Aklbusway13",
+     "credit": {
+      "by": "Nankai",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Aklbusway13.jpg"
+     }
+    }
+   },
+   {
+    "word": "jet engine",
+    "pos": "noun",
+    "phonetic": null,
+    "meaning_vi": "động cơ phản lực không khí",
+    "emoji": null,
+    "example": {
+     "en": "It moves by thrust from a jet engine, propeller, or rocket engine.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/jet_engine?oldid=92885289",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-jet-engine.webp",
+     "w": 320,
+     "h": 240,
+     "title": "Lavi engine PW1120 DSCN4242",
+     "credit": {
+      "by": "Nova13",
+      "license": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Lavi_engine_PW1120_DSCN4242.JPG",
+      "license_url": "https://creativecommons.org/licenses/by/3.0"
+     }
+    }
+   },
+   {
+    "word": "propeller",
+    "pos": "noun",
+    "phonetic": "/pɹəˈpɛl.ə/",
+    "meaning_vi": "cánh quạt, chân vịt",
+    "emoji": null,
+    "example": {
+     "en": "It moves by thrust from a jet engine, propeller, or rocket engine.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/propeller?oldid=96582916",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-propeller.webp",
+     "w": 229,
+     "h": 320,
+     "title": "Propeller EP-3E 1500x2100",
+     "credit": {
+      "by": "Photographer’s Mate 2nd Class Michael Sandberg",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Propeller_EP-3E_1500x2100.jpg"
+     }
+    }
+   },
+   {
+    "word": "rocket engine",
+    "pos": "noun",
+    "phonetic": null,
+    "meaning_vi": "động cơ tên lửa",
+    "emoji": null,
+    "example": {
+     "en": "It moves by thrust from a jet engine, propeller, or rocket engine.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/rocket_engine?oldid=92885329",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-rocket-engine.webp",
+     "w": 256,
+     "h": 320,
+     "title": "RS-68 rocket engine test",
+     "credit": {
+      "by": "NASA",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:RS-68_rocket_engine_test.jpg"
+     }
+    }
+   },
+   {
+    "word": "aircraft",
+    "pos": "noun",
+    "phonetic": "/ˈɛə.kɹɑːft/",
+    "meaning_vi": "phi cơ",
+    "emoji": null,
+    "example": {
+     "en": "The use of aircraft is called aviation.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/aircraft?oldid=96429243",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-aircraft.webp",
+     "w": 320,
+     "h": 170,
+     "title": "Emirates Airbus A380-861 A6-EER MUC 2015 01",
+     "credit": {
+      "by": "Julian Herzog (Website)",
+      "license": "CC BY 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Emirates_Airbus_A380-861_A6-EER_MUC_2015_01.jpg",
+      "license_url": "https://creativecommons.org/licenses/by/4.0"
+     }
+    }
+   },
+   {
+    "word": "cargo",
+    "pos": "noun",
+    "phonetic": "/ˈkɑːɡəʊ/",
+    "meaning_vi": "hàng hóa, hàng hoá",
+    "emoji": null,
+    "example": {
+     "en": "Airplanes fly between many cities all over the world, carrying people and cargo.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/cargo?oldid=96578075",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-cargo.webp",
+     "w": 320,
+     "h": 200,
+     "title": "75th Expeditionary Airlift Squadron Delivers Firetruck to Kenya",
+     "credit": {
+      "by": "USAFRICOM",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:75th_Expeditionary_Airlift_Squadron_Delivers_Firetruck_to_Kenya.jpg",
+      "license_url": "https://creativecommons.org/licenses/by/2.0"
+     }
+    }
+   },
+   {
+    "word": "hangar",
+    "pos": "noun",
+    "phonetic": "/ˈhæŋə/",
+    "meaning_vi": "hăng ga, nhà chứa máy bay",
+    "emoji": null,
+    "example": {
+     "en": "Airports also have buildings called hangars to hold planes when they are not used.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/hangar?oldid=96188779",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "tower",
+    "pos": "noun",
+    "phonetic": "/ˈtaʊ.ə(ɹ)/",
+    "meaning_vi": "tháp",
+    "emoji": null,
+    "example": {
+     "en": "Some airports have buildings to control the airport, like a control tower which tells planes where to go.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/tower?oldid=96360493",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "international",
+    "pos": "adj",
+    "phonetic": "/ˌɪn.təˈnæʃ.(ə.)n(ə)l/",
+    "meaning_vi": "quốc tế",
+    "emoji": null,
+    "example": {
+     "en": "Most international airports have shops and restaurants for airplane passengers to use.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/international?oldid=96365095",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "country",
+    "pos": "noun",
+    "phonetic": "/ˈkʌntɹi/",
+    "meaning_vi": "đất nước",
+    "emoji": null,
+    "example": {
+     "en": "An international airport is a large airport that airplanes can use to fly to and from other countries.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/country?oldid=96562660",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "aviation",
+    "pos": "noun",
+    "phonetic": "/ˌeɪ̯.viːˈeɪ̯.ʃən/",
+    "meaning_vi": "hàng không",
+    "emoji": null,
+    "example": {
+     "en": "The use of aircraft is called aviation.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/aviation?oldid=90752312",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "research",
+    "pos": "noun",
+    "phonetic": "/ɹɪˈsɜːt͡ʃ/",
+    "meaning_vi": "nghiên cứu",
+    "emoji": null,
+    "example": {
+     "en": "Airplanes are used for many things including recreation, transportation of goods and people, military, and research.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/research?oldid=96370827",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   }
+  ],
+  "grammar": [
+   {
+    "rule": "article",
+    "uses": [
+     {
+      "before": "An",
+      "target": "airport",
+      "after": "is a place where airplanes can land or take off.",
+      "note": "Sau mạo từ 'an' cần một danh từ (hoặc tính từ đứng trước danh từ).",
+      "vi": null
+     },
+     {
+      "before": "Most airports in the",
+      "target": "world",
+      "after": "have only a long strip of level ground called a runway.",
+      "note": "Sau mạo từ 'the' cần một danh từ (hoặc tính từ đứng trước danh từ).",
+      "vi": null
+     },
+     {
+      "before": "A",
+      "target": "building",
+      "after": "that holds passengers waiting for their planes or luggage is called a terminal.",
+      "note": "Sau mạo từ 'a' cần một danh từ (hoặc tính từ đứng trước danh từ).",
+      "vi": null
+     }
+    ]
+   },
+   {
+    "rule": "be",
+    "uses": [
+     {
+      "before": "Many airports have buildings which are",
+      "target": "used",
+      "after": "to hold airplanes and passengers.",
+      "note": "Sau 'are' có thể là tính từ, V-ing (tiếp diễn) hoặc quá khứ phân từ (bị động).",
+      "vi": null
+     },
+     {
+      "before": "The sections between planes and the terminal are",
+      "target": "called",
+      "after": "\"gates\".",
+      "note": "Sau 'are' có thể là tính từ, V-ing (tiếp diễn) hoặc quá khứ phân từ (bị động).",
+      "vi": null
+     },
+     {
+      "before": "Statistics show that riding in a plane is",
+      "target": "safer",
+      "after": "than driving in a car.",
+      "note": "Sau 'is' có thể là tính từ, V-ing (tiếp diễn) hoặc quá khứ phân từ (bị động).",
+      "vi": null
+     }
+    ]
+   },
+   {
+    "rule": "to-infinitive",
+    "uses": [
+     {
+      "before": "Airports also have buildings called hangars to",
+      "target": "hold",
+      "after": "planes when they are not used.",
+      "note": "Sau 'to' cần động từ nguyên mẫu (hoặc một danh từ nếu 'to' là giới từ).",
+      "vi": null
+     },
+     {
+      "before": "Some airports have buildings to control the airport, like a control tower which tells planes where to",
+      "target": "go",
+      "after": ".",
+      "note": "Sau 'to' cần động từ nguyên mẫu (hoặc một danh từ nếu 'to' là giới từ).",
+      "vi": null
+     }
+    ]
+   },
+   {
+    "rule": "modal",
+    "uses": [
+     {
+      "before": "An international airport is a large airport that airplanes can",
+      "target": "use",
+      "after": "to fly to and from other countries.",
+      "note": "Sau động từ khiếm khuyết 'can' cần động từ nguyên mẫu không 'to'.",
+      "vi": null
+     },
+     {
+      "before": "Big cities usually have an international airport, where large airplanes can",
+      "target": "land",
+      "after": "and take off safely.",
+      "note": "Sau động từ khiếm khuyết 'can' cần động từ nguyên mẫu không 'to'.",
+      "vi": null
+     }
+    ]
+   },
+   {
+    "rule": "preposition",
+    "uses": [
+     {
+      "before": "Most international airports have shops and restaurants for",
+      "target": "airplane",
+      "after": "passengers to use.",
+      "note": "Sau giới từ 'for' cần một danh từ hoặc V-ing.",
+      "vi": null
+     },
+     {
+      "before": "It moves by",
+      "target": "thrust",
+      "after": "from a jet engine, propeller, or rocket engine.",
+      "note": "Sau giới từ 'by' cần một danh từ hoặc V-ing.",
+      "vi": null
+     },
+     {
+      "before": "The use of",
+      "target": "aircraft",
+      "after": "is called aviation.",
+      "note": "Sau giới từ 'of' cần một danh từ hoặc V-ing.",
+      "vi": null
+     }
+    ]
+   }
+  ]
+ },
+ "HOTEL": {
+  "photos": [
+   {
+    "src": "/topics/hotel-1.webp",
+    "w": 960,
+    "h": 670,
+    "title": "Konstanz - Rezeption Hotel Halm",
+    "credit": {
+     "by": "MBq",
+     "license": "CC BY-SA 4.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Konstanz_-_Rezeption_Hotel_Halm.jpg",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   },
+   {
+    "src": "/topics/hotel-2.webp",
+    "w": 960,
+    "h": 638,
+    "title": "13-02-27-wiesbaden-nassauer-hof-by-RalfR-021",
+    "credit": {
+     "by": "Ralf Roletschek",
+     "license": "CC BY 3.0",
+     "url": "https://commons.wikimedia.org/wiki/File:13-02-27-wiesbaden-nassauer-hof-by-RalfR-021.jpg",
+     "license_url": "https://creativecommons.org/licenses/by/3.0"
+    }
+   },
+   {
+    "src": "/topics/hotel-3.webp",
+    "w": 960,
+    "h": 600,
+    "title": "MezzanineHotelChristianiaTeater",
+    "credit": {
+     "by": "Orjanarvola",
+     "license": "CC BY-SA 4.0",
+     "url": "https://commons.wikimedia.org/wiki/File:MezzanineHotelChristianiaTeater.jpg",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   },
+   {
+    "src": "/topics/hotel-4.webp",
+    "w": 960,
+    "h": 720,
+    "title": "2-osobowy comfort Hotel Bartis",
+    "credit": {
+     "by": "Maz3LT0v92",
+     "license": "CC BY-SA 4.0",
+     "url": "https://commons.wikimedia.org/wiki/File:2-osobowy_comfort_Hotel_Bartis.jpg",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   },
+   {
+    "src": "/topics/hotel-5.webp",
+    "w": 960,
+    "h": 659,
+    "title": "Grand Hotel de l'Europe, Bad Gastein 03",
+    "credit": {
+     "by": "Naturpuur",
+     "license": "CC BY-SA 4.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Grand_Hotel_de_l%27Europe,_Bad_Gastein_03.jpg",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   }
+  ],
+  "articles": [
+   {
+    "title": "Hotel",
+    "text": [
+     "A hotel or a guest-house is a large building with many rooms, where people can sleep when they are not at home. A motel is a hotel especially for motorists - people who drive cars - where the room door usually opens into the parking lot rather than to an interior corridor. Inn is sometimes used to mean a smaller hotel. Guest house can also mean an accessory dwelling unit. An extended stay hotel is one where suites are rented by the week.",
+     "Some hotels have a swimming pool. Some hotels are called capsule hotels (in Japan)."
+    ],
+    "credit": {
+     "by": "Simple English Wikipedia",
+     "license": "CC BY-SA 4.0",
+     "url": "https://simple.wikipedia.org/wiki/Hotel?oldid=11021854",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+   },
+   {
+    "title": "Tourism",
+    "text": [
+     "Tourism means people traveling for fun and adventure. It includes activities such as sightseeing and camping. People who travel for fun are called \"tourists\". Places where many tourists stay are sometimes called \"resorts\". Places that people go to for tourism are called tourist destinations.",
+     "People from cold places sometimes like to relax in the sun. Many people from northern Europe or North America travel to warmer places and visit beaches."
+    ],
+    "credit": {
+     "by": "Simple English Wikipedia",
+     "license": "CC BY-SA 4.0",
+     "url": "https://simple.wikipedia.org/wiki/Tourism?oldid=11106765",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+   },
+   {
+    "title": "Travel",
+    "text": [
+     "Some people travel on their vacation, to visit other towns, cities, or countries. This is tourism. These people stay overnight in hotels, hostels, motels, apartments or bed and breakfast. Some prefer camping. Through the centuries, modes of travel have changed. Some people (travel writers) write about travelling, as in autobiographies or journals. Some write guide books suggesting places to go."
+    ],
+    "credit": {
+     "by": "Simple English Wikipedia",
+     "license": "CC BY-SA 4.0",
+     "url": "https://simple.wikipedia.org/wiki/Travel?oldid=11095758",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+   }
+  ],
+  "words": [
+   {
+    "word": "hotel",
+    "pos": "noun",
+    "phonetic": "/hɒˈtɛl/",
+    "meaning_vi": "khách sạn",
+    "emoji": null,
+    "example": {
+     "en": "Inn is sometimes used to mean a smaller hotel.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/hotel?oldid=96453936",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-hotel.webp",
+     "w": 320,
+     "h": 213,
+     "title": "Singapore (SG), Marina Bay Sands Hotel -- 2019 -- 4458",
+     "credit": {
+      "by": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Singapore_(SG),_Marina_Bay_Sands_Hotel_--_2019_--_4458.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+     }
+    }
+   },
+   {
+    "word": "door",
+    "pos": "noun",
+    "phonetic": "/do(ː)ɹ/",
+    "meaning_vi": "cửa",
+    "emoji": null,
+    "example": {
+     "en": "A motel is a hotel especially for motorists - people who drive cars - where the room door usually opens into the parking lot rather than to an interior corridor.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/door?oldid=96430805",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-door.webp",
+     "w": 320,
+     "h": 213,
+     "title": "בניין הטכניון ההיסטורי - הדר הכרמל (32)",
+     "credit": {
+      "by": "Chenspec",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:%D7%91%D7%A0%D7%99%D7%99%D7%9F_%D7%94%D7%98%D7%9B%D7%A0%D7%99%D7%95%D7%9F_%D7%94%D7%94%D7%99%D7%A1%D7%98%D7%95%D7%A8%D7%99_-_%D7%94%D7%93%D7%A8_%D7%94%D7%9B%D7%A8%D7%9E%D7%9C_(32).JPG",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+     }
+    }
+   },
+   {
+    "word": "parking lot",
+    "pos": "noun",
+    "phonetic": null,
+    "meaning_vi": "bãi giữ xe, bãi đậu xe",
+    "emoji": null,
+    "example": {
+     "en": "A motel is a hotel especially for motorists - people who drive cars - where the room door usually opens into the parking lot rather than to an interior corridor.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/parking_lot?oldid=96189311",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-parking-lot.webp",
+     "w": 320,
+     "h": 240,
+     "title": "Car park -8",
+     "credit": {
+      "by": "heartbeaz",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Car_park_-8.jpg",
+      "license_url": "https://creativecommons.org/licenses/by/2.0"
+     }
+    }
+   },
+   {
+    "word": "swimming pool",
+    "pos": "noun",
+    "phonetic": "/ˈswɪmɪŋ ˌpuːl/",
+    "meaning_vi": "hồ bơi, bể bơi",
+    "emoji": null,
+    "example": {
+     "en": "Some hotels have a swimming pool.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/swimming_pool?oldid=95644148",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-swimming-pool.webp",
+     "w": 320,
+     "h": 212,
+     "title": "Outdoor Swimming Pool on a Sunny Day",
+     "credit": {
+      "by": "www.localfitness.com.au",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Outdoor_Swimming_Pool_on_a_Sunny_Day.JPG",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+     }
+    }
+   },
+   {
+    "word": "resort",
+    "pos": "noun",
+    "phonetic": "/ɹɪˈzɔːt/",
+    "meaning_vi": "khu nghỉ dưỡng",
+    "emoji": null,
+    "example": {
+     "en": "Places where many tourists stay are sometimes called \"resorts\".",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/resort?oldid=96400462",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-resort.webp",
+     "w": 320,
+     "h": 213,
+     "title": "Town and Country fh000023",
+     "credit": {
+      "by": "David Monniaux",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Town_and_Country_fh000023.jpg",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+     }
+    }
+   },
+   {
+    "word": "tourism",
+    "pos": "noun",
+    "phonetic": "/ˈtʊəɹɪzəm/",
+    "meaning_vi": "du lịch",
+    "emoji": null,
+    "example": {
+     "en": "Tourism means people traveling for fun and adventure.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/tourism?oldid=96372122",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-tourism.webp",
+     "w": 320,
+     "h": 240,
+     "title": "Kokoda track Papua New Guinea",
+     "credit": {
+      "by": "Luke Brindley",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Kokoda_track_Papua_New_Guinea.JPG",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+     }
+    }
+   },
+   {
+    "word": "travel",
+    "pos": "verb",
+    "phonetic": "/ˈtɹævəl/",
+    "meaning_vi": "du lịch",
+    "emoji": null,
+    "example": {
+     "en": "People who travel for fun are called \"tourists\".",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/travel?oldid=95982845",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-travel.webp",
+     "w": 320,
+     "h": 240,
+     "title": "El viaxeru d'Urculo",
+     "credit": {
+      "by": "Astur",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:El_viaxeru_d%27Urculo.JPG"
+     }
+    }
+   },
+   {
+    "word": "tourist",
+    "pos": "noun",
+    "phonetic": "/ˈtʊəɹɪst/",
+    "meaning_vi": "khách du lịch",
+    "emoji": null,
+    "example": {
+     "en": "People who travel for fun are called \"tourists\".",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/tourist?oldid=96372123",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-tourist.webp",
+     "w": 320,
+     "h": 240,
+     "title": "Kokoda track Papua New Guinea",
+     "credit": {
+      "by": "Luke Brindley",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Kokoda_track_Papua_New_Guinea.JPG",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+     }
+    }
+   },
+   {
+    "word": "beach",
+    "pos": "noun",
+    "phonetic": "/biːt͡ʃ/",
+    "meaning_vi": "bãi biển",
+    "emoji": null,
+    "example": {
+     "en": "Many people from northern Europe or North America travel to warmer places and visit beaches.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/beach?oldid=96320019",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-beach.webp",
+     "w": 320,
+     "h": 285,
+     "title": "Man o'war cove near lulworth dorset arp",
+     "credit": {
+      "by": "Adrian Pingstone (Arpingstone)",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Man_o%27war_cove_near_lulworth_dorset_arp.jpg"
+     }
+    }
+   },
+   {
+    "word": "apartment",
+    "pos": "noun",
+    "phonetic": "/əˈpɑːt.mənt/",
+    "meaning_vi": "căn hộ",
+    "emoji": null,
+    "example": {
+     "en": "These people stay overnight in hotels, hostels, motels, apartments or bed and breakfast.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/apartment?oldid=95456681",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-apartment.webp",
+     "w": 320,
+     "h": 212,
+     "title": "AIMCO apartment interior",
+     "credit": {
+      "by": "Architecturist",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:AIMCO_apartment_interior.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+     }
+    }
+   },
+   {
+    "word": "car",
+    "pos": "noun",
+    "phonetic": "/kɑː/",
+    "meaning_vi": "xe hơi, ô tô",
+    "emoji": null,
+    "example": {
+     "en": "A motel is a hotel especially for motorists - people who drive cars - where the room door usually opens into the parking lot rather than to an interior corridor.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/car?oldid=96360572",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "corridor",
+    "pos": "noun",
+    "phonetic": "/ˈkɒɹɪdɔː/",
+    "meaning_vi": "hành lang",
+    "emoji": null,
+    "example": {
+     "en": "A motel is a hotel especially for motorists - people who drive cars - where the room door usually opens into the parking lot rather than to an interior corridor.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/corridor?oldid=96345850",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "capsule hotel",
+    "pos": "noun",
+    "phonetic": null,
+    "meaning_vi": "khách sạn con nhộng",
+    "emoji": null,
+    "example": {
+     "en": "Some hotels are called capsule hotels (in Japan).",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/capsule_hotel?oldid=95425733",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "camping",
+    "pos": "noun",
+    "phonetic": "/ˈkæmp.ɪŋ/",
+    "meaning_vi": "cắm trại",
+    "emoji": null,
+    "example": {
+     "en": "It includes activities such as sightseeing and camping.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/camping?oldid=95531201",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "autobiography",
+    "pos": "noun",
+    "phonetic": "/ˌɔː.tə.baɪˈɒɡ.ɹə.fi/",
+    "meaning_vi": "tự truyện",
+    "emoji": null,
+    "example": {
+     "en": "Some people (travel writers) write about travelling, as in autobiographies or journals.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/autobiography?oldid=96344324",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "journal",
+    "pos": "noun",
+    "phonetic": "/ˈd͡ʒɝnəl/",
+    "meaning_vi": "nhật ký, nhật trình",
+    "emoji": null,
+    "example": {
+     "en": "Some people (travel writers) write about travelling, as in autobiographies or journals.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/journal?oldid=95981427",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   }
+  ],
+  "grammar": [
+   {
+    "rule": "article",
+    "uses": [
+     {
+      "before": "A",
+      "target": "hotel",
+      "after": "or a guest-house is a large building with many rooms, where people can sleep when they are not at home.",
+      "note": "Sau mạo từ 'a' cần một danh từ (hoặc tính từ đứng trước danh từ).",
+      "vi": null
+     },
+     {
+      "before": "A",
+      "target": "motel",
+      "after": "is a hotel especially for motorists - people who drive cars - where the room door usually opens into the parking lot rather than to an interior corridor.",
+      "note": "Sau mạo từ 'a' cần một danh từ (hoặc tính từ đứng trước danh từ).",
+      "vi": null
+     },
+     {
+      "before": "Guest house can also mean an",
+      "target": "accessory",
+      "after": "dwelling unit.",
+      "note": "Sau mạo từ 'an' cần một danh từ (hoặc tính từ đứng trước danh từ).",
+      "vi": null
+     }
+    ]
+   },
+   {
+    "rule": "be",
+    "uses": [
+     {
+      "before": "An extended stay hotel is one where suites are",
+      "target": "rented",
+      "after": "by the week.",
+      "note": "Sau 'are' có thể là tính từ, V-ing (tiếp diễn) hoặc quá khứ phân từ (bị động).",
+      "vi": null
+     },
+     {
+      "before": "Some hotels are",
+      "target": "called",
+      "after": "capsule hotels (in Japan).",
+      "note": "Sau 'are' có thể là tính từ, V-ing (tiếp diễn) hoặc quá khứ phân từ (bị động).",
+      "vi": null
+     }
+    ]
+   },
+   {
+    "rule": "preposition",
+    "uses": [
+     {
+      "before": "Places that people go to for",
+      "target": "tourism",
+      "after": "are called tourist destinations.",
+      "note": "Sau giới từ 'for' cần một danh từ hoặc V-ing.",
+      "vi": null
+     },
+     {
+      "before": "These people stay overnight in",
+      "target": "hotels",
+      "after": ", hostels, motels, apartments or bed and breakfast.",
+      "note": "Sau giới từ 'in' cần một danh từ hoặc V-ing.",
+      "vi": null
+     },
+     {
+      "before": "Through the centuries, modes of",
+      "target": "travel",
+      "after": "have changed.",
+      "note": "Sau giới từ 'of' cần một danh từ hoặc V-ing.",
+      "vi": null
+     }
+    ]
+   },
+   {
+    "rule": "to-infinitive",
+    "uses": [
+     {
+      "before": "People from cold places sometimes like to",
+      "target": "relax",
+      "after": "in the sun.",
+      "note": "Sau 'to' cần động từ nguyên mẫu (hoặc một danh từ nếu 'to' là giới từ).",
+      "vi": null
+     },
+     {
+      "before": "Some write guide books suggesting places to",
+      "target": "go",
+      "after": ".",
+      "note": "Sau 'to' cần động từ nguyên mẫu (hoặc một danh từ nếu 'to' là giới từ).",
+      "vi": null
+     }
+    ]
+   },
+   {
+    "rule": "possessive",
+    "uses": [
+     {
+      "before": "Some people travel on their",
+      "target": "vacation",
+      "after": ", to visit other towns, cities, or countries.",
+      "note": "Sau tính từ sở hữu 'their' cần một danh từ (có thể có tính từ đứng trước).",
+      "vi": null
+     }
+    ]
+   }
+  ]
+ },
+ "RESTAURANT": {
+  "photos": [
+   {
+    "src": "/topics/restaurant-1.webp",
+    "w": 960,
+    "h": 597,
+    "title": "BlackOut Shay Ben Efraim",
+    "credit": {
+     "by": "Nalagaat",
+     "license": "CC BY-SA 4.0",
+     "url": "https://commons.wikimedia.org/wiki/File:BlackOut_Shay_Ben_Efraim.jpg",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   },
+   {
+    "src": "/topics/restaurant-2.webp",
+    "w": 960,
+    "h": 638,
+    "title": "Bodas Contempo - panoramio (5)",
+    "credit": {
+     "by": "Hotel Contempo",
+     "license": "CC BY-SA 3.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Bodas_Contempo_-_panoramio_(5).jpg",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+   },
+   {
+    "src": "/topics/restaurant-3.webp",
+    "w": 960,
+    "h": 720,
+    "title": "Appatam et préau",
+    "credit": {
+     "by": "Messfanci",
+     "license": "CC BY-SA 3.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Appatam_et_pr%C3%A9au.JPG",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+   },
+   {
+    "src": "/topics/restaurant-4.webp",
+    "w": 960,
+    "h": 640,
+    "title": "Din Tai Fung kitchen by Richard Moross in Singapore",
+    "credit": {
+     "by": "Richard Moross from Dim sum restaurant Din Tai Fung at shopping center The Paragon, Singapore",
+     "license": "CC BY 2.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Din_Tai_Fung_kitchen_by_Richard_Moross_in_Singapore.jpg",
+     "license_url": "https://creativecommons.org/licenses/by/2.0"
+    }
+   },
+   {
+    "src": "/topics/restaurant-5.webp",
+    "w": 960,
+    "h": 720,
+    "title": "Nářadí a nádobí pro velkokapacitní kuchyně",
+    "credit": {
+     "by": "Pohled 111",
+     "license": "CC BY-SA 4.0",
+     "url": "https://commons.wikimedia.org/wiki/File:N%C3%A1%C5%99ad%C3%AD_a_n%C3%A1dob%C3%AD_pro_velkokapacitn%C3%AD_kuchyn%C4%9B.jpg",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   }
+  ],
+  "articles": [
+   {
+    "title": "Restaurant",
+    "text": [
+     "A restaurant (sometimes known as a diner) is a place where cooked food is sold to the public, and where people sit down to eat it. It is also a place where people go to enjoy the time and to eat a meal."
+    ],
+    "credit": {
+     "by": "Simple English Wikipedia",
+     "license": "CC BY-SA 4.0",
+     "url": "https://simple.wikipedia.org/wiki/Restaurant?oldid=11015033",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+   },
+   {
+    "title": "Waiter",
+    "text": [
+     "A waiter is a person who serves people often at a restaurant or at a café. They are usually called a waiter because they wait for the order. A female waiter is called a waitress. They will take orders and deliver food to customers. A good waiter can also help the customers by recommending the best food in the restaurant or café."
+    ],
+    "credit": {
+     "by": "Simple English Wikipedia",
+     "license": "CC BY-SA 4.0",
+     "url": "https://simple.wikipedia.org/wiki/Waiter?oldid=8618712",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+   },
+   {
+    "title": "Menu",
+    "text": [
+     "A menu is a list of dishes to be served at a meal. Menus have been around in Europe since the 18th century. There is a special need for them in Chinese cuisine because of the wide range of dishes on offer. Menus have been discovered from the Song Dynasty in China. In the larger cities of the time, the variety of cuisine from different regions led caterers to create a list for their patrons."
+    ],
+    "credit": {
+     "by": "Simple English Wikipedia",
+     "license": "CC BY-SA 4.0",
+     "url": "https://simple.wikipedia.org/wiki/Menu?oldid=10724084",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+   },
+   {
+    "title": "Chef",
+    "text": [
+     "A chef is a person who cooks food as their job. They usually work in restaurants or hotels."
+    ],
+    "credit": {
+     "by": "Simple English Wikipedia",
+     "license": "CC BY-SA 4.0",
+     "url": "https://simple.wikipedia.org/wiki/Chef?oldid=11047247",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+   }
+  ],
+  "words": [
+   {
+    "word": "restaurant",
+    "pos": "noun",
+    "phonetic": "/ˈɹɛs.t(ə.)ɹɒnt/",
+    "meaning_vi": "quán ăn",
+    "emoji": null,
+    "example": {
+     "en": "A waiter is a person who serves people often at a restaurant or at a café.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/restaurant?oldid=96370853",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-restaurant.webp",
+     "w": 320,
+     "h": 240,
+     "title": "Cabaret de la Boheme 1, Paris 24 August 2013",
+     "credit": {
+      "by": "flightlog",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Cabaret_de_la_Boheme_1,_Paris_24_August_2013.jpg",
+      "license_url": "https://creativecommons.org/licenses/by/2.0"
+     }
+    }
+   },
+   {
+    "word": "food",
+    "pos": "noun",
+    "phonetic": "/fuːd/",
+    "meaning_vi": "thức ăn, đồ ăn",
+    "emoji": null,
+    "example": {
+     "en": "A chef is a person who cooks food as their job.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/food?oldid=96431594",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-food.webp",
+     "w": 320,
+     "h": 213,
+     "title": "Good Food Display - NCI Visuals Online",
+     "credit": {
+      "by": "Unknown author",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Good_Food_Display_-_NCI_Visuals_Online.jpg"
+     }
+    }
+   },
+   {
+    "word": "menu",
+    "pos": "noun",
+    "phonetic": "/ˈmɛn.juː/",
+    "meaning_vi": "thực đơn",
+    "emoji": null,
+    "example": {
+     "en": "A menu is a list of dishes to be served at a meal.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/menu?oldid=96177804",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-menu.webp",
+     "w": 240,
+     "h": 320,
+     "title": "Joey K's daily specials",
+     "credit": {
+      "by": "y6y6y6",
+      "license": "CC BY-SA 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Joey_K%27s_daily_specials.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+     }
+    }
+   },
+   {
+    "word": "meal",
+    "pos": "noun",
+    "phonetic": "/ˈmiːl/",
+    "meaning_vi": "bữa, bữa cơm",
+    "emoji": null,
+    "example": {
+     "en": "A menu is a list of dishes to be served at a meal.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/meal?oldid=96381751",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-meal.webp",
+     "w": 320,
+     "h": 320,
+     "title": "USDA dinner cropped",
+     "credit": {
+      "by": "Peggy Greb, USDA ARS",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:USDA_dinner_cropped.jpg"
+     }
+    }
+   },
+   {
+    "word": "chef",
+    "pos": "noun",
+    "phonetic": "/ʃɛf/",
+    "meaning_vi": "bếp trưởng",
+    "emoji": null,
+    "example": {
+     "en": "A chef is a person who cooks food as their job.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/chef?oldid=96345335",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-chef.webp",
+     "w": 320,
+     "h": 305,
+     "title": "Cooks 050918 154402",
+     "credit": {
+      "by": "David Monniaux",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Cooks_050918_154402.jpg",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+     }
+    }
+   },
+   {
+    "word": "waiter",
+    "pos": "noun",
+    "phonetic": "/ˈweɪ̯təː/",
+    "meaning_vi": "người hầu bàn, chị hầu bàn",
+    "emoji": null,
+    "example": {
+     "en": "A female waiter is called a waitress.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/waiter?oldid=95644246",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-waiter.webp",
+     "w": 230,
+     "h": 320,
+     "title": "Servitris - Ystad-2012",
+     "credit": {
+      "by": "Foto: Jonn Leffmann",
+      "license": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Servitris_-_Ystad-2012.jpg",
+      "license_url": "https://creativecommons.org/licenses/by/3.0"
+     }
+    }
+   },
+   {
+    "word": "cook",
+    "pos": "noun",
+    "phonetic": "/kʊk/",
+    "meaning_vi": "đầu bếp",
+    "emoji": null,
+    "example": {
+     "en": "A chef is a person who cooks food as their job.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/cook?oldid=96589307",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-cook.webp",
+     "w": 320,
+     "h": 240,
+     "title": "Friedvegggies",
+     "credit": {
+      "by": "Tatiana Gerus from Brisbane, Australia",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Friedvegggies.jpg",
+      "license_url": "https://creativecommons.org/licenses/by/2.0"
+     }
+    }
+   },
+   {
+    "word": "hotel",
+    "pos": "noun",
+    "phonetic": "/hɒˈtɛl/",
+    "meaning_vi": "khách sạn",
+    "emoji": null,
+    "example": {
+     "en": "They usually work in restaurants or hotels.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/hotel?oldid=96453936",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-hotel.webp",
+     "w": 320,
+     "h": 213,
+     "title": "Singapore (SG), Marina Bay Sands Hotel -- 2019 -- 4458",
+     "credit": {
+      "by": "Dietmar Rabich",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Singapore_(SG),_Marina_Bay_Sands_Hotel_--_2019_--_4458.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+     }
+    }
+   }
+  ],
+  "grammar": [
+   {
+    "rule": "article",
+    "uses": [
+     {
+      "before": "A",
+      "target": "restaurant",
+      "after": "(sometimes known as a diner) is a place where cooked food is sold to the public, and where people sit down to eat it.",
+      "note": "Sau mạo từ 'a' cần một danh từ (hoặc tính từ đứng trước danh từ).",
+      "vi": null
+     },
+     {
+      "before": "It is also a",
+      "target": "place",
+      "after": "where people go to enjoy the time and to eat a meal.",
+      "note": "Sau mạo từ 'a' cần một danh từ (hoặc tính từ đứng trước danh từ).",
+      "vi": null
+     },
+     {
+      "before": "A",
+      "target": "waiter",
+      "after": "is a person who serves people often at a restaurant or at a café.",
+      "note": "Sau mạo từ 'a' cần một danh từ (hoặc tính từ đứng trước danh từ).",
+      "vi": null
+     }
+    ]
+   },
+   {
+    "rule": "be",
+    "uses": [
+     {
+      "before": "A female waiter is",
+      "target": "called",
+      "after": "a waitress.",
+      "note": "Sau 'is' có thể là tính từ, V-ing (tiếp diễn) hoặc quá khứ phân từ (bị động).",
+      "vi": null
+     },
+     {
+      "before": "Menus have been",
+      "target": "discovered",
+      "after": "from the Song Dynasty in China.",
+      "note": "Sau 'been' có thể là tính từ, V-ing (tiếp diễn) hoặc quá khứ phân từ (bị động).",
+      "vi": null
+     }
+    ]
+   },
+   {
+    "rule": "modal",
+    "uses": [
+     {
+      "before": "They will",
+      "target": "take",
+      "after": "orders and deliver food to customers.",
+      "note": "Sau động từ khiếm khuyết 'will' cần động từ nguyên mẫu không 'to'.",
+      "vi": null
+     }
+    ]
+   },
+   {
+    "rule": "preposition",
+    "uses": [
+     {
+      "before": "A good waiter can also help the customers by",
+      "target": "recommending",
+      "after": "the best food in the restaurant or café.",
+      "note": "Sau giới từ 'by' cần một danh từ hoặc V-ing.",
+      "vi": null
+     },
+     {
+      "before": "A menu is a list of",
+      "target": "dishes",
+      "after": "to be served at a meal.",
+      "note": "Sau giới từ 'of' cần một danh từ hoặc V-ing.",
+      "vi": null
+     },
+     {
+      "before": "There is a special need for them in Chinese cuisine because of the wide range of dishes on",
+      "target": "offer",
+      "after": ".",
+      "note": "Sau giới từ 'on' cần một danh từ hoặc V-ing.",
+      "vi": null
+     }
+    ]
+   },
+   {
+    "rule": "have",
+    "uses": [
+     {
+      "before": "Menus have",
+      "target": "been",
+      "after": "around in Europe since the 18th century.",
+      "note": "Sau 'have' (thì hoàn thành) cần quá khứ phân từ (V3); nếu 'have' là động từ chính thì cần danh từ.",
+      "vi": null
+     }
+    ]
+   },
+   {
+    "rule": "possessive",
+    "uses": [
+     {
+      "before": "In the larger cities of the time, the variety of cuisine from different regions led caterers to create a list for their",
+      "target": "patrons",
+      "after": ".",
+      "note": "Sau tính từ sở hữu 'their' cần một danh từ (có thể có tính từ đứng trước).",
+      "vi": null
+     }
+    ]
+   }
+  ]
+ },
+ "SHOPPING": {
+  "photos": [
+   {
+    "src": "/topics/shopping-1.webp",
+    "w": 960,
+    "h": 640,
+    "title": "Bartique - Interior shot of boutique sales floor and bar",
+    "credit": {
+     "by": "Stevehelfrich",
+     "license": "CC BY-SA 4.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Bartique_-_Interior_shot_of_boutique_sales_floor_and_bar.jpg",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   },
+   {
+    "src": "/topics/shopping-2.webp",
+    "w": 960,
+    "h": 640,
+    "title": "Charvet Place Vendôme first floor 07",
+    "credit": {
+     "by": "Photo Claude TRUONG-NGOC",
+     "license": "CC BY-SA 4.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Charvet_Place_Vend%C3%B4me_first_floor_07.jpg",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   },
+   {
+    "src": "/topics/shopping-3.webp",
+    "w": 960,
+    "h": 596,
+    "title": "Aisle in L Intermarche supermarket in Quebec City",
+    "credit": {
+     "by": "Wilfredo Rodríguez (Wilfredor)",
+     "license": "CC BY-SA 4.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Aisle_in_L_Intermarche_supermarket_in_Quebec_City.jpg",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   },
+   {
+    "src": "/topics/shopping-4.webp",
+    "w": 960,
+    "h": 720,
+    "title": "SPAR kolonial mat varehandel hyller (Supermarket interior GROCERY store aisle shelves) Frokostblandinger gryn müsli Axa frukt energi 4-korn blåbær (cereals muesli) etc Tjøme NORWAY 2023-08-31 IMG 1095",
+    "credit": {
+     "by": "Wolfmann",
+     "license": "CC BY-SA 4.0",
+     "url": "https://commons.wikimedia.org/wiki/File:SPAR_kolonial_mat_varehandel_hyller_(Supermarket_interior_GROCERY_store_aisle_shelves)_Frokostblandinger_gryn_m%C3%BCsli_Axa_frukt_energi_4-korn_bl%C3%A5b%C3%A6r_(cereals_muesli)_etc_Tj%C3%B8me_NORWAY_2023-08-31_IMG_1095.jpg",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   },
+   {
+    "src": "/topics/shopping-5.webp",
+    "w": 960,
+    "h": 720,
+    "title": "A garment shop at Ratan Pole",
+    "credit": {
+     "by": "Uwais",
+     "license": "CC BY-SA 3.0",
+     "url": "https://commons.wikimedia.org/wiki/File:A_garment_shop_at_Ratan_Pole.jpg",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+   }
+  ],
+  "articles": [
+   {
+    "title": "Mall",
+    "text": [
+     "A mall or shopping center is a large building that is full of many smaller shops and stores. It is different from earlier markets or bazaars because most of the shops are not little booths or stalls in one big open area. Each store has its own space with walls. Most of their entrances face a central walking area inside the building.",
+     "People visit the stores in the mall to shop. Most malls have parking lots (places to park cars). Most malls also have roofs so people can shop inside. Most malls have a food court where people buy food. Some malls have movie theatres."
+    ],
+    "credit": {
+     "by": "Simple English Wikipedia",
+     "license": "CC BY-SA 4.0",
+     "url": "https://simple.wikipedia.org/wiki/Mall?oldid=10895839",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+   },
+   {
+    "title": "Supermarket",
+    "text": [
+     "A supermarket, grocery store (or just grocery) is a retail store that sells food. Most grocery stores sell fresh fruit, vegetables, seafood, meat, and other prepared foods."
+    ],
+    "credit": {
+     "by": "Simple English Wikipedia",
+     "license": "CC BY-SA 4.0",
+     "url": "https://simple.wikipedia.org/wiki/Supermarket?oldid=11062295",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+   },
+   {
+    "title": "Clothing",
+    "text": [
+     "Clothing is usually made of fabric sewn together, but may also be animal skins. Each body part has a typical item of clothing. The torso can be covered by shirts, arms by sleeves, legs by pants or skirts, hands by gloves, feet by footwear, and head by headgear or masks. In cold climates, people also wear heavy, thick coats such as overcoats."
+    ],
+    "credit": {
+     "by": "Simple English Wikipedia",
+     "license": "CC BY-SA 4.0",
+     "url": "https://simple.wikipedia.org/wiki/Clothing?oldid=10962531",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+   },
+   {
+    "title": "Money",
+    "text": [
+     "Money, also sometimes called currency, can be defined as anything that people use to buy goods and services. Money is what many people receive for selling their own things or services."
+    ],
+    "credit": {
+     "by": "Simple English Wikipedia",
+     "license": "CC BY-SA 4.0",
+     "url": "https://simple.wikipedia.org/wiki/Money?oldid=11005355",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+   }
+  ],
+  "words": [
+   {
+    "word": "shop",
+    "pos": "noun",
+    "phonetic": "/ʃɒp/",
+    "meaning_vi": "cửa hàng, hiệu",
+    "emoji": null,
+    "example": {
+     "en": "A mall or shopping center is a large building that is full of many smaller shops and stores.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/shop?oldid=96174692",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-shop.webp",
+     "w": 320,
+     "h": 192,
+     "title": "Bookstore in Scarborough 01",
+     "credit": {
+      "by": "Immanuel Giel",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Bookstore_in_Scarborough_01.JPG"
+     }
+    }
+   },
+   {
+    "word": "market",
+    "pos": "noun",
+    "phonetic": "/ˈmɑːkɪt/",
+    "meaning_vi": "chợ",
+    "emoji": null,
+    "example": {
+     "en": "It is different from earlier markets or bazaars because most of the shops are not little booths or stalls in one big open area.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/market?oldid=96402979",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-market.webp",
+     "w": 320,
+     "h": 240,
+     "title": "Fish market Jagalchi Busan 2",
+     "credit": {
+      "by": "Warszk",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Fish_market_Jagalchi_Busan_2.jpg",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+     }
+    }
+   },
+   {
+    "word": "parking lot",
+    "pos": "noun",
+    "phonetic": null,
+    "meaning_vi": "bãi giữ xe, bãi đậu xe",
+    "emoji": null,
+    "example": {
+     "en": "Most malls have parking lots (places to park cars).",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/parking_lot?oldid=96189311",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-parking-lot.webp",
+     "w": 320,
+     "h": 240,
+     "title": "Car park -8",
+     "credit": {
+      "by": "heartbeaz",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Car_park_-8.jpg",
+      "license_url": "https://creativecommons.org/licenses/by/2.0"
+     }
+    }
+   },
+   {
+    "word": "supermarket",
+    "pos": "noun",
+    "phonetic": "/ˈsupɚˌmɑɹkət/",
+    "meaning_vi": "siêu thị",
+    "emoji": null,
+    "example": {
+     "en": "A supermarket, grocery store (or just grocery) is a retail store that sells food.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/supermarket?oldid=96584219",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-supermarket.webp",
+     "w": 320,
+     "h": 240,
+     "title": "Westfield Whitford City Action",
+     "credit": {
+      "by": "Wikimedia Commons",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Westfield_Whitford_City_Action.jpg"
+     }
+    }
+   },
+   {
+    "word": "food",
+    "pos": "noun",
+    "phonetic": "/fuːd/",
+    "meaning_vi": "thức ăn, đồ ăn",
+    "emoji": null,
+    "example": {
+     "en": "Most malls have a food court where people buy food.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/food?oldid=96431594",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-food.webp",
+     "w": 320,
+     "h": 213,
+     "title": "Good Food Display - NCI Visuals Online",
+     "credit": {
+      "by": "Unknown author",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Good_Food_Display_-_NCI_Visuals_Online.jpg"
+     }
+    }
+   },
+   {
+    "word": "seafood",
+    "pos": "noun",
+    "phonetic": "/ˈsiːfuːd/",
+    "meaning_vi": "hải sản, đồ biển",
+    "emoji": null,
+    "example": {
+     "en": "Most grocery stores sell fresh fruit, vegetables, seafood, meat, and other prepared foods.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/seafood?oldid=96027753",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-seafood.webp",
+     "w": 320,
+     "h": 240,
+     "title": "Seafood salad",
+     "credit": {
+      "by": "E4024",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Seafood_salad.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+     }
+    }
+   },
+   {
+    "word": "buy",
+    "pos": "verb",
+    "phonetic": "/baɪ/",
+    "meaning_vi": "mua",
+    "emoji": null,
+    "example": {
+     "en": "Most malls have a food court where people buy food.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/buy?oldid=96589299",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-buy.webp",
+     "w": 320,
+     "h": 213,
+     "title": "SceneAtClothingSwap",
+     "credit": {
+      "by": "Conception Levy",
+      "license": "CC BY-SA 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:SceneAtClothingSwap.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+     }
+    }
+   },
+   {
+    "word": "clothing",
+    "pos": "noun",
+    "phonetic": "/ˈkləʊðɪŋ/",
+    "meaning_vi": "quần áo, đồ",
+    "emoji": null,
+    "example": {
+     "en": "Each body part has a typical item of clothing.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/clothing?oldid=95450247",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-clothing.webp",
+     "w": 310,
+     "h": 320,
+     "title": "Oba Lagos060602-N-8637R-006",
+     "credit": {
+      "by": "U.S. Navy photo by Journalist 1st Class Kurt Riggs",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Oba_Lagos060602-N-8637R-006.jpg"
+     }
+    }
+   },
+   {
+    "word": "coat",
+    "pos": "noun",
+    "phonetic": "/ˈkəʊ̯t/",
+    "meaning_vi": "áo bành tô, áo khoác",
+    "emoji": null,
+    "example": {
+     "en": "In cold climates, people also wear heavy, thick coats such as overcoats.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/coat?oldid=95910430",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-coat.webp",
+     "w": 199,
+     "h": 320,
+     "title": "Man's two-piece lounge suit 1875-1880",
+     "credit": {
+      "by": "Unknown author",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Man%27s_two-piece_lounge_suit_1875-1880.jpg"
+     }
+    }
+   },
+   {
+    "word": "shirt",
+    "pos": "noun",
+    "phonetic": "/ʃɜːt/",
+    "meaning_vi": "áo sơ mi, sơ mi",
+    "emoji": null,
+    "example": {
+     "en": "The torso can be covered by shirts, arms by sleeves, legs by pants or skirts, hands by gloves, feet by footwear, and head by headgear or masks.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/shirt?oldid=96431802",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-shirt.webp",
+     "w": 257,
+     "h": 320,
+     "title": "BLW Shirt",
+     "credit": {
+      "by": "Valerie McGlinchey",
+      "license": "CC BY-SA 2.0 uk",
+      "url": "https://commons.wikimedia.org/wiki/File:BLW_Shirt.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/uk/deed.en"
+     }
+    }
+   },
+   {
+    "word": "skirt",
+    "pos": "noun",
+    "phonetic": "/skɜːt/",
+    "meaning_vi": "váy",
+    "emoji": null,
+    "example": {
+     "en": "The torso can be covered by shirts, arms by sleeves, legs by pants or skirts, hands by gloves, feet by footwear, and head by headgear or masks.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/skirt?oldid=96371400",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-skirt.webp",
+     "w": 213,
+     "h": 320,
+     "title": "Young woman in marinière, denim jacket en wrap skirt",
+     "credit": {
+      "by": "Maria Morri from Tampere, Finland",
+      "license": "CC BY-SA 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Young_woman_in_marini%C3%A8re,_denim_jacket_en_wrap_skirt.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+     }
+    }
+   },
+   {
+    "word": "footwear",
+    "pos": "noun",
+    "phonetic": "/ˈfʊtwɛə(ɹ)/",
+    "meaning_vi": "giày dép",
+    "emoji": null,
+    "example": {
+     "en": "The torso can be covered by shirts, arms by sleeves, legs by pants or skirts, hands by gloves, feet by footwear, and head by headgear or masks.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/footwear?oldid=94555849",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-footwear.webp",
+     "w": 320,
+     "h": 232,
+     "title": "Reebok Royal Glide Ripple Clip shoe",
+     "credit": {
+      "by": "Petar Milošević",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Reebok_Royal_Glide_Ripple_Clip_shoe.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+     }
+    }
+   },
+   {
+    "word": "car",
+    "pos": "noun",
+    "phonetic": "/kɑː/",
+    "meaning_vi": "xe hơi, ô tô",
+    "emoji": null,
+    "example": {
+     "en": "Most malls have parking lots (places to park cars).",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/car?oldid=96360572",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "fruit",
+    "pos": "noun",
+    "phonetic": "/fɹuːt/",
+    "meaning_vi": "quả, trái",
+    "emoji": null,
+    "example": {
+     "en": "Most grocery stores sell fresh fruit, vegetables, seafood, meat, and other prepared foods.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/fruit?oldid=96432071",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "meat",
+    "pos": "noun",
+    "phonetic": "/miːt/",
+    "meaning_vi": "thịt",
+    "emoji": null,
+    "example": {
+     "en": "Most grocery stores sell fresh fruit, vegetables, seafood, meat, and other prepared foods.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/meat?oldid=96447481",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "leg",
+    "pos": "noun",
+    "phonetic": "/lɛɡ/",
+    "meaning_vi": "chân, giò",
+    "emoji": null,
+    "example": {
+     "en": "The torso can be covered by shirts, arms by sleeves, legs by pants or skirts, hands by gloves, feet by footwear, and head by headgear or masks.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/leg/translations?oldid=96431908",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "glove",
+    "pos": "noun",
+    "phonetic": "/ɡlʌv/",
+    "meaning_vi": "găng tay, bao tay",
+    "emoji": null,
+    "example": {
+     "en": "The torso can be covered by shirts, arms by sleeves, legs by pants or skirts, hands by gloves, feet by footwear, and head by headgear or masks.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/glove?oldid=94015751",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "mask",
+    "pos": "noun",
+    "phonetic": "/mɑːsk/",
+    "meaning_vi": "mặt nạ",
+    "emoji": null,
+    "example": {
+     "en": "The torso can be covered by shirts, arms by sleeves, legs by pants or skirts, hands by gloves, feet by footwear, and head by headgear or masks.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/mask?oldid=96314043",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   }
+  ],
+  "grammar": [
+   {
+    "rule": "article",
+    "uses": [
+     {
+      "before": "A",
+      "target": "mall",
+      "after": "or shopping center is a large building that is full of many smaller shops and stores.",
+      "note": "Sau mạo từ 'a' cần một danh từ (hoặc tính từ đứng trước danh từ).",
+      "vi": null
+     },
+     {
+      "before": "It is different from earlier markets or bazaars because most of the",
+      "target": "shops",
+      "after": "are not little booths or stalls in one big open area.",
+      "note": "Sau mạo từ 'the' cần một danh từ (hoặc tính từ đứng trước danh từ).",
+      "vi": null
+     },
+     {
+      "before": "People visit the",
+      "target": "stores",
+      "after": "in the mall to shop.",
+      "note": "Sau mạo từ 'the' cần một danh từ (hoặc tính từ đứng trước danh từ).",
+      "vi": null
+     }
+    ]
+   },
+   {
+    "rule": "preposition",
+    "uses": [
+     {
+      "before": "Each store has its own space with",
+      "target": "walls",
+      "after": ".",
+      "note": "Sau giới từ 'with' cần một danh từ hoặc V-ing.",
+      "vi": null
+     },
+     {
+      "before": "Clothing is usually made of",
+      "target": "fabric",
+      "after": "sewn together, but may also be animal skins.",
+      "note": "Sau giới từ 'of' cần một danh từ hoặc V-ing.",
+      "vi": null
+     },
+     {
+      "before": "Each body part has a typical item of",
+      "target": "clothing",
+      "after": ".",
+      "note": "Sau giới từ 'of' cần một danh từ hoặc V-ing.",
+      "vi": null
+     }
+    ]
+   },
+   {
+    "rule": "possessive",
+    "uses": [
+     {
+      "before": "Most of their",
+      "target": "entrances",
+      "after": "face a central walking area inside the building.",
+      "note": "Sau tính từ sở hữu 'their' cần một danh từ (có thể có tính từ đứng trước).",
+      "vi": null
+     }
+    ]
+   },
+   {
+    "rule": "modal",
+    "uses": [
+     {
+      "before": "Most malls also have roofs so people can",
+      "target": "shop",
+      "after": "inside.",
+      "note": "Sau động từ khiếm khuyết 'can' cần động từ nguyên mẫu không 'to'.",
+      "vi": null
+     }
+    ]
+   },
+   {
+    "rule": "be",
+    "uses": [
+     {
+      "before": "The torso can be",
+      "target": "covered",
+      "after": "by shirts, arms by sleeves, legs by pants or skirts, hands by gloves, feet by footwear, and head by headgear or masks.",
+      "note": "Sau 'be' có thể là tính từ, V-ing (tiếp diễn) hoặc quá khứ phân từ (bị động).",
+      "vi": null
+     },
+     {
+      "before": "Money, also sometimes called currency, can be",
+      "target": "defined",
+      "after": "as anything that people use to buy goods and services.",
+      "note": "Sau 'be' có thể là tính từ, V-ing (tiếp diễn) hoặc quá khứ phân từ (bị động).",
+      "vi": null
+     }
+    ]
+   }
+  ]
+ },
+ "HEALTH": {
+  "photos": [
+   {
+    "src": "/topics/health-1.webp",
+    "w": 960,
+    "h": 720,
+    "title": "Atrezzo de hospitales",
+    "credit": {
+     "by": "Cristina Garcia-Pelayo",
+     "license": "CC BY-SA 4.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Atrezzo_de_hospitales.jpg",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   },
+   {
+    "src": "/topics/health-2.webp",
+    "w": 951,
+    "h": 720,
+    "title": "DrugsDirect Pharmacy",
+    "credit": {
+     "by": "Spiderworx",
+     "license": "CC BY-SA 4.0",
+     "url": "https://commons.wikimedia.org/wiki/File:DrugsDirect_Pharmacy.jpg",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   },
+   {
+    "src": "/topics/health-3.webp",
+    "w": 942,
+    "h": 720,
+    "title": "Doctors stethoscope 1",
+    "credit": {
+     "by": "Stethoscopes",
+     "license": "CC BY-SA 3.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Doctors_stethoscope_1.jpg",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+   },
+   {
+    "src": "/topics/health-4.webp",
+    "w": 960,
+    "h": 720,
+    "title": "Corridor on the second level - NÄL hospital 1",
+    "credit": {
+     "by": "W.carter",
+     "license": "CC0",
+     "url": "https://commons.wikimedia.org/wiki/File:Corridor_on_the_second_level_-_N%C3%84L_hospital_1.jpg",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    }
+   },
+   {
+    "src": "/topics/health-5.webp",
+    "w": 960,
+    "h": 720,
+    "title": "In- patient",
+    "credit": {
+     "by": "Maria Immaculata Hospital",
+     "license": "CC BY-SA 4.0",
+     "url": "https://commons.wikimedia.org/wiki/File:In-_patient.JPG",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   }
+  ],
+  "articles": [
+   {
+    "title": "Hospital",
+    "text": [
+     "Hospitals also treat people who do not stay overnight, called outpatients. Doctors and nurses work at hospitals. Doctors make use of advanced medical technology to heal patients.",
+     "Patients who are staying at the hospital will always be under the care of doctors and nurses who are always available for taking care of the injured or sick patients. Hospitals always have the tools and machines needed for treating the patients."
+    ],
+    "credit": {
+     "by": "Simple English Wikipedia",
+     "license": "CC BY-SA 4.0",
+     "url": "https://simple.wikipedia.org/wiki/Hospital?oldid=10667528",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+   },
+   {
+    "title": "Nurse",
+    "text": [
+     "Nurses work in many places. Nurses work in hospitals, in doctors' offices, and in the community. They even visit people at home if they can not get out.",
+     "Like doctors, nurses can choose what work they do. Some nurses train and work to help during surgery. Some nurses train to help people understand health issues like nutrition (what to eat), and disease (what can make people sick). Nurses can do many different jobs to help people."
+    ],
+    "credit": {
+     "by": "Simple English Wikipedia",
+     "license": "CC BY-SA 4.0",
+     "url": "https://simple.wikipedia.org/wiki/Nurse?oldid=10919602",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+   },
+   {
+    "title": "Pharmacy",
+    "text": [
+     "Certain drugs are special, because they can be addictive, or they change the way other drugs act, or they need to be taken in a special way. These drugs cannot simply be bought at a pharmacy. A prescription is necessary to get them. Medical doctors give out prescriptions, which can then be used to get the drug. The rules about what can be bought without prescriptions are different in different countries."
+    ],
+    "credit": {
+     "by": "Simple English Wikipedia",
+     "license": "CC BY-SA 4.0",
+     "url": "https://simple.wikipedia.org/wiki/Pharmacy?oldid=9999623",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+   },
+   {
+    "title": "Medicine",
+    "text": [
+     "People who practice medicine are most often called medical doctors or physicians. Often doctors work closely with nurses and many other types of health care workers.",
+     "Many doctors specialize in one kind of medical work. For example, pediatrics is the medical specialty about the health of children."
+    ],
+    "credit": {
+     "by": "Simple English Wikipedia",
+     "license": "CC BY-SA 4.0",
+     "url": "https://simple.wikipedia.org/wiki/Medicine?oldid=11057367",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+   }
+  ],
+  "words": [
+   {
+    "word": "nurse",
+    "pos": "noun",
+    "phonetic": "/nɜːs/",
+    "meaning_vi": "y tá",
+    "emoji": null,
+    "example": {
+     "en": "Nurses work in many places.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/nurse?oldid=96422807",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-nurse.webp",
+     "w": 240,
+     "h": 320,
+     "title": "Altenpflegerin D1824",
+     "credit": {
+      "by": "MattKingston",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Altenpflegerin_D1824.jpg",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+     }
+    }
+   },
+   {
+    "word": "physician",
+    "pos": "noun",
+    "phonetic": "/fəˈzɪʃən/",
+    "meaning_vi": "bác sĩ y khoa, bác sĩ",
+    "emoji": null,
+    "example": {
+     "en": "People who practice medicine are most often called medical doctors or physicians.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/physician?oldid=96189388",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-physician.webp",
+     "w": 320,
+     "h": 220,
+     "title": "The Doctor Luke Fildes crop",
+     "credit": {
+      "by": "Luke Fildes",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Doctor_Luke_Fildes_crop.jpg"
+     }
+    }
+   },
+   {
+    "word": "surgery",
+    "pos": "noun",
+    "phonetic": "/ˈsɜː.d͡ʒə.ɹi/",
+    "meaning_vi": "phẫu thuật",
+    "emoji": null,
+    "example": {
+     "en": "Some nurses train and work to help during surgery.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/surgery?oldid=96381802",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-surgery.webp",
+     "w": 320,
+     "h": 222,
+     "title": "Surgeons at Work",
+     "credit": {
+      "by": "SSgt. Derrick C. Goode, U.S. Air Force",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Surgeons_at_Work.jpg"
+     }
+    }
+   },
+   {
+    "word": "disease",
+    "pos": "noun",
+    "phonetic": "/dɪˈziːz/",
+    "meaning_vi": "bệnh, căn bệnh",
+    "emoji": null,
+    "example": {
+     "en": "Some nurses train to help people understand health issues like nutrition (what to eat), and disease (what can make people sick).",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/disease?oldid=96313250",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-disease.webp",
+     "w": 320,
+     "h": 235,
+     "title": "Poumon artificiel",
+     "credit": {
+      "by": "Photo Credit: Content Providers(s): CDC",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Poumon_artificiel.jpg"
+     }
+    }
+   },
+   {
+    "word": "pharmacy",
+    "pos": "noun",
+    "phonetic": "/ˈfɑːməsi/",
+    "meaning_vi": "nhà thuốc, hiệu thuốc",
+    "emoji": null,
+    "example": {
+     "en": "These drugs cannot simply be bought at a pharmacy.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/pharmacy?oldid=94591401",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-pharmacy.webp",
+     "w": 320,
+     "h": 240,
+     "title": "36apteka",
+     "credit": {
+      "by": "A.Savin",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:36apteka.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+     }
+    }
+   },
+   {
+    "word": "hospital",
+    "pos": "noun",
+    "phonetic": "/ˈhɒs.pɪ.tl̩/",
+    "meaning_vi": "bệnh viện",
+    "emoji": null,
+    "example": {
+     "en": "Patients who are staying at the hospital will always be under the care of doctors and nurses who are always available for taking care of the injured or sick patients.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/hospital?oldid=96580318",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "prescription",
+    "pos": "noun",
+    "phonetic": "/pɹəˈskɹɪp.ʃən/",
+    "meaning_vi": "toa thuốc",
+    "emoji": null,
+    "example": {
+     "en": "A prescription is necessary to get them.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/prescription?oldid=96197098",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   }
+  ],
+  "grammar": [
+   {
+    "rule": "not",
+    "uses": [
+     {
+      "before": "Hospitals also treat people who do not",
+      "target": "stay",
+      "after": "overnight, called outpatients.",
+      "note": "Sau 'do not' cần động từ nguyên mẫu.",
+      "vi": null
+     }
+    ]
+   },
+   {
+    "rule": "preposition",
+    "uses": [
+     {
+      "before": "Doctors and nurses work at",
+      "target": "hospitals",
+      "after": ".",
+      "note": "Sau giới từ 'at' cần một danh từ hoặc V-ing.",
+      "vi": null
+     },
+     {
+      "before": "Nurses work in hospitals, in",
+      "target": "doctors'",
+      "after": "offices, and in the community.",
+      "note": "Sau giới từ 'in' cần một danh từ hoặc V-ing.",
+      "vi": null
+     },
+     {
+      "before": "They even visit people at",
+      "target": "home",
+      "after": "if they can not get out.",
+      "note": "Sau giới từ 'at' cần một danh từ hoặc V-ing.",
+      "vi": null
+     }
+    ]
+   },
+   {
+    "rule": "be",
+    "uses": [
+     {
+      "before": "Patients who are",
+      "target": "staying",
+      "after": "at the hospital will always be under the care of doctors and nurses who are always available for taking care of the injured or sick patients.",
+      "note": "Sau 'are' có thể là tính từ, V-ing (tiếp diễn) hoặc quá khứ phân từ (bị động).",
+      "vi": null
+     },
+     {
+      "before": "Certain drugs are special, because they can be addictive, or they change the way other drugs act, or they need to be",
+      "target": "taken",
+      "after": "in a special way.",
+      "note": "Sau 'be' có thể là tính từ, V-ing (tiếp diễn) hoặc quá khứ phân từ (bị động).",
+      "vi": null
+     },
+     {
+      "before": "Medical doctors give out prescriptions, which can then be",
+      "target": "used",
+      "after": "to get the drug.",
+      "note": "Sau 'be' có thể là tính từ, V-ing (tiếp diễn) hoặc quá khứ phân từ (bị động).",
+      "vi": null
+     }
+    ]
+   },
+   {
+    "rule": "article",
+    "uses": [
+     {
+      "before": "Hospitals always have the",
+      "target": "tools",
+      "after": "and machines needed for treating the patients.",
+      "note": "Sau mạo từ 'the' cần một danh từ (hoặc tính từ đứng trước danh từ).",
+      "vi": null
+     },
+     {
+      "before": "These drugs cannot simply be bought at a",
+      "target": "pharmacy",
+      "after": ".",
+      "note": "Sau mạo từ 'a' cần một danh từ (hoặc tính từ đứng trước danh từ).",
+      "vi": null
+     },
+     {
+      "before": "A",
+      "target": "prescription",
+      "after": "is necessary to get them.",
+      "note": "Sau mạo từ 'a' cần một danh từ (hoặc tính từ đứng trước danh từ).",
+      "vi": null
+     }
+    ]
+   },
+   {
+    "rule": "modal",
+    "uses": [
+     {
+      "before": "Like doctors, nurses can",
+      "target": "choose",
+      "after": "what work they do.",
+      "note": "Sau động từ khiếm khuyết 'can' cần động từ nguyên mẫu không 'to'.",
+      "vi": null
+     },
+     {
+      "before": "Nurses can",
+      "target": "do",
+      "after": "many different jobs to help people.",
+      "note": "Sau động từ khiếm khuyết 'can' cần động từ nguyên mẫu không 'to'.",
+      "vi": null
+     }
+    ]
+   },
+   {
+    "rule": "to-infinitive",
+    "uses": [
+     {
+      "before": "Some nurses train and work to",
+      "target": "help",
+      "after": "during surgery.",
+      "note": "Sau 'to' cần động từ nguyên mẫu (hoặc một danh từ nếu 'to' là giới từ).",
+      "vi": null
+     },
+     {
+      "before": "Some nurses train to help people understand health issues like nutrition (what to",
+      "target": "eat",
+      "after": "), and disease (what can make people sick).",
+      "note": "Sau 'to' cần động từ nguyên mẫu (hoặc một danh từ nếu 'to' là giới từ).",
+      "vi": null
+     }
+    ]
+   }
+  ]
+ },
+ "INTERVIEW": {
+  "photos": [
+   {
+    "src": "/topics/interview-1.webp",
+    "w": 960,
+    "h": 629,
+    "title": "Young Man on a Job Interview (26931177139)",
+    "credit": {
+     "by": "Amtec Photos",
+     "license": "CC BY-SA 2.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Young_Man_on_a_Job_Interview_(26931177139).jpg",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+   },
+   {
+    "src": "/topics/interview-2.webp",
+    "w": 960,
+    "h": 720,
+    "title": "495 Express Lanes Board Room (14991963055)",
+    "credit": {
+     "by": "Fairfax County Chamber of Commerce",
+     "license": "CC BY 2.0",
+     "url": "https://commons.wikimedia.org/wiki/File:495_Express_Lanes_Board_Room_(14991963055).jpg",
+     "license_url": "https://creativecommons.org/licenses/by/2.0"
+    }
+   },
+   {
+    "src": "/topics/interview-3.webp",
+    "w": 960,
+    "h": 720,
+    "title": "One for All, All for One",
+    "credit": {
+     "by": "Dongabriellaus",
+     "license": "CC BY-SA 4.0",
+     "url": "https://commons.wikimedia.org/wiki/File:One_for_All,_All_for_One.jpg",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   },
+   {
+    "src": "/topics/interview-4.webp",
+    "w": 960,
+    "h": 641,
+    "title": "Young Woman in an Interview",
+    "credit": {
+     "by": "Amtec Photos",
+     "license": "CC BY-SA 2.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Young_Woman_in_an_Interview.jpg",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+   }
+  ],
+  "articles": [
+   {
+    "title": "Interview",
+    "text": [
+     "An interview is a conversation where somebody is trying to get information from another person. The person asking questions is the interviewer and the person answering questions is the interviewee.",
+     "Employers interview people trying to get a job to find out if they are a good person for the job. Researchers use an interview to ask people to find how they feel or what they know about something. Since the middle 19th century, interviews have often been used in journalism to get information for stories on news shows or in newspapers."
+    ],
+    "credit": {
+     "by": "Simple English Wikipedia",
+     "license": "CC BY-SA 4.0",
+     "url": "https://simple.wikipedia.org/wiki/Interview?oldid=10564316",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+   },
+   {
+    "title": "Curriculum vitae",
+    "text": [
+     "A curriculum vitae (CV or vita) is a short list of a person's education and skills used for recruitment.",
+     "In North America, a short CV (1-2 pages) is usually called a résumé. In North America, people say \"CV\" when talking about a much longer list."
+    ],
+    "credit": {
+     "by": "Simple English Wikipedia",
+     "license": "CC BY-SA 4.0",
+     "url": "https://simple.wikipedia.org/wiki/Curriculum_vitae?oldid=10409003",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+   },
+   {
+    "title": "Skill",
+    "text": [
+     "A skill is something you learn to do well, usually through practice and experience. It means you can perform a task or action correctly, quickly, and sometimes even in new situations. Skills can be mental, like solving a math problem; physical, like playing soccer or the piano; or social, like working well in a team or handling a disagreement calmly. Some skills, called hard skills, are very specific and easy to measure, like knowing how to fix a car engine or speak another language. Others are called soft skills, such as being organized or a good communicator. These are important too, especially when working with other people, but they are harder to test or grade."
+    ],
+    "credit": {
+     "by": "Simple English Wikipedia",
+     "license": "CC BY-SA 4.0",
+     "url": "https://simple.wikipedia.org/wiki/Skill?oldid=10795331",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+   }
+  ],
+  "words": [
+   {
+    "word": "education",
+    "pos": "noun",
+    "phonetic": "/ˌɛd͡ʒ.ʊˈkeɪ.ʃən/",
+    "meaning_vi": "giáo dục",
+    "emoji": null,
+    "example": {
+     "en": "A curriculum vitae (CV or vita) is a short list of a person's education and skills used for recruitment.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/education?oldid=96313282",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-education.webp",
+     "w": 320,
+     "h": 213,
+     "title": "ArtAndFeminism MoMA18 - 30 - Editing with Megan Wacha",
+     "credit": {
+      "by": "Manuel Molina Martagon",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:ArtAndFeminism_MoMA18_-_30_-_Editing_with_Megan_Wacha.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+     }
+    }
+   },
+   {
+    "word": "interview",
+    "pos": "noun",
+    "phonetic": "/ˈɪn.tə.vjuː/",
+    "meaning_vi": "phỏng vấn",
+    "emoji": null,
+    "example": {
+     "en": "An interview is a conversation where somebody is trying to get information from another person.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/interview?oldid=96562272",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-interview.webp",
+     "w": 320,
+     "h": 209,
+     "title": "Mr. Amua Rushita from Jamii FM Mtwara doing an interview",
+     "credit": {
+      "by": "Markku Liukkonen",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Mr._Amua_Rushita_from_Jamii_FM_Mtwara_doing_an_interview.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+     }
+    }
+   },
+   {
+    "word": "newspaper",
+    "pos": "noun",
+    "phonetic": "/ˈnjuːzˌpeɪpə/",
+    "meaning_vi": "tờ báo, báo",
+    "emoji": null,
+    "example": {
+     "en": "Since the middle 19th century, interviews have often been used in journalism to get information for stories on news shows or in newspapers.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/newspaper?oldid=96176643",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-newspaper.webp",
+     "w": 240,
+     "h": 320,
+     "title": "Street Scene - Salta - Argentina",
+     "credit": {
+      "by": "Adam Jones Adam63",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Street_Scene_-_Salta_-_Argentina.jpg",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+     }
+    }
+   },
+   {
+    "word": "curriculum vitae",
+    "pos": "noun",
+    "phonetic": "/kəˈɹɪkjələm ˈviːteɪ/",
+    "meaning_vi": "lí lịch, lý lịch",
+    "emoji": null,
+    "example": {
+     "en": "A curriculum vitae (CV or vita) is a short list of a person's education and skills used for recruitment.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/curriculum_vitae?oldid=95720927",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "job",
+    "pos": "noun",
+    "phonetic": "/d͡ʒɒb/",
+    "meaning_vi": "công việc",
+    "emoji": null,
+    "example": {
+     "en": "Employers interview people trying to get a job to find out if they are a good person for the job.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/job?oldid=96429378",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "information",
+    "pos": "noun",
+    "phonetic": "/ˌɪn.fəˈmeɪ.ʃn̩/",
+    "meaning_vi": "thông tin",
+    "emoji": null,
+    "example": {
+     "en": "An interview is a conversation where somebody is trying to get information from another person.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/information?oldid=95732847",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "employer",
+    "pos": "noun",
+    "phonetic": "/ɪmˈplɔɪə/",
+    "meaning_vi": "chủ, cai thầu",
+    "emoji": null,
+    "example": {
+     "en": "Employers interview people trying to get a job to find out if they are a good person for the job.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/employer?oldid=93044661",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "journalism",
+    "pos": "noun",
+    "phonetic": "/ˈd͡ʒɜːn(ə)lɪzəm/",
+    "meaning_vi": "nghề làm báo, nghề viết báo",
+    "emoji": null,
+    "example": {
+     "en": "Since the middle 19th century, interviews have often been used in journalism to get information for stories on news shows or in newspapers.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/journalism?oldid=96368013",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "experience",
+    "pos": "noun",
+    "phonetic": "/ɪkˈspɪə.ɹi.ən(t)s/",
+    "meaning_vi": "kinh nghiệm",
+    "emoji": null,
+    "example": {
+     "en": "A skill is something you learn to do well, usually through practice and experience.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/experience?oldid=95586428",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "task",
+    "pos": "noun",
+    "phonetic": "/tɑːsk/",
+    "meaning_vi": "nhiệm vụ",
+    "emoji": null,
+    "example": {
+     "en": "It means you can perform a task or action correctly, quickly, and sometimes even in new situations.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/task?oldid=95588067",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "language",
+    "pos": "noun",
+    "phonetic": "/ˈlæŋ.ɡwɪd͡ʒ/",
+    "meaning_vi": "tiếng, ngôn ngữ",
+    "emoji": null,
+    "example": {
+     "en": "Some skills, called hard skills, are very specific and easy to measure, like knowing how to fix a car engine or speak another language.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/language/translations?oldid=96399262",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   }
+  ],
+  "grammar": [
+   {
+    "rule": "article",
+    "uses": [
+     {
+      "before": "An",
+      "target": "interview",
+      "after": "is a conversation where somebody is trying to get information from another person.",
+      "note": "Sau mạo từ 'an' cần một danh từ (hoặc tính từ đứng trước danh từ).",
+      "vi": null
+     },
+     {
+      "before": "The",
+      "target": "person",
+      "after": "asking questions is the interviewer and the person answering questions is the interviewee.",
+      "note": "Sau mạo từ 'the' cần một danh từ (hoặc tính từ đứng trước danh từ).",
+      "vi": null
+     },
+     {
+      "before": "A",
+      "target": "curriculum",
+      "after": "vitae (CV or vita) is a short list of a person's education and skills used for recruitment.",
+      "note": "Sau mạo từ 'a' cần một danh từ (hoặc tính từ đứng trước danh từ).",
+      "vi": null
+     }
+    ]
+   },
+   {
+    "rule": "to-infinitive",
+    "uses": [
+     {
+      "before": "Employers interview people trying to",
+      "target": "get",
+      "after": "a job to find out if they are a good person for the job.",
+      "note": "Sau 'to' cần động từ nguyên mẫu (hoặc một danh từ nếu 'to' là giới từ).",
+      "vi": null
+     },
+     {
+      "before": "Researchers use an interview to ask people to",
+      "target": "find",
+      "after": "how they feel or what they know about something.",
+      "note": "Sau 'to' cần động từ nguyên mẫu (hoặc một danh từ nếu 'to' là giới từ).",
+      "vi": null
+     },
+     {
+      "before": "A skill is something you learn to",
+      "target": "do",
+      "after": "well, usually through practice and experience.",
+      "note": "Sau 'to' cần động từ nguyên mẫu (hoặc một danh từ nếu 'to' là giới từ).",
+      "vi": null
+     }
+    ]
+   },
+   {
+    "rule": "be",
+    "uses": [
+     {
+      "before": "Since the middle 19th century, interviews have often been",
+      "target": "used",
+      "after": "in journalism to get information for stories on news shows or in newspapers.",
+      "note": "Sau 'been' có thể là tính từ, V-ing (tiếp diễn) hoặc quá khứ phân từ (bị động).",
+      "vi": null
+     },
+     {
+      "before": "Others are",
+      "target": "called",
+      "after": "soft skills, such as being organized or a good communicator.",
+      "note": "Sau 'are' có thể là tính từ, V-ing (tiếp diễn) hoặc quá khứ phân từ (bị động).",
+      "vi": null
+     }
+    ]
+   },
+   {
+    "rule": "modal",
+    "uses": [
+     {
+      "before": "It means you can",
+      "target": "perform",
+      "after": "a task or action correctly, quickly, and sometimes even in new situations.",
+      "note": "Sau động từ khiếm khuyết 'can' cần động từ nguyên mẫu không 'to'.",
+      "vi": null
+     }
+    ]
+   },
+   {
+    "rule": "degree",
+    "uses": [
+     {
+      "before": "Some skills, called hard skills, are very",
+      "target": "specific",
+      "after": "and easy to measure, like knowing how to fix a car engine or speak another language.",
+      "note": "Sau trạng từ chỉ mức độ 'very' cần một tính từ hoặc trạng từ.",
+      "vi": null
+     }
+    ]
+   }
+  ]
+ },
+ "TOEIC": {
+  "photos": [
+   {
+    "src": "/topics/toeic-1.webp",
+    "w": 960,
+    "h": 720,
+    "title": "Graz University-Library reading-room",
+    "credit": {
+     "by": "Dr. Marcus Gossler",
+     "license": "CC BY-SA 3.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Graz_University-Library_reading-room.jpg",
+     "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+    }
+   },
+   {
+    "src": "/topics/toeic-2.webp",
+    "w": 960,
+    "h": 640,
+    "title": "LOC Main Reading Room Highsmith",
+    "credit": {
+     "by": "Carol M. Highsmith",
+     "license": "Public domain",
+     "url": "https://commons.wikimedia.org/wiki/File:LOC_Main_Reading_Room_Highsmith.jpg"
+    }
+   },
+   {
+    "src": "/topics/toeic-3.webp",
+    "w": 960,
+    "h": 720,
+    "title": "Suzzallo Reading Room University of Washington restoration Seattle Washington 2026",
+    "credit": {
+     "by": "Guywelch2000",
+     "license": "CC BY 4.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Suzzallo_Reading_Room_University_of_Washington_restoration_Seattle_Washington_2026.jpg",
+     "license_url": "https://creativecommons.org/licenses/by/4.0"
+    }
+   },
+   {
+    "src": "/topics/toeic-4.webp",
+    "w": 960,
+    "h": 720,
+    "title": "A classroom of Boys College",
+    "credit": {
+     "by": "NoahOmarY",
+     "license": "CC BY-SA 4.0",
+     "url": "https://commons.wikimedia.org/wiki/File:A_classroom_of_Boys_College.JPG",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+   },
+   {
+    "src": "/topics/toeic-5.webp",
+    "w": 960,
+    "h": 720,
+    "title": "Students taking computerized exam",
+    "credit": {
+     "by": "Michael Surran",
+     "license": "CC BY-SA 2.0",
+     "url": "https://commons.wikimedia.org/wiki/File:Students_taking_computerized_exam.jpg",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+    }
+   }
+  ],
+  "articles": [
+   {
+    "title": "Dictionary",
+    "text": [
+     "A dictionary is a type of book which explains the meanings of words or, more precisely, lexemes. The words are arranged in alphabetical order so that they can be found quickly. The word \"dictionary\" comes from the Latin \"dictio\" (\"saying\")."
+    ],
+    "credit": {
+     "by": "Simple English Wikipedia",
+     "license": "CC BY-SA 4.0",
+     "url": "https://simple.wikipedia.org/wiki/Dictionary?oldid=10782376",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+   },
+   {
+    "title": "Library",
+    "text": [
+     "A library is a place where many books are kept. Most libraries are public and let people take the books to use in their home. Most libraries let people borrow books for several weeks. Some belong to institutions, for example, companies, churches, schools, and universities. The people who work in libraries are librarians. Librarians are people who take care of the library."
+    ],
+    "credit": {
+     "by": "Simple English Wikipedia",
+     "license": "CC BY-SA 4.0",
+     "url": "https://simple.wikipedia.org/wiki/Library?oldid=10901378",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+   },
+   {
+    "title": "English language",
+    "text": [
+     "English is now the main first-language in America, Canada, Britain, Ireland, Australia, and New Zealand. In total there are about 375 million native speakers in the world, the 3rd most of all languages, behind Chinese and Spanish."
+    ],
+    "credit": {
+     "by": "Simple English Wikipedia",
+     "license": "CC BY-SA 4.0",
+     "url": "https://simple.wikipedia.org/wiki/English_language?oldid=11051277",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+   },
+   {
+    "title": "Vocabulary",
+    "text": [
+     "The vocabulary a person uses is all the words that person knows and uses. In general, a person who is five years old knows about 4,000 to 5,000 words. Adults who have gone to college may know 20,000 words."
+    ],
+    "credit": {
+     "by": "Simple English Wikipedia",
+     "license": "CC BY-SA 4.0",
+     "url": "https://simple.wikipedia.org/wiki/Vocabulary?oldid=11091184",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+   }
+  ],
+  "words": [
+   {
+    "word": "vocabulary",
+    "pos": "noun",
+    "phonetic": "/vəˈkæb.jə.lə.ɹi/",
+    "meaning_vi": "từ vựng",
+    "emoji": null,
+    "example": {
+     "en": "The vocabulary a person uses is all the words that person knows and uses.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/vocabulary?oldid=96174004",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-vocabulary.webp",
+     "w": 320,
+     "h": 237,
+     "title": "OED2 volumes",
+     "credit": {
+      "by": "Dan (mrpolyonymous on Flickr)",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:OED2_volumes.jpg",
+      "license_url": "https://creativecommons.org/licenses/by/2.0"
+     }
+    }
+   },
+   {
+    "word": "dictionary",
+    "pos": "noun",
+    "phonetic": "/ˈdɪkʃən.ɹi/",
+    "meaning_vi": "từ điển",
+    "emoji": null,
+    "example": {
+     "en": "The word \"dictionary\" comes from the Latin \"dictio\" (\"saying\").",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/dictionary?oldid=96346253",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-dictionary.webp",
+     "w": 320,
+     "h": 232,
+     "title": "Villa di castello, biblioteca dell'accademia della crusca, dizionari italiani 01",
+     "credit": {
+      "by": "Sailko",
+      "license": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Villa_di_castello,_biblioteca_dell%27accademia_della_crusca,_dizionari_italiani_01.jpg",
+      "license_url": "https://creativecommons.org/licenses/by/3.0"
+     }
+    }
+   },
+   {
+    "word": "book",
+    "pos": "noun",
+    "phonetic": "/bʊk/",
+    "meaning_vi": "sách, sổ",
+    "emoji": null,
+    "example": {
+     "en": "A dictionary is a type of book which explains the meanings of words or, more precisely, lexemes.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/book/translations?oldid=96570022",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-book.webp",
+     "w": 320,
+     "h": 255,
+     "title": "Latin dictionary",
+     "credit": {
+      "by": "Dr. Marcus Gossler",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Latin_dictionary.jpg",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+     }
+    }
+   },
+   {
+    "word": "library",
+    "pos": "noun",
+    "phonetic": "/ˈlaɪ.bɹi/",
+    "meaning_vi": "thư viện",
+    "emoji": null,
+    "example": {
+     "en": "A library is a place where many books are kept.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/library?oldid=96409386",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-library.webp",
+     "w": 320,
+     "h": 240,
+     "title": "Graz University-Library reading-room",
+     "credit": {
+      "by": "Dr. Marcus Gossler",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Graz_University-Library_reading-room.jpg",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+     }
+    }
+   },
+   {
+    "word": "school",
+    "pos": "noun",
+    "phonetic": "/skuːl/",
+    "meaning_vi": "trường",
+    "emoji": null,
+    "example": {
+     "en": "Some belong to institutions, for example, companies, churches, schools, and universities.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/school?oldid=96566876",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": {
+     "src": "/topics/w-school.webp",
+     "w": 320,
+     "h": 240,
+     "title": "Agrestina-Escola-Professor-José-Constantino",
+     "credit": {
+      "by": "Patrick - Patrick",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Agrestina-Escola-Professor-Jos%C3%A9-Constantino.jpg",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+     }
+    }
+   },
+   {
+    "word": "person",
+    "pos": "noun",
+    "phonetic": "/ˈpɑ.sən/",
+    "meaning_vi": "người",
+    "emoji": "🧑",
+    "example": {
+     "en": "The vocabulary a person uses is all the words that person knows and uses.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/person?oldid=96569960",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "word",
+    "pos": "noun",
+    "phonetic": "/wɜːd/",
+    "meaning_vi": "từ, lời",
+    "emoji": null,
+    "example": {
+     "en": "Adults who have gone to college may know 20,000 words.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/word?oldid=96199653",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "alphabetical order",
+    "pos": "noun",
+    "phonetic": "/ˌæl.fəˈbɛt.ɪ.kəl ˈɔː.də/",
+    "meaning_vi": "thứ tự bảng chữ cái",
+    "emoji": null,
+    "example": {
+     "en": "The words are arranged in alphabetical order so that they can be found quickly.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/alphabetical_order?oldid=96331051",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "language",
+    "pos": "noun",
+    "phonetic": "/ˈlæŋ.ɡwɪd͡ʒ/",
+    "meaning_vi": "tiếng, ngôn ngữ",
+    "emoji": null,
+    "example": {
+     "en": "English is now the main first-language in America, Canada, Britain, Ireland, Australia, and New Zealand.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/language/translations?oldid=96399262",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "institution",
+    "pos": "noun",
+    "phonetic": "/ˌɪnstɪˈtjuːʃən/",
+    "meaning_vi": "cơ quan, thiết chế",
+    "emoji": null,
+    "example": {
+     "en": "Some belong to institutions, for example, companies, churches, schools, and universities.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/institution?oldid=96348060",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "company",
+    "pos": "noun",
+    "phonetic": "/ˈkʌmpəni/",
+    "meaning_vi": "công ty",
+    "emoji": null,
+    "example": {
+     "en": "Some belong to institutions, for example, companies, churches, schools, and universities.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/company?oldid=96208391",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "church",
+    "pos": "noun",
+    "phonetic": "/t͡ʃɜːt͡ʃ/",
+    "meaning_vi": "nhà thờ",
+    "emoji": null,
+    "example": {
+     "en": "Some belong to institutions, for example, companies, churches, schools, and universities.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/church?oldid=96589302",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "university",
+    "pos": "noun",
+    "phonetic": "/junɪˈvɜːsəti/",
+    "meaning_vi": "trường đại học",
+    "emoji": null,
+    "example": {
+     "en": "Some belong to institutions, for example, companies, churches, schools, and universities.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/university?oldid=96400707",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "week",
+    "pos": "noun",
+    "phonetic": "/wiːk/",
+    "meaning_vi": "tuần, tuần lễ",
+    "emoji": null,
+    "example": {
+     "en": "Most libraries let people borrow books for several weeks.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/week?oldid=96357620",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "know",
+    "pos": "verb",
+    "phonetic": "/nəʊ/",
+    "meaning_vi": "biết",
+    "emoji": null,
+    "example": {
+     "en": "The vocabulary a person uses is all the words that person knows and uses.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/know?oldid=96381739",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   },
+   {
+    "word": "adult",
+    "pos": "noun",
+    "phonetic": "/ˈæd.ʌlt/",
+    "meaning_vi": "người lớn",
+    "emoji": null,
+    "example": {
+     "en": "Adults who have gone to college may know 20,000 words.",
+     "vi": null
+    },
+    "credit": {
+     "by": "Wiktionary",
+     "license": "CC BY-SA 4.0",
+     "url": "https://en.wiktionary.org/wiki/adult?oldid=96576989",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    "photo": null
+   }
+  ],
+  "grammar": [
+   {
+    "rule": "article",
+    "uses": [
+     {
+      "before": "A",
+      "target": "dictionary",
+      "after": "is a type of book which explains the meanings of words or, more precisely, lexemes.",
+      "note": "Sau mạo từ 'a' cần một danh từ (hoặc tính từ đứng trước danh từ).",
+      "vi": null
+     },
+     {
+      "before": "The",
+      "target": "words",
+      "after": "are arranged in alphabetical order so that they can be found quickly.",
+      "note": "Sau mạo từ 'the' cần một danh từ (hoặc tính từ đứng trước danh từ).",
+      "vi": null
+     },
+     {
+      "before": "The",
+      "target": "word",
+      "after": "\"dictionary\" comes from the Latin \"dictio\" (\"saying\").",
+      "note": "Sau mạo từ 'the' cần một danh từ (hoặc tính từ đứng trước danh từ).",
+      "vi": null
+     }
+    ]
+   },
+   {
+    "rule": "be",
+    "uses": [
+     {
+      "before": "A library is a place where many books are",
+      "target": "kept",
+      "after": ".",
+      "note": "Sau 'are' có thể là tính từ, V-ing (tiếp diễn) hoặc quá khứ phân từ (bị động).",
+      "vi": null
+     }
+    ]
+   },
+   {
+    "rule": "to-infinitive",
+    "uses": [
+     {
+      "before": "Most libraries are public and let people take the books to",
+      "target": "use",
+      "after": "in their home.",
+      "note": "Sau 'to' cần động từ nguyên mẫu (hoặc một danh từ nếu 'to' là giới từ).",
+      "vi": null
+     }
+    ]
+   },
+   {
+    "rule": "preposition",
+    "uses": [
+     {
+      "before": "The people who work in",
+      "target": "libraries",
+      "after": "are librarians.",
+      "note": "Sau giới từ 'in' cần một danh từ hoặc V-ing.",
+      "vi": null
+     },
+     {
+      "before": "In total there are about 375",
+      "target": "million",
+      "after": "native speakers in the world, the 3rd most of all languages, behind Chinese and Spanish.",
+      "note": "Sau giới từ 'about' cần một danh từ hoặc V-ing.",
+      "vi": null
+     }
+    ]
+   },
+   {
+    "rule": "modal",
+    "uses": [
+     {
+      "before": "Adults who have gone to college may",
+      "target": "know",
+      "after": "20,000 words.",
+      "note": "Sau động từ khiếm khuyết 'may' cần động từ nguyên mẫu không 'to'.",
+      "vi": null
+     }
+    ]
+   }
+  ]
+ }
+}

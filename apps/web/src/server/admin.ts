@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 import { ObjectId } from "mongodb";
 import { AppConfigSchema } from "@lucy/schemas";
 import { z } from "zod";
-import { withTransaction, type Database, type ShopItemDoc } from "./db";
+import { DECOR_SLOTS, withTransaction, type Database, type ShopItemDoc } from "./db";
 import { AppError } from "./errors";
 import { auditLog } from "./audit";
 import { credit, debit } from "./wallet";
@@ -12,8 +12,8 @@ import { newAdjustKey } from "./content";
 
 export const ShopItemInput = z.object({
   sku: z.string().regex(/^[A-Z0-9_]{3,40}$/),
-  type: z.enum(["OUTFIT", "FRAME", "PET", "CONSUMABLE"]),
-  slot: z.enum(["OUTFIT", "FRAME", "PET", "NONE"]),
+  type: z.enum(["OUTFIT", "FRAME", "PET", "CONSUMABLE", "DECOR"]),
+  slot: z.enum(["OUTFIT", "FRAME", "PET", "NONE", ...DECOR_SLOTS]),
   name_vi: z.string().min(1).max(60),
   price_coins: z.number().int().positive(),
   min_level: z.number().int().min(1),

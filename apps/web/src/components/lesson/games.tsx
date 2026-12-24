@@ -16,7 +16,7 @@ function Options({ q, picked, locked, onAnswer }: GameProps) {
   return (
     <div className="grid gap-3 sm:grid-cols-2" role="group" aria-label={t("game.options")}>
       {q.options.map((o, i) => (
-        <button key={o} className={`btn3d opt ${state(q, o, picked)} ${picked === o && o !== q.answer ? "shake" : ""}`} disabled={locked} onClick={() => onAnswer(o)}>
+        <button key={o} data-b3={i} className={`btn3d opt ${state(q, o, picked)} ${picked === o && o !== q.answer ? "shake" : ""}`} disabled={locked} onClick={() => onAnswer(o)}>
           <span className="opt-key" aria-hidden>{i + 1}</span>
           <span className="min-w-0 break-words">{o}</span>
         </button>
@@ -83,12 +83,12 @@ export function SpellGame(p: GameProps) {
         {Array.from({ length: letters.length }, (_, k) => {
           const i = chosen[k];
           return i === undefined
-            ? <span key={k} className="tile-slot" aria-label={t("game.spell_slot", { n: k + 1 })} />
-            : <button key={k} className="tile on" disabled={locked} onClick={() => setChosen(chosen.filter((_, j) => j !== k))} aria-label={t("game.remove_block", { w: letters[i]! })}>{letters[i]}</button>;
+            ? <span key={k} role="img" className="tile-slot" aria-label={t("game.spell_slot", { n: k + 1 })} />
+            : <button key={k} data-b3="1" className="tile on" disabled={locked} onClick={() => setChosen(chosen.filter((_, j) => j !== k))} aria-label={t("game.remove_block", { w: letters[i]! })}>{letters[i]}</button>;
         })}
       </div>
       <div className="flex flex-wrap gap-2 justify-center">
-        {left.map((i) => <button key={i} className="tile" disabled={locked} onClick={() => setChosen([...chosen, i])}>{letters[i]}</button>)}
+        {left.map((i) => <button key={i} data-b3={i} className="tile" disabled={locked} onClick={() => setChosen([...chosen, i])}>{letters[i]}</button>)}
       </div>
       <div className="flex gap-2">
         <GameButton variant="alt" disabled={locked || chosen.length === 0} onClick={() => setChosen([])}><Icon name="reset" size={18} />{t("game.spell_clear")}</GameButton>
@@ -156,8 +156,8 @@ export function AudioPickGame(p: GameProps) {
       <p className="quiz-ask">{t("game.listen_pick")}</p>
       <div className="flex justify-center"><SpeakBtn text={q.prompt.word ?? ""} big autoplay /></div>
       <div className="grid grid-cols-2 gap-3" role="group" aria-label={t("game.options")}>
-        {q.options.map((o) => (
-          <button key={o} className={`btn3d opt pick-card ${state(q, o, picked)} ${picked === o && o !== q.answer ? "shake" : ""}`} disabled={locked} onClick={() => onAnswer(o)} aria-label={captions?.[o] ? undefined : q.option_labels?.[o]}>
+        {q.options.map((o, i) => (
+          <button key={o} data-b3={i} className={`btn3d opt pick-card ${state(q, o, picked)} ${picked === o && o !== q.answer ? "shake" : ""}`} disabled={locked} onClick={() => onAnswer(o)} aria-label={captions?.[o] ? undefined : q.option_labels?.[o]}>
             <Art emoji={q.option_labels?.[o] ?? ""} size={96} />
             {captions?.[o] && <span lang="vi">{captions[o]}</span>}
           </button>
@@ -180,10 +180,10 @@ export function BlocksGame(p: GameProps) {
       {q.prompt.sentence_vi && <div className="quiz-word" lang="vi"><span>{q.prompt.sentence_vi}</span></div>}
       <p className="text-center text-sm muted">{t("game.blocks_hint")}</p>
       <div className="answer-line" aria-live="polite">
-        {chosen.map((i, k) => <button key={`${i}-${k}`} className="tile wide on" disabled={locked} onClick={() => setChosen(chosen.filter((_, j) => j !== k))} aria-label={t("game.remove_block", { w: tokens[i]! })}>{tokens[i]}</button>)}
+        {chosen.map((i, k) => <button key={`${i}-${k}`} data-b3="1" className="tile wide on" disabled={locked} onClick={() => setChosen(chosen.filter((_, j) => j !== k))} aria-label={t("game.remove_block", { w: tokens[i]! })}>{tokens[i]}</button>)}
       </div>
       <div className="flex flex-wrap gap-2 justify-center">
-        {left.map((i) => <button key={i} className="tile wide" disabled={locked} onClick={() => setChosen([...chosen, i])}>{tokens[i]}</button>)}
+        {left.map((i) => <button key={i} data-b3={i} className="tile wide" disabled={locked} onClick={() => setChosen([...chosen, i])}>{tokens[i]}</button>)}
       </div>
       <div className="flex gap-2">
         <GameButton variant="alt" disabled={locked || chosen.length === 0} onClick={() => setChosen(chosen.slice(0, -1))}><Icon name="undo" size={18} />{t("game.undo")}</GameButton>
@@ -224,10 +224,10 @@ export function MatchGame(p: GameProps) {
       <div className="flex justify-between text-sm muted"><span>{t("game.match_done", { n: done.length, total: left.length })}</span><span>{t("game.match_misses", { n: misses })}</span></div>
       <div className="grid grid-cols-2 gap-3">
         <div className="flex flex-col gap-2" role="group" aria-label={t("game.match_left")}>
-          {left.map((w) => <button key={w} lang="en" className={`btn3d opt match ${done.includes(w) ? "good" : ""} ${sel === w ? "sel" : ""}`} disabled={locked || done.includes(w)} onClick={() => pick("l", w)} aria-pressed={sel === w}>{w}</button>)}
+          {left.map((w) => <button key={w} data-b3="0" lang="en" className={`btn3d opt match ${done.includes(w) ? "good" : ""} ${sel === w ? "sel" : ""}`} disabled={locked || done.includes(w)} onClick={() => pick("l", w)} aria-pressed={sel === w}>{w}</button>)}
         </div>
         <div className="flex flex-col gap-2" role="group" aria-label={t("game.match_right")}>
-          {right.map((v) => <button key={v} lang="vi" className={`btn3d opt match ${matchedVi.has(v) ? "good" : ""} ${flash === v ? "bad shake" : ""}`} disabled={locked || matchedVi.has(v)} onClick={() => pick("r", v)}>{v}</button>)}
+          {right.map((v) => <button key={v} data-b3="1" lang="vi" className={`btn3d opt match ${matchedVi.has(v) ? "good" : ""} ${flash === v ? "bad shake" : ""}`} disabled={locked || matchedVi.has(v)} onClick={() => pick("r", v)}>{v}</button>)}
         </div>
       </div>
     </>

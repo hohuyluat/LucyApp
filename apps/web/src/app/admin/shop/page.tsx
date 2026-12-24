@@ -28,7 +28,7 @@ export default function ShopAdmin() {
         <h2 className="font-bold col-span-full">{t("admin.shop.create")}</h2>
         <label className="text-sm flex flex-col">SKU<input className="input" required pattern="[A-Z0-9_]{3,40}" value={f.sku} onChange={(e) => setF({ ...f, sku: e.target.value.toUpperCase() })} /></label>
         <label className="text-sm flex flex-col">{t("admin.shop.name")}<input className="input" required value={f.name_vi} onChange={(e) => setF({ ...f, name_vi: e.target.value })} /></label>
-        <label className="text-sm flex flex-col">{t("admin.shop.type")}<select className="input" value={f.type} onChange={(e) => setF({ ...f, type: e.target.value })}>{["OUTFIT", "FRAME", "PET", "CONSUMABLE"].map((x) => <option key={x}>{x}</option>)}</select></label>
+        <label className="text-sm flex flex-col">{t("admin.shop.type")}<select className="input" value={f.type} onChange={(e) => setF({ ...f, type: e.target.value })}>{["OUTFIT", "FRAME", "PET", "CONSUMABLE", "DECOR"].map((x) => <option key={x}>{x}</option>)}</select></label>
         <label className="text-sm flex flex-col">{t("admin.shop.rarity")}<select className="input" value={f.rarity} onChange={(e) => setF({ ...f, rarity: e.target.value })}>{["COMMON", "RARE", "EPIC", "LEGENDARY"].map((x) => <option key={x}>{x}</option>)}</select></label>
         <label className="text-sm flex flex-col">{t("admin.shop.price")}<input className="input" type="number" min={1} value={f.price_coins} onChange={(e) => setF({ ...f, price_coins: Number(e.target.value) })} /></label>
         <label className="text-sm flex flex-col">Lv<input className="input" type="number" min={1} value={f.min_level} onChange={(e) => setF({ ...f, min_level: Number(e.target.value) })} /></label>

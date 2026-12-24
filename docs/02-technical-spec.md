@@ -78,9 +78,9 @@ Một user chỉ có tối đa 1 phiên `IN_PROGRESS` (partial unique index `{us
 { "user_id": "…", "idempotency_key": "LEVELUP:u1:10", "sku": "HAT_PILOT", "delta": 1,
   "source": "LEVEL_UP", "ref": { "level": 10 }, "created_at": "…" }
 ```
-`type` (Xu): `EARN_STAGE, EARN_CHEST, EARN_LEVELUP, EARN_STREAK_MILESTONE, EARN_WELCOME, REFUND_DUPLICATE_GIFT, SPEND_SHOP, ADMIN_ADJUST`.
+`type` (Xu): `EARN_STAGE, EARN_CHEST, EARN_LEVELUP, EARN_STREAK_MILESTONE, EARN_WELCOME, EARN_LIFE, EARN_STAMP, SPEND_LIFE, REFUND_DUPLICATE_GIFT, SPEND_SHOP, ADMIN_ADJUST`.
 `source` (vật phẩm): `PURCHASE, LEVEL_UP, WELCOME, STREAK_MILESTONE, ADMIN, EVENT, CONSUME`.
-Khóa idempotency: `STAGE:{user}:{session}:{stage}`, `CHEST:{user}:{session}`, `LEVELUP:{user}:{level}`, `WELCOME:{user}`, `STREAK:{user}:{milestone}`, `SHOP:{user}:{client_key}`, `GIFT:{user}:{source}:{ref}`, `ADJ:{admin}:{uuid}`.
+Khóa idempotency: `STAGE:{user}:{session}:{stage}`, `CHEST:{user}:{session}`, `LEVELUP:{user}:{level}`, `WELCOME:{user}`, `STREAK:{user}:{milestone}`, `SHOP:{user}:{client_key}`, `GIFT:{user}:{source}:{ref}`, `ADJ:{admin}:{uuid}`; đời sống: `LIFE:` (bữa ăn), `LIFERUN:` (hội thoại, đề nhanh), `LIFEDAY:` (việc hôm nay), `STAMP:` (con dấu), `STAMPGIFT:` (cúp đủ 9 dấu).
 
 ### 2.4 `shop_items` / `user_inventory`
 ```jsonc

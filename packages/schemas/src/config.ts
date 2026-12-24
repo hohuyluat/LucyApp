@@ -77,6 +77,8 @@ export const FlagsSchema = z.object({
   payments_enabled: z.boolean(),
   /** game giải trí; mặc định bật để cấu hình cũ trong DB vẫn hợp lệ */
   arcade_enabled: z.boolean().default(true),
+  /** thế giới sống: nhu cầu, nói chuyện với cư dân, nhiệm vụ phòng */
+  life_enabled: z.boolean().default(true),
   /** thị trấn và game 3D (docs/07); tắt → mọi người dùng bản 2D */
   world3d_enabled: z.boolean().default(true),
 });
@@ -102,7 +104,32 @@ export const ArcadeSchema = z.object({
 });
 export type ArcadeConfig = z.infer<typeof ArcadeSchema>;
 
+/** Thế giới sống (docs/08): nhu cầu, thưởng nói chuyện/đề phòng, nhiệm vụ mỗi ngày và con dấu của phòng. */
+export const LifeSchema = z.object({
+  /** điểm nhu cầu giảm mỗi giờ thật */
+  need_decay_per_hour: z.number().nonnegative(),
+  xp_per_correct: z.number().int().nonnegative(),
+  coins_per_correct: z.number().int().nonnegative(),
+  /** cộng thêm XP mỗi lượt có thưởng khi Lucy đang vui (được chăm tốt) */
+  happy_bonus_xp: z.number().int().nonnegative(),
+  rewarded_runs_per_day: z.number().int().nonnegative(),
+  quiz_questions: z.number().int().min(3).max(10),
+  /** từ mới chạm vào được đưa vào lịch ôn mỗi ngày, tối đa */
+  new_words_per_day: z.number().int().nonnegative(),
+  prices: z.object({ meal: z.number().int().nonnegative(), drink: z.number().int().nonnegative() }),
+  room: z.object({ read: z.number().int().nonnegative(), hear: z.number().int().nonnegative(), quiz: z.number().int().nonnegative(), talk: z.number().int().nonnegative(), coins: z.number().int().nonnegative() }),
+  /** quà khi đủ con dấu của mọi phòng */
+  stamp_gift: z.string().min(1),
+  daily: z.object({ talk: z.number().int().nonnegative(), words: z.number().int().nonnegative(), act: z.number().int().nonnegative(), coins: z.number().int().nonnegative() }),
+});
+export type LifeConfig = z.infer<typeof LifeSchema>;
+export const DEFAULT_LIFE: LifeConfig = {
+  need_decay_per_hour: 6, xp_per_correct: 6, coins_per_correct: 2, happy_bonus_xp: 5, rewarded_runs_per_day: 8, quiz_questions: 5, new_words_per_day: 15,
+  prices: { meal: 8, drink: 4 }, room: { read: 1, hear: 5, quiz: 3, talk: 1, coins: 30 }, stamp_gift: "ROOM_TROPHY", daily: { talk: 2, words: 5, act: 3, coins: 15 },
+};
+
 export const AppConfigSchema = z.object({
+  life: LifeSchema.default(DEFAULT_LIFE),
   arcade: ArcadeSchema,
   economy: EconomySchema,
   levels: LevelsSchema,
@@ -175,7 +202,8 @@ export const DEFAULT_CONFIG: AppConfig = {
     { zone_id: "INTERVIEW", name_vi: "Phỏng vấn", min_level: 15 },
     { zone_id: "TOEIC", name_vi: "Ôn TOEIC chung", min_level: 1 },
   ],
-  flags: { shop_enabled: true, arena_enabled: false, leaderboard_enabled: false, payments_enabled: false, arcade_enabled: true, world3d_enabled: true },
+  flags: { shop_enabled: true, arena_enabled: false, leaderboard_enabled: false, payments_enabled: false, arcade_enabled: true, life_enabled: true, world3d_enabled: true },
+  life: DEFAULT_LIFE,
   arcade: { lives: 3, rounds: 10, xp_per_correct: 6, coins_per_correct: 2, rewarded_runs_per_day: 5 },
   access: {
     registration_open: true,

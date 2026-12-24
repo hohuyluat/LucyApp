@@ -1,6 +1,11 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { GRAMMAR_RULES } from "@lucy/content";
+import { LIFE_ACTS, NEEDS, QUIZ_KINDS, WEATHERS } from "@lucy/game-engine";
+import { DECOR_SLOTS } from "@/server/db";
+import { ZONE_TABS } from "@/lib/zone-space";
+import { GAME_INFO } from "@/components/arcade/games";
 import { allKeys, lookup, t } from "@/i18n";
 
 const SRC = join(__dirname, "../src");
@@ -18,7 +23,20 @@ const DYNAMIC: Record<string, string[]> = {
   "onboarding.goal_": ["500", "750", "850"],
   "legal.": ["terms", "privacy", "virtual-items", "cookies", "sources", "contact"],
   "rarity.": ["COMMON", "RARE", "EPIC", "LEGENDARY"],
-  "slot.": ["ALL", "OUTFIT", "FRAME", "PET", "NONE"],
+  "slot.": ["ALL", "OUTFIT", "FRAME", "PET", "NONE", "ROOM", ...DECOR_SLOTS],
+  "life.act.": LIFE_ACTS.map((a) => a.id),
+  "life.kind.": [...QUIZ_KINDS],
+  "life.need.": [...NEEDS],
+  "life.part.": ["MORNING", "DAY", "EVENING", "NIGHT"],
+  "life.weather.": [...WEATHERS],
+  "life.mood.": ["HAPPY", "OK", "TIRED"],
+  "life.day.": ["talk", "words", "act"],
+  "life.room.": ["read", "hear", "quiz", "talk"],
+  "life.house_tab.": ["live", "things", "talk", "decor"],
+  "zone.tab.": [...ZONE_TABS],
+  "zone.pos.": ["noun", "verb", "adj", "adv", "prep", "conj", "phrase"],
+  "zone.rule.": GRAMMAR_RULES.map((r) => r.id),
+  "sources.k_": ["ARTICLE", "PHOTO", "WORD"],
   "source.": ["PURCHASE", "LEVEL_UP", "WELCOME", "STREAK_MILESTONE", "ADMIN", "EVENT"],
   "report.kinds.": ["WRONG_MEANING", "WRONG_AUDIO", "BAD_VIDEO", "TYPO", "OTHER"],
 };
@@ -41,7 +59,7 @@ describe("i18n (US-0.10)", () => {
     expect(missing).toEqual([]);
   });
   it("khóa nav/admin truyền qua biến cũng có đủ", () => {
-    for (const k of ["nav.play", "nav.shop", "nav.inventory", "nav.profile", "nav.leaderboard", "nav.admin", "nav.arcade", "arcade.monster_name", "arcade.monster_desc", "arcade.monster_play", "arcade.runner_name", "arcade.runner_desc", "arcade.runner_play", "admin.nav.metrics", "admin.nav.lessons", "admin.nav.reports", "admin.nav.shop", "admin.nav.users", "admin.nav.feedback", "admin.nav.audit", "admin.nav.import"]) expect(lookup(k), k).toBeTruthy();
+    for (const k of ["nav.play", "nav.shop", "nav.inventory", "nav.profile", "nav.leaderboard", "nav.admin", "nav.arcade", ...Object.values(GAME_INFO).flatMap((g) => [g.name, g.desc, g.play, ...g.rules, ...g.rules2d]), "arcade.boss_nest", "arcade.final_boss", "arcade.ship_boss", "arcade.climb_boss", "admin.nav.metrics", "admin.nav.lessons", "admin.nav.reports", "admin.nav.shop", "admin.nav.users", "admin.nav.feedback", "admin.nav.audit", "admin.nav.import"]) expect(lookup(k), k).toBeTruthy();
   });
   it("không còn chuỗi tiếng Việt viết thẳng trong component/trang (trừ src/content, i18n, test)", () => {
     const offenders: string[] = [];

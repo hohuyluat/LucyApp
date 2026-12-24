@@ -102,7 +102,10 @@ export async function startLesson(database: Database, userId: ObjectId, opts: { 
   const due = cfg.economy.review_cap_session > 0
     ? await c.user_word_progress.find({ user_id: userId, next_review_at: { $lte: today } }).sort({ next_review_at: 1 }).limit(cfg.economy.review_cap_session + lessonWordIds.size).toArray()
     : [];
-  const reviewIds = due.map((d) => d.word_id).filter((id) => !lessonWordIds.has(id)).slice(0, cfg.economy.review_cap_session);
+  // từ của thế giới sống có thể trùng CHỮ với từ trong bài (mã khác nhau): bỏ để đề không có hai lựa chọn giống nhau
+  const lessonText = new Set(lesson.words.map((w) => w.word.toLowerCase()));
+  const sameText = new Set((await c.word_bank.find({ word_id: { $in: due.map((d) => d.word_id) } }, { projection: { word_id: 1, word: 1 } }).toArray()).filter((w) => lessonText.has(w.word.toLowerCase())).map((w) => w.word_id));
+  const reviewIds = due.map((d) => d.word_id).filter((id) => !lessonWordIds.has(id) && !sameText.has(id)).slice(0, cfg.economy.review_cap_session);
 
   const doc: Omit<LessonSessionDoc, "_id"> = {
     user_id: userId, lesson_id: lessonId, zone: lesson.zone, seed, local_date: today, status: "IN_PROGRESS",

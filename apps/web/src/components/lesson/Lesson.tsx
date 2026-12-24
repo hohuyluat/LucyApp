@@ -1,4 +1,5 @@
 "use client";
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { buildStagePlan, type Question } from "@lucy/game-engine";
 import type { Word } from "@lucy/schemas";
@@ -12,6 +13,9 @@ import { Icon } from "@/components/ui/Icon";
 import { playSfx } from "@/lib/sfx";
 import { playWord, speakText } from "@/lib/audio";
 import { Confetti } from "@/components/ui/Modal";
+import { SceneBoundary } from "@/components/three/SceneBoundary";
+import { markView3DFailed, useView3D } from "@/lib/view3d";
+import { resetStage, setStageState } from "@/lib/stage3d";
 import { LevelUpModal } from "../LevelUpModal";
 import { FeedbackModal } from "../FeedbackModal";
 import { ReportButton } from "../ReportButton";
@@ -19,6 +23,8 @@ import { GameShell } from "./GameShell";
 import { ChallengeFrame, InteractiveSubtitle, MediaCard, type FallbackReason } from "./MediaCard";
 import type { AnswerIn, ChestRes, StageRes, StartData } from "./types";
 export type { StartData } from "./types";
+
+const LessonWorld = dynamic(() => import("@/components/three/LessonWorld"), { ssr: false });
 
 type Phase = { k: "cards"; stage: number; idx: number } | { k: "quiz"; stage: number } | { k: "done"; stage: number; res: StageRes } | { k: "practice"; stage: number; qs: Question[] } | { k: "chest" } | { k: "final"; res: ChestRes };
 const LS = (s: string) => `lucy.lesson.${s}`;
@@ -41,6 +47,14 @@ export function Lesson({ data, me, onExit, onMe }: { data: StartData; me: Me; on
   const bank = useMemo(() => new Map(data.bank.map((b) => [b.word_id, b])), [data.bank]);
   const captions = useMemo(() => Object.fromEntries([...data.bank, ...data.review_words].map((w) => [w.word_id, w.meaning_vi])), [data]);
   const online = useOnline();
+  // cảnh 3D phía sau; `ready` chỉ bật khi đã vẽ khung hình đầu, trước đó nút vẫn có nền CSS nên luôn đọc được
+  const view = useView3D(me);
+  const [ready, setReady] = useState(false);
+  const in3d = view.on && ready;
+  useEffect(() => () => resetStage(), []);
+  useEffect(() => { setStageState({ phase: phase.k === "practice" ? "quiz" : phase.k, result: null, ...(phase.k === "cards" ? { q: 0, open: false } : {}), ...(phase.k === "chest" ? { open: false } : {}) }); }, [phase.k]);
+  const cardIdx = phase.k === "cards" ? phase.idx : -1;
+  useEffect(() => { if (cardIdx > 0) setStageState({ hop: cardIdx }); }, [cardIdx]);
   const wordsOf = (stage: number) => data.lesson.words.slice(stage * 5, stage * 5 + 5);
   const plan = useCallback((stage: number): Question[] => buildStagePlan({ lesson: { lesson_id: data.lesson.lesson_id, words: data.lesson.words }, reviewWords: data.review_words, bank, seed: data.seed, stageIdx: stage, reviewCapSession: 5 }), [data, bank]);
   const quizPlan = useMemo(() => (phase.k === "quiz" ? plan(phase.stage) : []), [phase, plan]);
@@ -78,7 +92,9 @@ export function Lesson({ data, me, onExit, onMe }: { data: StartData; me: Me; on
   const exitSafe = () => { onExit(); };
 
   return (
-    <main className={`page flex flex-col gap-4 md:py-8 ${phase.k === "cards" ? "max-w-2xl" : "max-w-2xl"}`} id="main">
+    <>
+    {view.on && <SceneBoundary fallback={null} onFail={markView3DFailed}><LessonWorld zone={data.lesson.zone} equipped={me.equipped} onReady={() => setReady(true)} onLost={markView3DFailed} /></SceneBoundary>}
+    <main className={`page flex flex-col gap-4 md:py-8 max-w-2xl ${view.on ? "lesson3d" : ""} ${in3d ? "b3" : ""}`} id="main">
       {phase.k !== "quiz" && phase.k !== "practice" && (
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <GameButton variant="alt" size="sm" onClick={exitSafe}><Icon name="left" size={18} />{t("lesson.exit")}</GameButton>
@@ -114,6 +130,7 @@ export function Lesson({ data, me, onExit, onMe }: { data: StartData; me: Me; on
       {levelUp && <LevelUpModal award={levelUp} maxLevel={me.level.max_level} titleOf={(l) => (l === me.level.level ? me.level.title : `Lv ${l}`)} onClose={() => setLevelUp(null)} />}
       {!levelUp && fbDue && phase.k === "final" && <FeedbackModal milestone={fbDue} lessonId={data.lesson.lesson_id} onClose={() => setFbDue(null)} />}
     </main>
+    </>
   );
 }
 
@@ -144,14 +161,14 @@ function Cards({ words, stage, idx, sfx, onIdx, onNext }: { words: Word[]; stage
   return (
     <section className="flex flex-col gap-4" aria-live="polite">
       <div className="flex flex-col gap-2 items-center">
-        <div className="text-sm font-bold muted">{t("lesson.card_progress", { stage: stage + 1, i: idx + 1, n: words.length })}</div>
+        <div className="text-sm font-bold muted lesson-step">{t("lesson.card_progress", { stage: stage + 1, i: idx + 1, n: words.length })}</div>
         <div className="flex gap-1.5 w-full max-w-sm" aria-hidden>
           {words.map((x, i) => <div key={x.word_id} className={`bar flex-1 !h-2 ${i <= idx ? "ok" : ""}`}><i style={{ width: i <= idx ? "100%" : "0%" }} /></div>)}
         </div>
       </div>
       <div key={w.word_id} className="slide-in flex flex-col gap-4">
         {hasClip ? <ChallengeFrame word={w} onFallback={setFallback} /> : null}
-        <div className="wordcard">
+        <div className="wordcard" data-b3="panel">
           {!hasClip && hasPic && <MediaCard word={w} sfx={sfx} size="lg" />}
           <span className="pos-chip">{w.pos}</span>
           <div className="big" lang="en">{w.word}</div>
@@ -216,7 +233,7 @@ function StageDone({ res, stage, wrong, sfx, onPractice, onNext }: { res: StageR
   return (
     <section className="card flex flex-col gap-4 text-center pop">
       {perfect && <Confetti />}
-      <div className="flex justify-center"><Mascot mood={perfect ? "cheer" : "happy"} size={96} /></div>
+      <div className="flex justify-center flat-only"><Mascot mood={perfect ? "cheer" : "happy"} size={96} /></div>
       <div className="stars-row" role="img" aria-label={t("lesson.stars_n", { n: stars })}>
         {[1, 2, 3].map((n) => <span key={n} className={n <= stars ? "star-in" : ""} style={{ animationDelay: `${n * 0.18}s` }}><Art emoji="⭐" size={n === 2 ? 64 : 52} className={n <= stars ? "" : "star-off"} /></span>)}
       </div>
@@ -240,6 +257,7 @@ function Chest({ sessionId, sfx, onOpened }: { sessionId: string; sfx: boolean; 
     try {
       const r = await api<ChestRes>("/api/lessons/claim-chest", "POST", { session_id: sessionId });
       playSfx("chest", sfx);
+      setStageState({ open: true });
       await new Promise((res) => setTimeout(res, 550)); // để hoạt cảnh mở rương chạy xong
       onOpened(r);
     } catch (e) { setErr(e instanceof ApiError ? e.message : t("lesson.retry_hint")); setBusy(false); }
@@ -247,7 +265,7 @@ function Chest({ sessionId, sfx, onOpened }: { sessionId: string; sfx: boolean; 
   return (
     <section className="card chest-wrap text-center pop">
       <h2 className="text-xl font-extrabold">{t("lesson.chest_title")}</h2>
-      <div className={`chest-btn ${busy ? "" : ""}`} style={busy ? { animation: "chestopen .55s ease-out forwards" } : undefined} aria-hidden><Art emoji="🎁" size={170} /></div>
+      <div className="chest-btn flat-only" style={busy ? { animation: "chestopen .55s ease-out forwards" } : undefined} aria-hidden><Art emoji="🎁" size={170} /></div>
       <GameButton variant="warn" size="lg" loading={busy} onClick={open}>{t("lesson.open_chest_btn")}</GameButton>
       {err && <p role="alert" style={{ color: "var(--bad)" }}>{err}</p>}
     </section>
@@ -262,7 +280,7 @@ function Final({ res, stageRes, sfx, onDone }: { res: ChestRes; stageRes: StageR
     <section className="card flex flex-col gap-4 text-center pop">
       <Confetti />
       <div className={`flex flex-col items-center gap-2 chest-glow ${tier ? `tier-${tier.id}` : ""}`}>
-        <Art emoji="🏆" size={140} />
+        <Art emoji="🏆" size={140} className="flat-only" />
         {tier && <span className="tier-badge">{t("lesson.chest_tier", { name: tier.name_vi })}</span>}
         {tier && tier.mult > 1 && <span className="text-sm font-bold" style={{ color: "var(--tc)" }}>{t("lesson.chest_mult", { m: tier.mult })}</span>}
       </div>

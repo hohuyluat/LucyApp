@@ -26,13 +26,27 @@ const ROWS: Row[] = [
   ["PET_CAT", "PET", "Mèo con", "🐱", 500, 4, "RARE"],
   ["PET_BIRD", "PET", "Chim sẻ", "🐦", 700, 6, "RARE"],
   ["PET_TURTLE", "PET", "Rùa vàng", "🐢", 900, 9, "EPIC"],
+  ["BED_CLOUD", "ROOM_BED", "Giường mây", "🛏️", 220, 1, "COMMON"],
+  ["BED_ROYAL", "ROOM_BED", "Giường hoàng gia", "🛌", 700, 8, "EPIC"],
+  ["RUG_STAR", "ROOM_RUG", "Thảm ngôi sao", "⭐", 120, 1, "COMMON"],
+  ["RUG_RAINBOW", "ROOM_RUG", "Thảm cầu vồng", "🌈", 350, 5, "RARE"],
+  ["WALL_SKY", "ROOM_WALL", "Tường bầu trời", "🌤️", 150, 1, "COMMON"],
+  ["WALL_GALAXY", "ROOM_WALL", "Tường dải ngân hà", "🌌", 500, 7, "RARE"],
+  ["PLANT_CACTUS", "ROOM_PLANT", "Xương rồng", "🌵", 90, 1, "COMMON"],
+  ["PLANT_SAKURA", "ROOM_PLANT", "Cây hoa anh đào", "🌸", 400, 6, "RARE"],
+  ["LAMP_MOON", "ROOM_LAMP", "Đèn mặt trăng", "🌙", 180, 2, "COMMON"],
+  ["LAMP_LAVA", "ROOM_LAMP", "Đèn dung nham", "🌋", 450, 9, "RARE"],
+  ["ROOM_TROPHY", "ROOM_SHELF", "Cúp Nhà thám hiểm", "🏆", 1000, 1, "LEGENDARY"],
   ["PET_DRAGON", "PET", "Rồng nhỏ", "🐲", 1500, 16, "LEGENDARY"],
 ];
 
+/** Chỉ nhận được qua thử thách, không bán. */
+const GIFT_ONLY = new Set(["ROOM_TROPHY"]);
+
 export function buildCatalog(shield: { price: number; max: number } = { price: 80, max: 5 }): ShopItemDoc[] {
   const items: ShopItemDoc[] = ROWS.map(([sku, slot, name, emoji, price, minLevel, rarity], i) => ({
-    sku, type: slot as ShopItemDoc["type"], slot, name_vi: name, price_coins: price, min_level: minLevel, rarity,
-    stackable: false, max_stack: 1, asset_url: null, emoji, is_active: true, sort: (i + 1) * 10,
+    sku, type: (slot.startsWith("ROOM_") ? "DECOR" : slot) as ShopItemDoc["type"], slot, name_vi: name, price_coins: price, min_level: minLevel, rarity,
+    stackable: false, max_stack: 1, asset_url: null, emoji, is_active: !GIFT_ONLY.has(sku), sort: (i + 1) * 10,
   }));
   items.push({
     sku: "SHIELD_STREAK", type: "CONSUMABLE", slot: "NONE", name_vi: "Khiên Streak", price_coins: shield.price, min_level: 1, rarity: "COMMON",

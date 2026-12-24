@@ -5,13 +5,15 @@ import { mulberry32, shuffle, type Rng } from "./prng";
  * Game giải trí (US-4.10): đề sinh xác định theo seed để server chấm lại được.
  * WORD: thấy nghĩa tiếng Việt → chọn từ tiếng Anh. GRAMMAR: câu khuyết → chọn dạng/từ đúng.
  */
-export type ArcadeGame = "MONSTER" | "RUNNER";
-export const ARCADE_GAMES: readonly ArcadeGame[] = ["MONSTER", "RUNNER"];
+export const ARCADE_GAMES = ["MONSTER", "RUNNER", "DELIVERY", "BEANSTALK"] as const;
+export type ArcadeGame = (typeof ARCADE_GAMES)[number];
 
-/** Số lựa chọn mỗi câu và nhịp câu ngữ pháp ("trùm") của từng game. */
-export const ARCADE_SPEC: Record<ArcadeGame, { options: number; grammarEvery: number }> = {
-  MONSTER: { options: 4, grammarEvery: 5 },
-  RUNNER: { options: 3, grammarEvery: 4 },
+/** Số lựa chọn mỗi câu, nhịp câu ngữ pháp ("trùm") và `pace` = hệ số nới ngưỡng thưởng tốc độ (Giao hàng phải lái xe tới nơi nên lâu hơn). */
+export const ARCADE_SPEC: Record<ArcadeGame, { options: number; grammarEvery: number; pace: number }> = {
+  MONSTER: { options: 4, grammarEvery: 5, pace: 1 },
+  RUNNER: { options: 3, grammarEvery: 4, pace: 1 },
+  DELIVERY: { options: 4, grammarEvery: 5, pace: 2.5 },
+  BEANSTALK: { options: 3, grammarEvery: 4, pace: 1 },
 };
 
 const BLANK = "_____";
@@ -72,7 +74,7 @@ export const multiplierOf = (combo: number): number => Math.min(4, 1 + Math.floo
 export const HOPE_EVERY = 8;
 /** Thưởng tốc độ: trả lời đúng trong ngưỡng ms được cộng thêm điểm (không nhân theo chuỗi). */
 export const SPEED_TIERS: readonly [maxMs: number, bonus: number][] = [[2_000, 50], [4_000, 25]];
-export const speedBonusOf = (ms: number | undefined): number => (ms === undefined ? 0 : SPEED_TIERS.find(([m]) => ms <= m)?.[1] ?? 0);
+export const speedBonusOf = (ms: number | undefined, pace = 1): number => (ms === undefined ? 0 : SPEED_TIERS.find(([m]) => ms <= m * pace)?.[1] ?? 0);
 
 export interface ArcadeState {
   lives: number;
@@ -102,7 +104,7 @@ export interface ArcadeStep {
 export const arcadeBegin = (lives: number): ArcadeState => ({ lives, max_lives: lives, shield: false, combo: 0, best_combo: 0, score: 0, correct: 0, played: 0, hope_tokens: 1 });
 
 /** Một bước chơi. Giao diện và server dùng CHUNG hàm này nên điểm hiển thị luôn khớp điểm được chấm. `ms` = thời gian trả lời (client đo, server kẹp). */
-export function arcadeStep(s: ArcadeState, ok: boolean, boss: boolean, ms?: number, placeHope?: boolean): ArcadeStep {
+export function arcadeStep(s: ArcadeState, ok: boolean, boss: boolean, ms?: number, placeHope?: boolean, pace = 1): ArcadeStep {
   const played = s.played + 1;
   const usedHope = !!placeHope && s.hope_tokens > 0;
   const hope_tokens = usedHope ? s.hope_tokens - 1 : s.hope_tokens;
@@ -112,7 +114,7 @@ export function arcadeStep(s: ArcadeState, ok: boolean, boss: boolean, ms?: numb
     return { state: { ...s, played, combo: 0, shield: false, lives, hope_tokens }, gained: 0, speed_bonus: 0, shielded: s.shield, shield_earned: false, hope: false, hope_placed: usedHope };
   }
   const combo = s.combo + 1;
-  const speed = speedBonusOf(ms);
+  const speed = speedBonusOf(ms, pace);
   const gained = ARCADE_POINTS * multiplierOf(combo) * (boss ? 2 : 1) * (usedHope ? 2 : 1) + speed;
   const earned = !s.shield && combo % SHIELD_EVERY === 0;
   const hope = combo % HOPE_EVERY === 0 && s.lives < s.max_lives;
@@ -135,7 +137,7 @@ export interface ArcadeGrade {
  * Chấm theo đúng thứ tự đề: hết mạng hoặc hết câu trả lời thì dừng (câu gửi thêm bị bỏ qua).
  * Hết giờ = value rỗng → tính sai. Trùng rid → chỉ tính lần đầu.
  */
-export function gradeArcade(rounds: readonly ArcadeRound[], answers: readonly { rid: string; value: string; ms?: number; hope?: boolean }[], lives: number): ArcadeGrade {
+export function gradeArcade(rounds: readonly ArcadeRound[], answers: readonly { rid: string; value: string; ms?: number; hope?: boolean }[], lives: number, pace = 1): ArcadeGrade {
   const given = new Map<string, { value: string; ms?: number; hope?: boolean }>();
   for (const a of answers) if (!given.has(a.rid)) given.set(a.rid, { value: a.value, ms: a.ms, hope: a.hope });
   let state = arcadeBegin(lives);
@@ -145,7 +147,7 @@ export function gradeArcade(rounds: readonly ArcadeRound[], answers: readonly { 
     if (v === undefined || state.lives <= 0) break;
     const ok = v.value === r.answer;
     if (!ok) wrong.add(r.word_id);
-    state = arcadeStep(state, ok, r.kind === "GRAMMAR", v.ms, v.hope).state;
+    state = arcadeStep(state, ok, r.kind === "GRAMMAR", v.ms, v.hope, pace).state;
   }
   return { correct: state.correct, played: state.played, best_combo: state.best_combo, lives_left: state.lives, score: state.score, wrong_word_ids: [...wrong] };
 }

@@ -9,7 +9,7 @@ import { GameButton } from "./ui/GameButton";
 import { Mascot } from "./ui/Mascot";
 import { Modal } from "./ui/Modal";
 
-interface Ctx { me: Me; refresh: () => Promise<void>; logout: () => Promise<void>; immersive: boolean; setImmersive: (v: boolean) => void }
+interface Ctx { me: Me; refresh: () => Promise<void>; logout: () => Promise<void>; immersive: boolean; setImmersive: (v: boolean) => void; /** trang đang có cảnh 3D phủ màn hình */ onStage: boolean; setOnStage: (v: boolean) => void }
 const SessionCtx = createContext<Ctx | null>(null);
 export const useSession = () => { const c = useContext(SessionCtx); if (!c) throw new Error("useSession must be used inside SessionProvider"); return c; };
 
@@ -18,6 +18,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
   const [me, setMe] = useState<Me | null | undefined>(undefined);
   const [err, setErr] = useState("");
   const [immersive, setImmersive] = useState(false);
+  const [onStage, setOnStage] = useState(false);
 
   const refresh = useCallback(async () => {
     try { setMe(await api<Me>("/api/me")); setErr(""); }
@@ -33,7 +34,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
   }, [me]);
 
   const logout = useCallback(async () => { await api("/api/auth/logout", "POST").catch(() => {}); setMe(null); }, []);
-  const value = useMemo(() => (me ? { me, refresh, logout, immersive, setImmersive } : null), [me, refresh, logout, immersive]);
+  const value = useMemo(() => (me ? { me, refresh, logout, immersive, setImmersive, onStage, setOnStage } : null), [me, refresh, logout, immersive, onStage]);
 
   if (me === undefined) return (
     <main className="p-8 min-h-screen flex flex-col items-center justify-center text-center gap-2" role="status" aria-live="polite">

@@ -3,13 +3,15 @@ import { useRef, type ReactNode, type RefObject } from "react";
 import { useFrame } from "@react-three/fiber";
 import type { Group } from "three";
 import type { WornItem } from "@/components/ui/Mascot";
-import { Ball, Blob, Box, Cone, Tube } from "./parts";
+import { Ball, Blob, Box, Cone, Ink, Tube } from "./parts";
 
 /** Chuyển động đọc theo từng khung hình (đổi trực tiếp, không render lại). `run` 0–1, `air` = đang nhảy, `mood`. */
-export interface OwlMotion { run: number; air: boolean; mood: "idle" | "cheer" | "sad" }
+/** Dáng khi sinh hoạt; `null` = đứng/đi bình thường. */
+export type Pose = "sit" | "sleep" | "dance" | "sing" | "eat" | "work" | "wash" | "wave" | null;
+export interface OwlMotion { run: number; air: boolean; mood: "idle" | "cheer" | "sad"; pose?: Pose; talk?: boolean }
 
 /** Phụ kiện 3D theo sku; hình 2D tương ứng ở ui/Mascot.tsx. Khung avatar (FRAME_*) chỉ có ở bản 2D. */
-const WEAR: Record<string, ReactNode> = {
+export const WEAR: Record<string, ReactNode> = {
   HAT_WOOL: <group position={[0, 1.62, 0]}><Ball c="#3aa6e8" s={[0.98, 0.62, 0.98]} /><Tube c="#f4f7ff" s={[1.02, 0.16, 1.02]} position={[0, -0.04, 0]} /><Ball c="#f4f7ff" s={0.24} position={[0, 0.34, 0]} /></group>,
   HAT_BOW: <group position={[0.34, 1.66, 0.12]} rotation={[0, 0, -0.35]}><Cone c="#ff6aa8" s={[0.3, 0.34, 0.16]} rotation={[0, 0, -1.57]} position={[-0.17, 0, 0]} /><Cone c="#ff6aa8" s={[0.3, 0.34, 0.16]} rotation={[0, 0, 1.57]} position={[0.17, 0, 0]} /><Ball c="#ff93c0" s={0.17} /></group>,
   HAT_PARTY: <group position={[0, 1.92, 0]} rotation={[0, 0, 0.12]}><Cone c="#ffc22e" s={[0.6, 0.78, 0.6]} /><Ball c="#ff4d8d" s={0.17} position={[0, 0.4, 0]} /></group>,
@@ -22,7 +24,7 @@ const WEAR: Record<string, ReactNode> = {
 };
 
 const eyes = (y: number, z: number, d = 0.1, r = 0.09) => [-d, d].map((x) => <Ball key={x} c="#141a36" s={r} position={[x, y, z]} />);
-const PETS: Record<string, ReactNode> = {
+export const PETS: Record<string, ReactNode> = {
   PET_FISH: <group position={[0, 0.55, 0]}><Ball c="#ff9d2e" s={[0.3, 0.38, 0.55]} />{eyes(0.05, 0.2, 0.12, 0.08)}<Cone c="#ffd45c" s={[0.12, 0.34, 0.36]} rotation={[1.57, 0, 0]} position={[0, 0, -0.36]} /></group>,
   PET_CAT: <group><Ball c="#f2a65a" s={[0.42, 0.4, 0.62]} position={[0, 0.28, -0.08]} /><Ball c="#f2a65a" s={0.42} position={[0, 0.5, 0.24]} />{[-0.12, 0.12].map((x) => <Cone key={x} c="#d9823a" s={[0.14, 0.2, 0.1]} position={[x, 0.73, 0.24]} />)}{eyes(0.53, 0.42)}<Tube c="#d9823a" s={[0.08, 0.42, 0.08]} position={[0, 0.5, -0.44]} rotation={[-0.4, 0, 0]} /></group>,
   PET_BIRD: <group position={[0, 0.7, 0]}><Ball c="#4db8ff" s={[0.38, 0.38, 0.46]} />{eyes(0.07, 0.19)}<Cone c="#ffb52e" s={[0.1, 0.16, 0.1]} rotation={[1.57, 0, 0]} position={[0, 0, 0.28]} />{[-0.22, 0.22].map((x) => <Ball key={x} c="#2a8fd6" s={[0.1, 0.24, 0.34]} position={[x, 0, -0.04]} />)}</group>,
@@ -45,15 +47,23 @@ export function Owl({ motion, items = [] }: { motion: RefObject<OwlMotion>; item
       root.current.rotation.z = Math.sin(p) * 0.07 * m.run;
       const breathe = 1 + Math.sin(t * 2.4) * 0.018 * (1 - m.run);
       root.current.scale.set(1 / breathe, breathe, 1 / breathe);
+      const pose = m.run > 0.2 || m.air ? null : m.pose, y = root.current.position;
+      root.current.rotation.y += ((pose === "dance" ? Math.sin(t * 5) * 0.6 : 0) - root.current.rotation.y) * 0.2;
+      if (pose === "dance") { y.y = Math.abs(Math.sin(t * 7)) * 0.3; root.current.rotation.z = Math.sin(t * 7) * 0.2; }
+      else if (pose === "sleep") { y.y = 0.45; root.current.rotation.z = -1.4; root.current.rotation.x = 0; }
+      else if (pose === "sit") { y.y = 0.12; root.current.rotation.x = -0.12; }
+      else if (pose === "eat" || pose === "work") root.current.rotation.x = 0.16 + Math.sin(t * 6) * 0.08;
+      else if (pose === "sing" || m.talk) { y.y = Math.abs(Math.sin(t * 4)) * 0.06; root.current.rotation.z = Math.sin(t * 4) * 0.06; }
+      else if (pose === "wash") root.current.rotation.z = Math.sin(t * 9) * 0.1;
     }
-    const flap = m.air ? 1.5 + Math.sin(t * 38) * 0.45 : m.mood === "cheer" ? 1.7 + Math.sin(t * 20) * 0.4 : 0.14 + Math.abs(swing) * 0.4;
+    const busy = m.run > 0.2 ? null : m.pose, flap = busy === "dance" ? 1.5 + Math.sin(t * 7) * 0.7 : busy === "wash" || busy === "work" ? 0.7 + Math.sin(t * 14) * 0.35 : busy === "wave" ? 0.2 : busy === "sing" ? 0.8 + Math.sin(t * 4) * 0.3 : busy === "eat" ? 0.9 + Math.sin(t * 6) * 0.2 : m.air ? 1.5 + Math.sin(t * 38) * 0.45 : m.mood === "cheer" ? 1.7 + Math.sin(t * 20) * 0.4 : 0.14 + Math.abs(swing) * 0.4;
     if (wl.current) wl.current.rotation.z = -flap;
-    if (wr.current) wr.current.rotation.z = flap;
+    if (wr.current) wr.current.rotation.z = busy === "wave" ? 2.3 + Math.sin(t * 11) * 0.4 : flap;
     if (fl.current) fl.current.position.set(-0.22, 0.07 + Math.max(0, swing) * 0.16, 0.12 + swing * 0.26);
     if (fr.current) fr.current.position.set(0.22, 0.07 + Math.max(0, -swing) * 0.16, 0.12 - swing * 0.26);
   });
   return (
-    <group>
+    <Ink><group>
       <group ref={root}>
         <Ball c="#7250ff" s={[1.12, 1.24, 1.04]} position={[0, 0.72, 0]} />
         <Ball c="#7a5aff" s={[1.04, 0.92, 0.98]} position={[0, 1.2, 0]} />
@@ -69,7 +79,7 @@ export function Owl({ motion, items = [] }: { motion: RefObject<OwlMotion>; item
       </group>
       <group ref={fl}><Ball c="#ffb52e" s={[0.28, 0.14, 0.38]} /></group>
       <group ref={fr}><Ball c="#ffb52e" s={[0.28, 0.14, 0.38]} /></group>
-    </group>
+    </group></Ink>
   );
 }
 
@@ -78,5 +88,5 @@ export function Pet({ items }: { items: WornItem[] }) {
   const ref = useRef<Group>(null);
   const pet = items.find((i) => i.slot === "PET" && PETS[i.sku]);
   useFrame((st) => { if (ref.current) ref.current.position.y = Math.abs(Math.sin(st.clock.elapsedTime * 5)) * 0.12; });
-  return pet ? <><Blob r={0.4} /><group ref={ref} scale={0.95}>{PETS[pet.sku]}</group></> : null;
+  return pet ? <><Blob r={0.4} /><Ink w={0.035}><group ref={ref} scale={0.95}>{PETS[pet.sku]}</group></Ink></> : null;
 }

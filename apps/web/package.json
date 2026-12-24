@@ -13,6 +13,7 @@
     "db:init": "tsx scripts/db-init.ts",
     "db:seed": "tsx scripts/db-seed.ts",
     "db:reconcile": "tsx scripts/reconcile.ts",
+    "world:build": "tsx scripts/world.ts",
     "content": "tsx scripts/content.ts",
     "make-admin": "tsx scripts/make-admin.ts",
     "db:kpi": "tsx scripts/kpi.ts",

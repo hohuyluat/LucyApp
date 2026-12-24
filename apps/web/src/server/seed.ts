@@ -2,6 +2,7 @@ import { buildDevFixtureLessons, DEFAULT_CONFIG, DEV_FIXTURE_LICENSE, type Lesso
 import type { Database } from "./db";
 import { buildCatalog } from "./catalog";
 import { seedConfig } from "./config";
+import { ensureWorld } from "./world";
 
 export async function seedCatalog(database: Database, cfg: typeof DEFAULT_CONFIG = DEFAULT_CONFIG, opts: { overwrite?: boolean } = {}): Promise<number> {
   const overwrite = opts.overwrite ?? true;
@@ -30,6 +31,7 @@ export async function seedDevLessons(database: Database, nodeEnv = process.env.N
 export async function seedAll(database: Database, opts: { overwrite?: boolean } = {}): Promise<void> {
   await seedConfig(database, DEFAULT_CONFIG, opts);
   await seedCatalog(database, DEFAULT_CONFIG, opts);
+  await ensureWorld(database);
 }
 
 /** Có ít nhất một bài đã publish chưa? (để quyết định có nạp bài dev-fixture hay không) */

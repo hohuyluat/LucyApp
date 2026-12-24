@@ -36,7 +36,7 @@ describe("nhập từ vựng (US-8.9)", () => {
     expect(lesson.is_published).toBe(false);
     expect(lesson.words[0]!.source).toMatchObject({ type: "UPLOAD", attribution: "Người soạn" });
     expect((await getConfig(db)).zones.map((z) => z.zone_id)).toContain("TOEIC");
-    expect(await db.c.word_bank.countDocuments()).toBe(15);
+    expect(await db.c.word_bank.countDocuments({ lesson_id: { $ne: "WORLD" } })).toBe(15);
 
     // tải lại cùng file + thêm từ cho đủ 15: từ cũ bỏ qua, bài mới không ghi đè bài cũ
     const more = names.map((n) => `${n}x`).slice(0, 12);

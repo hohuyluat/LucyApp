@@ -3,8 +3,8 @@ import type { Database } from "./db";
 import { AppError } from "./errors";
 
 export const WALLET_TYPES = [
-  "EARN_STAGE", "EARN_CHEST", "EARN_ARCADE", "EARN_LEVELUP", "EARN_STREAK_MILESTONE", "EARN_WELCOME", "EARN_DAILY_GOAL",
-  "REFUND_DUPLICATE_GIFT", "SPEND_SHOP", "ADMIN_ADJUST",
+  "EARN_STAGE", "EARN_CHEST", "EARN_ARCADE", "EARN_LEVELUP", "EARN_STREAK_MILESTONE", "EARN_WELCOME", "EARN_DAILY_GOAL", "EARN_LIFE", "EARN_STAMP",
+  "REFUND_DUPLICATE_GIFT", "SPEND_SHOP", "SPEND_LIFE", "ADMIN_ADJUST",
 ] as const;
 export type WalletTxType = (typeof WALLET_TYPES)[number];
 

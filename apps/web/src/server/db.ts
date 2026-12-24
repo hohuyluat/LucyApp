@@ -1,6 +1,6 @@
 import { MongoClient, MongoServerError, type ClientSession, type Collection, type Db, type Document, type ObjectId, type TransactionOptions } from "mongodb";
 import type { Lesson, Word } from "@lucy/schemas";
-import type { ArcadeGame, SrsProgress, StreakState } from "@lucy/game-engine";
+import type { ArcadeGame, Needs, RoomProgress, SrsProgress, StreakState } from "@lucy/game-engine";
 import { env } from "./env";
 
 export type Id = ObjectId | string;
@@ -80,6 +80,36 @@ export interface ArcadeRunDoc {
   completed_at: Date | null;
 }
 
+/** Trạng thái sống của một người chơi (docs/08) */
+export interface LifeStateDoc {
+  _id?: ObjectId;
+  user_id: ObjectId;
+  needs: Needs;
+  needs_at: Date;
+  today: { date: string; talks: number; words: string[]; acts: string[]; enrolled: number; claimed: boolean };
+  rooms: Record<string, RoomProgress>;
+  /** số lần nói chuyện với từng cư dân */
+  friends: Record<string, number>;
+}
+/** Một lượt nói chuyện/làm đề; `key` = đáp án lúc phát (server chấm lại từ đây, không tin máy khách). ACT chỉ để chống gửi trùng. */
+export interface LifeRunDoc {
+  _id: ObjectId;
+  user_id: ObjectId;
+  kind: "TALK" | "QUIZ" | "ACT";
+  place: string;
+  npc: string | null;
+  scene_id: string | null;
+  answer_key: { qid: string; answer: string; word?: string }[];
+  /** khóa chống gửi trùng của ACT */
+  act_key?: string;
+  status: "OPEN" | "DONE";
+  rewarded: boolean;
+  local_date: string;
+  result: Record<string, unknown> | null;
+  started_at: Date;
+  completed_at: Date | null;
+}
+
 export interface WalletTxDoc {
   _id?: ObjectId;
   user_id: ObjectId;
@@ -104,11 +134,15 @@ export interface InventoryTxDoc {
   created_at: Date;
 }
 
+/** Chỗ bày đồ trong nhà Lucy: mỗi chỗ một món. */
+export const DECOR_SLOTS = ["ROOM_BED", "ROOM_RUG", "ROOM_WALL", "ROOM_PLANT", "ROOM_LAMP", "ROOM_SHELF"] as const;
+export type DecorSlot = (typeof DECOR_SLOTS)[number];
+
 export interface ShopItemDoc {
   _id?: ObjectId;
   sku: string;
-  type: "OUTFIT" | "FRAME" | "PET" | "CONSUMABLE";
-  slot: "OUTFIT" | "FRAME" | "PET" | "NONE";
+  type: "OUTFIT" | "FRAME" | "PET" | "CONSUMABLE" | "DECOR";
+  slot: "OUTFIT" | "FRAME" | "PET" | "NONE" | DecorSlot;
   name_vi: string;
   price_coins: number;
   min_level: number;
@@ -149,6 +183,8 @@ export interface Collections {
   user_word_progress: Collection<WordProgressDoc>;
   lesson_sessions: Collection<LessonSessionDoc>;
   arcade_runs: Collection<ArcadeRunDoc>;
+  life_states: Collection<LifeStateDoc>;
+  life_runs: Collection<LifeRunDoc>;
   wallet_transactions: Collection<WalletTxDoc>;
   shop_items: Collection<ShopItemDoc>;
   user_inventory: Collection<InventoryDoc>;
@@ -167,7 +203,7 @@ export interface Collections {
 export const COLLECTION_NAMES = [
   "users", "lessons", "word_bank", "user_word_progress", "lesson_sessions", "wallet_transactions", "shop_items",
   "user_inventory", "inventory_transactions", "app_config", "analytics_events", "content_reports", "auth_sessions",
-  "email_tokens", "admin_audit_logs", "feedback", "invites", "kpi_daily", "arcade_runs",
+  "email_tokens", "admin_audit_logs", "feedback", "invites", "kpi_daily", "arcade_runs", "life_states", "life_runs",
 ] as const;
 
 export interface Database {

@@ -6,12 +6,14 @@ import { createGunzip } from "node:zlib";
 import { dirname, join, resolve } from "node:path";
 import {
   CachedFetcher, CsvDictionarySource, CsvSentenceSource, DictionaryApiSource, LocalMediaStore, TatoebaFileSource, buildContent, collectLicenses, hasErrors,
-  importWordlist, licensesToMarkdown, buildOpenRows, parseWiktLine, parseCsv, OPEN_WORD_SOURCE, type WiktEntry, parseCsvObjects, qaToHtml, type DictionarySource, type FetchLike, type LessonMap, type SentenceSource,
+  assignZones, importWordlist, licensesToMarkdown, buildOpenRows, parseWiktLine, parseCsv, OPEN_WORD_SOURCE, type WiktEntry, parseCsvObjects, qaToHtml, type DictionarySource, type FetchLike, type LessonMap, type SentenceSource,
 } from "@lucy/content";
 import { LessonSchema, type Lesson } from "@lucy/schemas";
 import { loadLessons, markReviewed, publishLesson, qaOne, unpublishLesson } from "../src/server/content";
 import { listLessonRows } from "../src/server/content";
 import { buildAndInsert, existingWords } from "../src/server/import";
+import { TOPICS } from "../src/server/topics";
+import { BANK_WORDS, WORLD } from "../src/server/world";
 import { connect } from "./_env";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
@@ -81,8 +83,8 @@ const OPEN_FILES: Record<string, string> = {
   "eng-vie_links.tsv.bz2": "https://downloads.tatoeba.org/exports/per_language/eng/eng-vie_links.tsv.bz2",
 };
 
-/** Tải nguồn mở (một lần, có cache), dựng bài TOEIC và nạp dạng BẢN NHÁP. */
-async function importOpen(database: Awaited<ReturnType<typeof connect>>) {
+/** Tải nguồn mở (một lần, có cache) và chọn các từ dựng được bài. */
+async function loadOpen(existing: ReadonlySet<string>, o: { limit?: number; minEvidence?: number } = {}) {
   mkdirSync(OPEN_DIR, { recursive: true });
   for (const [name, url] of Object.entries(OPEN_FILES)) {
     const to = join(OPEN_DIR, name);
@@ -104,14 +106,31 @@ async function importOpen(database: Awaited<ReturnType<typeof connect>>) {
   }
   console.log("Đọc câu ví dụ…");
   const bz = (name: string) => execFileSync("bzip2", ["-dc", join(OPEN_DIR, name)], { maxBuffer: 1024 * 1024 * 1024 }).toString("utf8");
-  const links = bz("eng-vie_links.tsv.bz2");
+  const links = bz("eng-vie_links.tsv.bz2"), eng = bz("eng_sentences.tsv.bz2").split("\n");
   const linked = new Set(links.split("\n").flatMap((l) => l.trim().split("\t").slice(0, 2)));
-  const sentencesTsv = [bz("eng_sentences.tsv.bz2"), bz("vie_sentences.tsv.bz2")].flatMap((f) => f.split("\n").filter((l) => linked.has(l.slice(0, l.indexOf("\t"))))).join("\n");
-  const open = buildOpenRows({ tsl, ngsl, entries, sentencesTsv, linksTsv: links, existing: await existingWords(database), limit: Number(flag("limit")) || undefined });
+  const sentencesTsv = [eng, bz("vie_sentences.tsv.bz2").split("\n")].flatMap((f) => f.filter((l) => linked.has(l.slice(0, l.indexOf("\t"))))).join("\n");
+  const open = buildOpenRows({ tsl, ngsl, entries, sentencesTsv, linksTsv: links, existing, ...o });
   console.log(`Từ dùng được: ${open.rows.length}; bỏ qua:`, open.skipped);
-  const built = await buildAndInsert(database, "cli", { rows: open.rows, sentences: [open.sentences], dictionary: open.dictionary, wordlistSource: OPEN_WORD_SOURCE }, has("dry-run"));
-  console.log(`✓ ${built.lessons.length} bài (${built.lessons.length * 15} từ) ${has("dry-run") ? "— chạy thử, chưa ghi" : "đã nạp dạng BẢN NHÁP: duyệt ở /admin/lessons"}; ${built.leftovers.length} từ lẻ`);
+  return { open, eng };
 }
+
+/** Dựng bài TOEIC từ nguồn mở và nạp dạng BẢN NHÁP. */
+async function importOpen(database: Awaited<ReturnType<typeof connect>>) {
+  const { open } = await loadOpen(await existingWords(database), { limit: Number(flag("limit")) || undefined });
+  report(await buildAndInsert(database, "cli", { rows: open.rows, sentences: [open.sentences], dictionary: open.dictionary, wordlistSource: OPEN_WORD_SOURCE }, has("dry-run")));
+}
+/** Hợp thống kê nhưng không hợp để dạy, hoặc nghĩa phổ biến nhất trong câu dịch lệch khỏi nghĩa của vùng (bank = bờ…). */
+const NOT_FOR_ZONES = ["terrorist", "attack", "cancer", "die", "breast", "soul", "bank", "patient", "content", "strike", "polish", "race", "treat"];
+/** Dựng bài cho từng vùng (khách sạn, sân bay…): xếp từ vào vùng theo mức độ đi cùng từ của vùng đó trong kho câu Tatoeba. Nạp dạng BẢN NHÁP. */
+async function importZones(database: Awaited<ReturnType<typeof connect>>) {
+  // từ của thế giới sống đã học được trong phòng → bài học dạy từ khác
+  const { open, eng } = await loadOpen(new Set([...(await existingWords(database)), ...BANK_WORDS.map((w) => w.word), ...NOT_FOR_ZONES]), { minEvidence: 3 });
+  const seeds = Object.fromEntries(Object.entries(TOPICS).map(([z, t]) => [z, [...t.words.map((w) => w.word), ...(WORLD.places[z] ?? [])]]));
+  const picked = assignZones(open.rows, seeds, eng.map((l) => l.slice(l.lastIndexOf("\t") + 1)), { perZone: 15 * (Number(flag("lessons")) || 2) });
+  for (const [z, rows] of picked) console.log(`${z} (${rows.length}): ${rows.map((r) => `${r.word}=${r.meaning_vi}`).join(", ")}`);
+  report(await buildAndInsert(database, "cli", { rows: [...picked.values()].flat(), sentences: [open.sentences], dictionary: open.dictionary, wordlistSource: OPEN_WORD_SOURCE }, has("dry-run")));
+}
+const report = (built: Awaited<ReturnType<typeof buildAndInsert>>) => console.log(`✓ ${built.lessons.length} bài (${built.lessons.length * 15} từ) ${has("dry-run") ? "— chạy thử, chưa ghi" : "đã nạp dạng BẢN NHÁP: duyệt ở /admin/lessons"}; ${built.leftovers.length} từ lẻ`);
 
 const readOut = (): Lesson[] => {
   const dir = OUT;
@@ -122,12 +141,23 @@ const readOut = (): Lesson[] => {
 
 async function main() {
   if (cmd === "build") return build();
+  if (cmd === "translate-export" || cmd === "translate-import") {
+    // bản dịch bài báo do người dịch: xuất CSV → người dịch điền cột vi + translator → nhập lại
+    const { exportCsv, importRows, TRANSLATIONS } = await import("../src/server/translate"), file = resolve(ROOT, args[1] && !args[1].startsWith("--") ? args[1] : "content/inputs/article-vi.csv");
+    if (cmd === "translate-export") { if (existsSync(file) && !has("force")) throw new Error(`Đã có ${file}: thêm --force nếu muốn ghi đè`); wr(file, exportCsv(TRANSLATIONS)); return console.log(`✓ ${file}`); }
+    const { done, errors } = importRows(parseCsvObjects(readFileSync(file, "utf8")).records.map((r) => r.data));
+    if (errors.length) throw new Error(errors.join("\n"));
+    wr(resolve(import.meta.dirname, "../src/content/article-vi.json"), JSON.stringify(done, null, 2) + "\n");
+    return console.log(`✓ ${Object.keys(done).length} bài có bản dịch; build lại để dùng`);
+  }
   const database = await connect();
   try {
     const { initDatabase } = await import("../src/server/indexes");
     await initDatabase(database);
     if (cmd === "import-open") {
       await importOpen(database);
+    } else if (cmd === "import-zones") {
+      await importZones(database);
     } else if (cmd === "load") {
       const r = await loadLessons(database, readOut(), { force: has("force") });
       console.log(`✓ thêm ${r.inserted}, cập nhật ${r.updated}; bỏ qua (đã publish): ${r.skipped.join(", ") || "—"}`);
@@ -160,7 +190,7 @@ async function main() {
       wr(join(ROOT, "docs/content-sources.md"), md);
       console.log(`✓ docs/content-sources.md (${lessons.length} bài)`);
     } else {
-      console.log("Dùng: content <build|import-open|load|qa|review|publish|unpublish|list|licenses> [id] [--flags]\nXem content/inputs/README.md");
+      console.log("Dùng: content <build|import-open|import-zones|load|qa|review|publish|unpublish|list|licenses|translate-export|translate-import> [id|file] [--flags]\nXem content/inputs/README.md");
     }
   } finally {
     await database.client.close();

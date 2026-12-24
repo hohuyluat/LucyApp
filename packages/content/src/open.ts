@@ -80,6 +80,8 @@ export interface OpenInput {
   /** từ đã có trong kho → bỏ qua */
   existing?: ReadonlySet<string>;
   limit?: number;
+  /** nghĩa phải xuất hiện trong ít nhất chừng này câu dịch của người; thiếu thì bỏ từ (mặc định 0 = chấp nhận nghĩa đầu tiên của từ điển) */
+  minEvidence?: number;
 }
 export interface OpenResult { rows: WordRow[]; sentences: TatoebaFileSource; dictionary: DictionarySource; skipped: { existing: number; no_meaning: number; no_example: number } }
 
@@ -107,7 +109,7 @@ export function buildOpenRows(inp: OpenInput): OpenResult {
       const pos = e.pos as WordRow["pos"];
       const vi = cands.filter((c) => findTarget(c.en, word, pos) !== null).map((c) => c.vi);
       const m = pickMeaning(e.glosses, word, vi);
-      if (!m) continue;
+      if (!m || m.score < (inp.minEvidence ?? 0)) continue;
       hadMeaning = true;
       if (!selectExamples(cands, word, pos, { blocklist: OPEN_BLOCKLIST }).length) continue;
       if (!best || m.score > best.score) best = { pos, meaning: m.meaning, score: m.score, ipa: e.ipa };

@@ -1,5 +1,5 @@
 import { ObjectId } from "mongodb";
-import { buildArcadeRounds, gradeArcade, localDate, mulberry32, newSeed, shuffle, unlockedZoneIds, difficultyBand, ARCADE_GAMES, type ArcadeGame, type ArcadeRound } from "@lucy/game-engine";
+import { buildArcadeRounds, gradeArcade, localDate, mulberry32, newSeed, shuffle, unlockedZoneIds, difficultyBand, ARCADE_GAMES, ARCADE_SPEC, type ArcadeGame, type ArcadeRound } from "@lucy/game-engine";
 import type { ArcadeStartBody, Word } from "@lucy/schemas";
 import type { z } from "zod";
 import { withTransaction, type Database } from "./db";
@@ -8,6 +8,7 @@ import { AppError } from "./errors";
 import { awardProgress, trackAward, type AwardResult } from "./progress";
 import { track } from "./analytics";
 import { getUser } from "./users";
+import { ensureWorld, worldGroups } from "./world";
 
 /** Số từ tối đa đưa vào một lượt (đủ đa dạng nhiễu mà câu trả về vẫn nhỏ). */
 const POOL_SIZE = 40;
@@ -80,7 +81,8 @@ export async function arcadeInfo(database: Database, userId: ObjectId, now = new
   const top = await database.c.arcade_runs.aggregate<{ _id: ArcadeGame; best: number }>([{ $match: { user_id: userId, status: "DONE" } }, { $group: { _id: "$game", best: { $max: "$result.score" } } }]).toArray();
   const best = Object.fromEntries(ARCADE_GAMES.map((g) => [g, top.find((x) => x._id === g)?.best ?? 0])) as Record<ArcadeGame, number>;
   const zones = unlockedZoneIds(cfg.zones, user.level, cfg.levels.max_level);
-  const lessons = await database.c.lessons.find({ is_published: true, zone: { $in: zones } }, { projection: { zone: 1, difficulty: 1, "words.word_id": 1 } }).toArray();
+  const lessons = await database.c.lessons.find({ is_published: true, zone: { $in: zones } }, { projection: { zone: 1, difficulty: 1, "words.word_id": 1, "words.word": 1 } }).toArray();
+  const taught = new Set(lessons.flatMap((l) => l.words.map((w) => w.word.toLowerCase())));
   const perZone = new Map<string, number>();
   const packs: Record<Pack, number> = { EASY: 0, MEDIUM: 0, HARD: 0, MIX: 0 };
   for (const l of lessons) {
@@ -89,6 +91,9 @@ export async function arcadeInfo(database: Database, userId: ObjectId, now = new
     if (l.difficulty === 3) packs.MEDIUM += l.words.length;
     if (l.difficulty >= 4) packs.HARD += l.words.length;
   }
+  // từ của thế giới sống (đồ vật, hành động) là từ cơ bản → tính vào gói Dễ
+  for (const [z, ids] of worldGroups(zones, taught)) { perZone.set(z, (perZone.get(z) ?? 0) + ids.length); }
+  packs.EASY += new Set(worldGroups(zones, taught).flatMap(([, ids]) => ids)).size;
   packs.MIX = packs.EASY + packs.MEDIUM + packs.HARD;
   const topics = [{ id: "ALL", name_vi: "Tất cả chủ đề", words: packs.MIX }, ...cfg.zones.filter((z) => zones.includes(z.zone_id)).map((z) => ({ id: z.zone_id, name_vi: z.name_vi, words: perZone.get(z.zone_id) ?? 0 }))];
   return { rewarded_left: Math.max(0, cfg.arcade.rewarded_runs_per_day - used), rewarded_per_day: cfg.arcade.rewarded_runs_per_day, best, topics, packs };
@@ -113,7 +118,7 @@ export async function startArcade(database: Database, userId: ObjectId, game: Ar
   const zone = o.zone ?? "ALL";
   if (zone !== "ALL" && !unlocked.includes(zone)) throw new AppError("VALIDATION", "Chủ đề này chưa mở khóa");
   const zones = zone === "ALL" ? unlocked : [zone];
-  const open = await database.c.lessons.find({ is_published: true, zone: { $in: zones } }, { projection: { difficulty: 1, "words.word_id": 1 } }).sort({ lesson_id: 1 }).toArray();
+  const open = await database.c.lessons.find({ is_published: true, zone: { $in: zones } }, { projection: { difficulty: 1, "words.word_id": 1, "words.word": 1 } }).sort({ lesson_id: 1 }).toArray();
   let lessons = open;
   if (difficulty === "MIX") {
     // vui là chính: không hỏi từ quá khó so với level (kho còn nhỏ thì dùng tất cả)
@@ -125,7 +130,11 @@ export async function startArcade(database: Database, userId: ObjectId, game: Ar
     lessons = open.filter((l) => l.difficulty >= lo && l.difficulty <= hi);
   }
   const seed = o.seed ?? newSeed();
-  const wordIds = await personalWords(database, userId, lessons.map((l) => l.words.map((w) => w.word_id)), seed, cfg.arcade.rounds);
+  // từ của các phòng và thị trấn cũng vào trò chơi (bỏ từ trùng với bài học để đề không có hai đáp án giống nhau)
+  await ensureWorld(database);
+  const world = difficulty === "MIX" || difficulty === "EASY" ? worldGroups(zones, new Set(lessons.flatMap((l) => l.words.map((w) => w.word.toLowerCase())))) : [];
+  const seen = new Set<string>(), groups = [...lessons.map((l) => l.words.map((w) => w.word_id)), ...world.map(([, ids]) => ids)].map((ids) => ids.filter((id) => !seen.has(id) && !!seen.add(id)));
+  const wordIds = await personalWords(database, userId, groups, seed, cfg.arcade.rounds);
   if (wordIds.length < MIN_WORDS) throw new AppError("NO_CONTENT", "Gói hoặc chủ đề này chưa đủ từ. Hãy chọn gói hoặc chủ đề khác.");
   const rounds = buildArcadeRounds({ game, words: await wordsByIds(database, wordIds), seed, count: cfg.arcade.rounds });
   if (rounds.length === 0) throw new AppError("NO_CONTENT", "Gói hoặc chủ đề này chưa đủ từ. Hãy chọn gói hoặc chủ đề khác.");
@@ -155,7 +164,7 @@ export async function finishArcade(database: Database, userId: ObjectId, body: {
 
     const words = await wordsByIds(database, run.word_ids, s);
     const rounds = buildArcadeRounds({ game: run.game, words, seed: run.seed, count: run.rounds });
-    const graded = gradeArcade(rounds, body.answers, run.lives);
+    const graded = gradeArcade(rounds, body.answers, run.lives, ARCADE_SPEC[run.game].pace);
     // đếm lượt đã thưởng trong cùng transaction: hai lượt nộp đồng thời cùng ghi vào user → một bên phải chạy lại
     const rewarded = graded.correct > 0 && (await rewardedToday(database, userId, today, s)) < cfg.arcade.rewarded_runs_per_day;
     const award = await awardProgress(database, s, user, cfg, {

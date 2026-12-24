@@ -9,7 +9,7 @@ import { getUser } from "./users";
 export async function exportData(db: Database, userId: ObjectId) {
   const u = await getUser(db, userId);
   const { password_hash: _p, ...profile } = u;
-  const [progress, sessions, wallet, inventory, invTx, feedback, reports, arcade] = await Promise.all([
+  const [progress, sessions, wallet, inventory, invTx, feedback, reports, arcade, life, lifeRuns] = await Promise.all([
     db.c.user_word_progress.find({ user_id: userId }).toArray(),
     db.c.lesson_sessions.find({ user_id: userId }).sort({ started_at: -1 }).limit(500).toArray(),
     db.c.wallet_transactions.find({ user_id: userId }).sort({ created_at: -1 }).toArray(),
@@ -18,8 +18,10 @@ export async function exportData(db: Database, userId: ObjectId) {
     db.c.feedback.find({ user_id: userId }).toArray(),
     db.c.content_reports.find({ user_id: userId }).toArray(),
     db.c.arcade_runs.find({ user_id: userId }).sort({ started_at: -1 }).limit(500).toArray(),
+    db.c.life_states.findOne({ user_id: userId }),
+    db.c.life_runs.find({ user_id: userId }).sort({ started_at: -1 }).limit(500).toArray(),
   ]);
-  return { exported_at: new Date().toISOString(), profile, word_progress: progress, lesson_sessions: sessions, wallet_transactions: wallet, inventory, inventory_transactions: invTx, feedback, content_reports: reports, arcade_runs: arcade };
+  return { exported_at: new Date().toISOString(), profile, word_progress: progress, lesson_sessions: sessions, wallet_transactions: wallet, inventory, inventory_transactions: invTx, feedback, content_reports: reports, arcade_runs: arcade, life_state: life, life_runs: lifeRuns };
 }
 
 /**
