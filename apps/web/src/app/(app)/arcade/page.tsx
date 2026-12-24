@@ -5,9 +5,9 @@ import { ARCADE_PACKS } from "@lucy/schemas";
 import { t } from "@/i18n";
 import { api, ApiError } from "@/lib/api";
 import { useSession } from "@/components/SessionProvider";
+import { GAME_INFO, GAME_ORDER } from "@/components/arcade/games";
 import { ArcadeSession } from "@/components/arcade/ArcadeSession";
-import { ViewToggle } from "@/components/three/ViewToggle";
-import { useView3D } from "@/lib/view3d";
+import { Backdrop, useStage } from "@/components/three/Backdrop";
 import { Art } from "@/components/ui/Art";
 import { GameButton } from "@/components/ui/GameButton";
 
@@ -27,10 +27,7 @@ const PACK_LABELS: Record<Pack, string> = {
   MEDIUM: "arcade.pack_MEDIUM",
   HARD: "arcade.pack_HARD",
 };
-const GAMES: { id: ArcadeGame; art: string; name: string; desc: string; play: string }[] = [
-  { id: "MONSTER", art: "🐉", name: "arcade.monster_name", desc: "arcade.monster_desc", play: "arcade.monster_play" },
-  { id: "RUNNER", art: "🚀", name: "arcade.runner_name", desc: "arcade.runner_desc", play: "arcade.runner_play" },
-];
+const GAMES = GAME_ORDER.map((id) => ({ id, ...GAME_INFO[id] }));
 
 export default function ArcadePage() {
   const { me, refresh, setImmersive } = useSession();
@@ -39,7 +36,7 @@ export default function ArcadePage() {
   const [zone, setZone] = useState<string>("ALL");
   const [info, setInfo] = useState<Info | null>(null);
   const [err, setErr] = useState("");
-  const view = useView3D(me);
+  const stage = useStage();
   const load = useCallback(() => api<Info>("/api/arcade").then((d) => {
     setInfo(d);
     setErr("");
@@ -65,7 +62,9 @@ export default function ArcadePage() {
     );
   }
   return (
-    <main id="main" className="page max-w-5xl lg:p-8 flex flex-col gap-4">
+    <>
+    <Backdrop on={stage} theme="arcade" items={me.equipped} />
+    <main id="main" className={`page flex flex-col gap-4 ${stage ? "on-stage" : "max-w-5xl lg:p-8"}`}>
       <h1 className="page-title"><Art emoji="🕹️" size={40} />{t("arcade.title")}</h1>
       <p className="muted">{t("arcade.intro")}</p>
       {info && <p className="pill self-start text-sm"><Art emoji="🎁" size={20} />{t("arcade.rewarded_left", { n: info.rewarded_left, total: info.rewarded_per_day })}</p>}
@@ -122,16 +121,16 @@ export default function ArcadePage() {
       )}
       <div className="grid gap-5 md:grid-cols-2">
         {GAMES.map((g) => (
-          <section key={g.id} className={`card arcade-card ${g.id === "MONSTER" ? "monster-theme" : "runner-theme"} flex flex-col gap-3 text-center items-center`} aria-labelledby={`g-${g.id}`}>
-            <div className="stage-art w-full"><div className="bob"><Art emoji={g.art} size={160} /></div></div>
+          <section key={g.id} className="card arcade-card flex flex-col gap-3 text-center items-center" aria-labelledby={`g-${g.id}`}>
+            <img src={g.shot} alt="" className="arcade-shot" width={640} height={400} loading="lazy" />
             <h2 id={`g-${g.id}`} className="text-2xl font-black">{t(g.name)}</h2>
             <p className="muted text-sm flex-1">{t(g.desc)}</p>
             {info && <span className="pill text-sm"><Art emoji="🏆" size={18} />{t("arcade.best", { n: info.best[g.id] })}</span>}
-            {g.id === "RUNNER" && view.available && <ViewToggle on={view.on} />}
             <GameButton variant="warn" size="lg" block onClick={() => setPlaying({ game: g.id, n: 0, difficulty, zone })}>{t(g.play)}</GameButton>
           </section>
         ))}
       </div>
     </main>
+    </>
   );
 }

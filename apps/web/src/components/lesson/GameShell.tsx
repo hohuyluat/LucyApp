@@ -8,6 +8,7 @@ import { Icon } from "@/components/ui/Icon";
 import { Modal } from "@/components/ui/Modal";
 import { trackClient } from "@/lib/events";
 import { playSfx } from "@/lib/sfx";
+import { setStageState } from "@/lib/stage3d";
 import { AudioPickGame, BlocksGame, ClozeGame, ListenGame, MatchGame, MeaningGame, ReplyGame, ReverseGame, SpellGame } from "./games";
 import type { AnswerIn } from "./types";
 import { ReportButton } from "../ReportButton";
@@ -35,6 +36,9 @@ export function GameShell({ questions, start = 0, initial = [], unlimited, showT
   const q = questions[i]!;
   useEffect(() => { t0.current = performance.now(); setPicked(null); }, [i]);
   useEffect(() => { if (picked !== null) nextRef.current?.focus(); }, [picked]);
+
+  // báo cho cảnh 3D: đang ở cổng nào, trả lời đúng hay sai
+  useEffect(() => { setStageState({ q: i, total: questions.length, result: picked === null ? null : picked === q.answer ? "ok" : "bad" }); }, [i, picked, q.answer, questions.length]);
 
   const answer = useCallback((value: string) => {
     if (picked !== null) return;

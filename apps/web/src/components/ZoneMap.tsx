@@ -7,7 +7,7 @@ export interface ZoneInfo { zone_id: string; name_vi: string; min_level: number;
 
 /**
  * US-3.8: danh sách vùng. Chỉ vùng ĐÃ CÓ BÀI hiện thành thẻ lớn (có thanh tiến độ); vùng chưa có bài / đang khóa
- * gom thành các nhãn nhỏ "Sắp mở" ở cuối để người chơi không phải lướt qua nhiều ô trống.
+ * gom thành các nút nhỏ ở cuối. Chọn vùng nào cũng mở không gian chủ đề (tranh, bài báo, từ vựng, ngữ pháp) của vùng đó.
  */
 export function ZoneMap({ zones, busy, onPick, myLevel, current }: { zones: ZoneInfo[]; busy: boolean; onPick: (zone: string) => void; myLevel: number; current?: string | null }) {
   const live = zones.filter((z) => z.lesson_count > 0).sort((a, b) => Number(b.unlocked) - Number(a.unlocked) || b.lesson_count - a.lesson_count);
@@ -21,7 +21,7 @@ export function ZoneMap({ zones, busy, onPick, myLevel, current }: { zones: Zone
           const played = z.played ?? 0;
           return (
             <li key={z.zone_id}>
-              <button className={`zone-node ${!playable ? "locked" : active ? "current" : ""}`} style={{ ["--zc" as string]: `var(--zone-${z.zone_id.toLowerCase()}, var(--violet))` }} disabled={!playable || busy} onClick={() => onPick(z.zone_id)}>
+              <button className={`zone-node ${!playable ? "locked" : active ? "current" : ""}`} style={{ ["--zc" as string]: `var(--zone-${z.zone_id.toLowerCase()}, var(--violet))` }} disabled={busy} onClick={() => onPick(z.zone_id)}>
                 <span className="ico" aria-hidden><Art emoji={ICON[z.zone_id] ?? "🗺️"} size={46} className={playable ? "" : "dim"} /></span>
                 <span className="flex-1 min-w-0">
                   <span className="block font-extrabold text-lg">{z.name_vi}</span>
@@ -42,7 +42,7 @@ export function ZoneMap({ zones, busy, onPick, myLevel, current }: { zones: Zone
         <div>
           <h3 className="text-sm font-extrabold muted mb-2">{t("home.coming_title")}</h3>
           <ul className="teaser-grid">
-            {later.map((z) => <li key={z.zone_id} className="teaser"><Art emoji={ICON[z.zone_id] ?? "🗺️"} size={20} className="dim" />{z.name_vi}<span className="sr-only"> — {t("home.soon")}</span></li>)}
+            {later.map((z) => <li key={z.zone_id}><button type="button" className="teaser" disabled={busy} onClick={() => onPick(z.zone_id)}><Art emoji={ICON[z.zone_id] ?? "🗺️"} size={20} />{z.name_vi}<span className="sr-only"> — {t("home.soon")}</span></button></li>)}
           </ul>
         </div>
       )}

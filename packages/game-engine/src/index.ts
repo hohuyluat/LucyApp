@@ -8,3 +8,4 @@ export * from "./picker";
 export * from "./planner";
 export * from "./types";
 export * from "./arcade";
+export * from "./life";

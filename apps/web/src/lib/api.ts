@@ -32,7 +32,7 @@ export interface Me {
   streak: { current: number; longest: number; shields: number };
   daily: { coins_earned: number; cap: number; xp_earned: number; goal_xp: number; goal_coins: number };
   equipped: { sku: string; emoji: string; name_vi: string; slot: string }[];
-  flags: { shop_enabled: boolean; leaderboard_enabled: boolean; arcade_enabled: boolean; world3d_enabled: boolean };
+  flags: { shop_enabled: boolean; leaderboard_enabled: boolean; arcade_enabled: boolean; life_enabled: boolean; world3d_enabled: boolean };
   role: "user" | "admin";
   toeic_target: number | null;
   stats: { lessons_completed: number };

@@ -1,6 +1,7 @@
 "use client";
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ComponentType } from "react";
-import { arcadeBegin, arcadeStep, HOPE_EVERY, multiplierOf, type ArcadeGame, type ArcadeRound, type ArcadeState, type ArcadeStep } from "@lucy/game-engine";
+import { ARCADE_SPEC, arcadeBegin, arcadeStep, HOPE_EVERY, multiplierOf, type ArcadeGame, type ArcadeRound, type ArcadeState, type ArcadeStep } from "@lucy/game-engine";
 import type { ARCADE_PACKS } from "@lucy/schemas";
 import { t } from "@/i18n";
 import { api, ApiError, type Award, type Me } from "@/lib/api";
@@ -15,7 +16,20 @@ import { LevelUpModal } from "@/components/LevelUpModal";
 import { EggShooter } from "./EggShooter";
 import { ObstacleRun } from "./ObstacleRun";
 import { SceneBoundary } from "@/components/three/SceneBoundary";
+import { GAME_INFO } from "./games";
+import { QuickPick } from "./QuickPick";
 import type { StageProps } from "./types";
+
+const LOAD = { MONSTER: () => import("@/components/three/DragonRide"), RUNNER: () => import("@/components/three/Runner3D"), DELIVERY: () => import("@/components/three/Delivery"), BEANSTALK: () => import("@/components/three/Beanstalk") };
+const Loading = () => <div className="skeleton flex-1 m-3" role="status"><span className="sr-only">{t("common.loading")}</span></div>;
+const SCENE: Record<ArcadeGame, ComponentType<StageProps & { onLost: () => void }>> = {
+  MONSTER: dynamic(LOAD.MONSTER, { ssr: false, loading: Loading }),
+  RUNNER: dynamic(LOAD.RUNNER, { ssr: false, loading: Loading }),
+  DELIVERY: dynamic(LOAD.DELIVERY, { ssr: false, loading: Loading }),
+  BEANSTALK: dynamic(LOAD.BEANSTALK, { ssr: false, loading: Loading }),
+};
+/** Bản 2D dự phòng của từng game. */
+const FLAT: Record<ArcadeGame, ComponentType<StageProps>> = { MONSTER: EggShooter, RUNNER: ObstacleRun, DELIVERY: (p) => <QuickPick kind="DELIVERY" {...p} />, BEANSTALK: (p) => <QuickPick kind="BEANSTALK" {...p} /> };
 
 type Pack = (typeof ARCADE_PACKS)[number];
 interface Run { run_id: string; lives: number; rounds: ArcadeRound[]; rewarded_left: number }
@@ -35,12 +49,6 @@ function useCountUp(target: number, on: boolean, ms = 1000): number {
   return v;
 }
 const INTRO_KEY = (g: ArcadeGame) => `lucy.arcade.intro.${g}`;
-const RULES: Record<ArcadeGame, string[]> = {
-  MONSTER: ["arcade.egg_r1", "arcade.egg_r2", "arcade.egg_r3"],
-  RUNNER: ["arcade.run_r1", "arcade.run_r2", "arcade.run_r3"],
-};
-
-const RULES_3D = ["world.run_r1", "arcade.run_r2", "arcade.run_r3"];
 
 /** Khung chung toàn màn hình: nhận đề từ server, giữ mạng/điểm/combo, nộp kết quả để server chấm lại và trả thưởng. */
 export function ArcadeSession({
@@ -72,13 +80,12 @@ export function ArcadeSession({
   const started = useRef(false);
   const record = useRef(best);
 
-  // Bản 3D tải trong lúc đếm ngược; chưa kịp thì ván này chơi 2D, không bắt người chơi chờ. Chốt một lần lúc vào chơi để không đổi giữa ván.
+  // Cả hai game chạy 3D; tải sẵn từ lúc mở màn hướng dẫn. Chốt lúc vào chơi để không đổi giữa ván; WebGL hỏng thì chơi tiếp bản 2D.
   const view = useView3D(me);
-  const want3d = game === "RUNNER" && view.on;
-  const scene = useRef<ComponentType<StageProps & { onLost: () => void }> | null>(null);
+  const want3d = view.on;
   const [use3d, setUse3d] = useState(false);
-  useEffect(() => { if (want3d) import("@/components/three/Runner3D").then((m) => { scene.current = m.default; }, () => {}); }, [want3d]);
-  useLayoutEffect(() => { if (phase === "play") setUse3d(!!scene.current); }, [phase]);
+  useEffect(() => { if (want3d) void LOAD[game]().catch(() => {}); }, [want3d, game]);
+  useLayoutEffect(() => { if (phase === "play") setUse3d(want3d); }, [phase]);
 
   const start = useCallback(async () => {
     setErr("");
@@ -160,7 +167,7 @@ export function ArcadeSession({
     const ms = Math.min(600_000, Math.max(0, Math.round(performance.now() - roundStart.current)));
     const hope = hopeArmed && state.hope_tokens > 0;
     answers.current.push({ rid: round.rid, value, ms, ...(hope ? { hope: true } : {}) });
-    const s = arcadeStep(state, ok, round.kind === "GRAMMAR", ms, hope);
+    const s = arcadeStep(state, ok, round.kind === "GRAMMAR", ms, hope, ARCADE_SPEC[game].pace);
     setPicked(value);
     setState(s.state);
     setStep(s);
@@ -182,8 +189,8 @@ export function ArcadeSession({
     return () => window.removeEventListener("keydown", onKey);
   }, [picked, advance]);
 
-  const Stage = game === "MONSTER" ? EggShooter : ObstacleRun;
-  const Stage3D = use3d ? scene.current : null;
+  const Stage = FLAT[game], info = GAME_INFO[game];
+  const Stage3D = use3d ? SCENE[game] : null;
   const ok = !!round && picked === round.answer;
   const rank = result ? (result.correct >= (run?.rounds.length ?? 10) ? 3 : result.correct >= 7 ? 2 : result.correct >= 4 ? 1 : 0) : 0;
   const hopeProgress = state.combo % HOPE_EVERY;
@@ -193,7 +200,6 @@ export function ArcadeSession({
   const reduced = !!me.settings.reduced_effects;
   const finalScore = useCountUp(result?.score ?? 0, !!result && !reduced);
   const accuracy = result && result.played > 0 ? Math.round((result.correct / result.played) * 100) : 0;
-  const theme = game === "MONSTER" ? "th-egg" : "th-run";
   const stageProps: StageProps | null = run && round ? { round, index: idx, total: run.rounds.length, picked, step, state, hopeArmed, onToggleHope: toggleHope, onPick: pick, unlimited: !!me.settings.unlimited_time, reduced, sfx: me.settings.sfx, equipped: me.equipped } : null;
   const feedback = picked === null || !round ? "" : ok
     ? `${t("game.correct")} +${step?.gained ?? 0}`
@@ -224,7 +230,7 @@ export function ArcadeSession({
             <span className="arena-score" key={state.score}>{t("arcade.score", { n: state.score, i: idx + 1, total: run.rounds.length })}</span>
           </>
         )}
-        <h1 className="arena-title">{t(game === "MONSTER" ? "arcade.monster_name" : "arcade.runner_name")}</h1>
+        <h1 className="arena-title">{t(info.name)}</h1>
       </header>
       {run && !result && (
         <div className="arena-progress" aria-hidden>
@@ -245,12 +251,12 @@ export function ArcadeSession({
 
       {run && !result && phase !== "play" && (
         <div className="arena-stage">
-          <div className={`arena-intro ${theme}`}>
+          <div className={`arena-intro ${info.theme}`}>
             {phase === "intro" && first ? (
               <div className="intro-card">
-                <Art emoji={game === "MONSTER" ? "🥚" : "🏃"} size={88} className="bob" />
-                <h2>{t(game === "MONSTER" ? "arcade.monster_name" : "arcade.runner_name")}</h2>
-                <ol aria-label={t("arcade.how_to")}>{(want3d ? RULES_3D : RULES[game]).map((k) => <li key={k}>{t(k)}</li>)}</ol>
+                {want3d ? <img src={info.shot} alt="" className="intro-shot" width={640} height={400} /> : <Art emoji={info.art} size={88} className="bob" />}
+                <h2>{t(info.name)}</h2>
+                <ol aria-label={t("arcade.how_to")}>{(want3d ? info.rules : info.rules2d).map((k) => <li key={k}>{t(k)}</li>)}</ol>
                 <GameButton variant="warn" size="lg" block onClick={beginCount}>{t("arcade.start")}</GameButton>
               </div>
             ) : phase === "count" ? (

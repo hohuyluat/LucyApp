@@ -110,3 +110,16 @@ describe("game giải trí: thưởng tốc độ & ngôi sao hy vọng", () => 
     expect(arcadeStep(arcadeBegin(3), false, false, undefined, true)).toMatchObject({ gained: 0, hope_placed: true, state: { hope_tokens: 0, lives: 1 } });
   });
 });
+
+describe("nhịp thưởng tốc độ theo game", () => {
+  it("Giao hàng nới ngưỡng vì phải lái xe; client và server dùng chung hệ số", () => {
+    const { pace } = ARCADE_SPEC.DELIVERY;
+    expect(speedBonusOf(4_500, pace)).toBe(50);
+    expect(speedBonusOf(9_000, pace)).toBe(25);
+    expect(speedBonusOf(4_500)).toBe(0);
+    const rounds = buildArcadeRounds({ game: "DELIVERY", words, seed: 5, count: 10 });
+    const g = gradeArcade(rounds, rounds.map((r) => ({ rid: r.rid, value: r.answer, ms: 4_500 })), 3, pace);
+    const shown = rounds.reduce((s, r) => arcadeStep(s, true, r.kind === "GRAMMAR", 4_500, false, pace).state, arcadeBegin(3));
+    expect(g.score).toBe(shown.score);
+  });
+});

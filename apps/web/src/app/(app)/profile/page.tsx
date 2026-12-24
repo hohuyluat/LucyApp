@@ -8,6 +8,8 @@ import { GameButton } from "@/components/ui/GameButton";
 import { Modal } from "@/components/ui/Modal";
 import { Mascot } from "@/components/ui/Mascot";
 import { Art } from "@/components/ui/Art";
+import { Backdrop, useStage } from "@/components/three/Backdrop";
+import { setViewPref, useView3D } from "@/lib/view3d";
 
 type Toggle = "music" | "sfx" | "analytics_opt_out" | "reduced_effects" | "unlimited_time";
 
@@ -20,6 +22,7 @@ export default function ProfilePage() {
   const [del, setDel] = useState(false);
   const [proof, setProof] = useState("");
   const [opt, setOpt] = useState<Partial<Record<Toggle, boolean>>>({}); // cập nhật lạc quan: đổi ngay, hoàn lại nếu lỗi
+  const view = useView3D(me), stage = useStage();
   const say = (m: string, bad = false) => { setMsg(bad ? "" : m); setErr(bad ? m : ""); };
 
   async function patch(body: object, ok = t("profile.saved")) {
@@ -54,11 +57,13 @@ export default function ProfilePage() {
     </label>
   );
   return (
-    <main id="main" className="page max-w-5xl lg:p-8 grid gap-4 lg:grid-cols-2 items-start content-start">
-      <h1 className="page-title lg:col-span-2"><Art emoji="🧑" size={40} />{t("nav.profile")}</h1>
-      <section className="card hero-card flex gap-3 items-center lg:col-span-2"><Mascot mood="happy" size={72} items={me.equipped} /><div><div className="font-extrabold">{me.display_name}</div><div className="text-sm muted">{me.email}</div><div className="text-sm">{t("profile.stats", { lv: me.level.level, xp: me.level.total_xp, n: me.stats.lessons_completed, best: me.streak.longest })}</div></div></section>
-      {msg && <p role="status" className="lg:col-span-2" style={{ color: "var(--brand)" }}>{msg}</p>}
-      {err && <p role="alert" className="lg:col-span-2" style={{ color: "var(--bad)" }}>{err}</p>}
+    <>
+    <Backdrop on={stage} theme="house" items={me.equipped} />
+    <main id="main" className={`page grid gap-4 items-start content-start ${stage ? "on-stage" : "max-w-5xl lg:p-8 lg:grid-cols-2"}`}>
+      <h1 className="page-title wide-2"><Art emoji="🧑" size={40} />{t("nav.profile")}</h1>
+      <section className="card hero-card flex gap-3 items-center wide-2"><Mascot mood="happy" size={72} items={me.equipped} /><div><div className="font-extrabold">{me.display_name}</div><div className="text-sm muted">{me.email}</div><div className="text-sm">{t("profile.stats", { lv: me.level.level, xp: me.level.total_xp, n: me.stats.lessons_completed, best: me.streak.longest })}</div></div></section>
+      {msg && <p role="status" className="wide-2" style={{ color: "var(--brand)" }}>{msg}</p>}
+      {err && <p role="alert" className="wide-2" style={{ color: "var(--bad)" }}>{err}</p>}
 
       <DownloadApp />
 
@@ -73,11 +78,17 @@ export default function ProfilePage() {
         </label>
       </section>
 
-      <section className="card flex flex-col gap-1 lg:row-span-2" aria-labelledby="p-set">
+      <section className="card flex flex-col gap-1 wide-r2" aria-labelledby="p-set">
         <h2 id="p-set" className="font-bold">{t("profile.settings")}</h2>
         {sw("music", t("profile.music"))}{sw("sfx", t("profile.sfx"))}
         {sw("unlimited_time", t("profile.unlimited"), t("profile.unlimited_hint"))}
         {sw("reduced_effects", t("profile.reduced"), t("profile.reduced_hint"))}
+        {view.available && (
+          <label className="flex items-center justify-between gap-3 min-h-[44px]">
+            <span>{t("profile.light")}<span className="block text-xs muted">{t("profile.light_hint")}</span></span>
+            <input type="checkbox" className="w-6 h-6" checked={!view.on} onChange={(e) => setViewPref(e.target.checked ? "2d" : "3d")} />
+          </label>
+        )}
         {sw("analytics_opt_out", t("profile.optout"), t("profile.optout_hint"))}
       </section>
 
@@ -88,7 +99,7 @@ export default function ProfilePage() {
         <GameButton variant="alt" loading={busy} onClick={exportData}>{t("profile.export")}</GameButton>
         <GameButton variant="bad" onClick={() => setDel(true)}>{t("profile.delete")}</GameButton>
       </section>
-      <nav className="text-xs muted flex flex-wrap gap-3 justify-center lg:col-span-2" aria-label={t("legal.nav")}>
+      <nav className="text-xs muted flex flex-wrap gap-3 justify-center wide-2" aria-label={t("legal.nav")}>
         {["terms", "privacy", "virtual-items", "cookies", "sources", "contact"].map((p) => <a key={p} href={`/${p}`}>{t(`legal.${p}`)}</a>)}
       </nav>
       {del && (
@@ -102,5 +113,6 @@ export default function ProfilePage() {
         </Modal>
       )}
     </main>
+    </>
   );
 }

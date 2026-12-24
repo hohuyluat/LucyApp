@@ -71,6 +71,15 @@ describe("game giải trí (US-4.10)", () => {
     }
   });
 
+  it("hai game mới: đúng số đáp án, server chấm và lưu kỷ lục riêng", async () => {
+    for (const [game, n] of [["DELIVERY", 4], ["BEANSTALK", 3]] as const) {
+      const u = await makeUser(db), s = await startArcade(db, u._id, game);
+      expect(s.rounds.every((r) => r.options.length === n && r.options.includes(r.answer))).toBe(true);
+      const res = await finishArcade(db, u._id, { run_id: s.run_id, answers: s.rounds.slice(0, 4).map((r, i) => ({ rid: r.rid, value: i < 1 ? r.answer : r.options.find((o) => o !== r.answer)!, ms: 9_000 })) });
+      expect(res).toMatchObject({ game, correct: 1, played: 4, rewarded: true });
+      expect((await arcadeInfo(db, u._id)).best).toMatchObject({ [game]: res.score, MONSTER: 0 });
+    }
+  });
   it("không nộp được lượt của người khác; cờ tắt thì không chơi được", async () => {
     const a = await makeUser(db), b = await makeUser(db);
     const s = await startArcade(db, a._id, "MONSTER");

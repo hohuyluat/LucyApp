@@ -7,14 +7,14 @@ import { AppError } from "./errors";
 /** TS §9 — danh mục sự kiện. Sự kiện về điểm/tiền do SERVER ghi; client chỉ gửi sự kiện hành vi UI. */
 export const SERVER_EVENTS = [
   "signup_completed", "onboarding_completed", "lesson_started", "stage_completed", "lesson_completed", "chest_opened", "level_up",
-  "coin_cap_reached", "purchase_completed", "item_equipped", "item_gifted", "streak_broken", "shield_used", "content_reported", "arcade_finished", "daily_goal_reached",
+  "coin_cap_reached", "purchase_completed", "item_equipped", "item_gifted", "streak_broken", "shield_used", "content_reported", "arcade_finished", "daily_goal_reached", "life_finished", "room_stamped",
 ] as const;
 export const CLIENT_EVENTS = ["word_card_viewed", "video_fallback_shown", "quiz_answered", "minigame_answered", "shop_viewed"] as const;
 export const ALL_EVENTS = [...SERVER_EVENTS, ...CLIENT_EVENTS] as const;
 export type EventName = (typeof ALL_EVENTS)[number];
 
 /** Sự kiện bắt buộc về tiền/thưởng: vẫn ghi khi người dùng từ chối đo lường. */
-export const MANDATORY_EVENTS = new Set<EventName>(["stage_completed", "lesson_completed", "chest_opened", "level_up", "coin_cap_reached", "purchase_completed", "item_gifted", "arcade_finished", "daily_goal_reached"]);
+export const MANDATORY_EVENTS = new Set<EventName>(["stage_completed", "lesson_completed", "chest_opened", "level_up", "coin_cap_reached", "purchase_completed", "item_gifted", "arcade_finished", "daily_goal_reached", "life_finished", "room_stamped"]);
 
 const ALLOWED_PROPS: Record<EventName, string[]> = {
   signup_completed: ["method"], onboarding_completed: [], lesson_started: ["lesson_id", "zone", "resumed"],
@@ -22,7 +22,7 @@ const ALLOWED_PROPS: Record<EventName, string[]> = {
   quiz_answered: ["word_id", "type", "correct", "ms"], minigame_answered: ["word_id", "type", "correct", "ms"],
   stage_completed: ["lesson_id", "stage", "correct", "total", "coins_capped"], lesson_completed: ["lesson_id", "stars", "accuracy"],
   chest_opened: ["lesson_id"], level_up: ["from", "to", "gifts"], coin_cap_reached: [], shop_viewed: [], purchase_completed: ["sku", "price"],
-  item_equipped: ["sku"], item_gifted: ["sku", "source"], streak_broken: [], shield_used: ["count"], content_reported: ["kind"], arcade_finished: ["game", "correct", "played"], daily_goal_reached: ["goal_xp"],
+  item_equipped: ["sku"], item_gifted: ["sku", "source"], streak_broken: [], shield_used: ["count"], content_reported: ["kind"], arcade_finished: ["game", "correct", "played"], daily_goal_reached: ["goal_xp"], life_finished: ["kind", "place", "npc", "correct", "total"], room_stamped: ["zone"],
 };
 
 const Prim = z.union([z.string().max(100), z.number(), z.boolean(), z.null()]);

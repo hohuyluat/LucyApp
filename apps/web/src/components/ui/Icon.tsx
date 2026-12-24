@@ -8,6 +8,7 @@ const P: Record<string, string> = {
   right: "M9 5l7 7-7 7",
   clock: "M12 7v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18z",
   play: "M8 5v14l11-7z",
+  up: "M12 20V5M5 12l7-7 7 7",
   reset: "M4 12a8 8 0 108-8M4 4v5h5",
 };
 export type IconName = keyof typeof P;

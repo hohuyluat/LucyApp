@@ -37,6 +37,9 @@ pnpm --filter web ops show | flag <tên> <bool> | access <tên> <bool> | invites
 pnpm --filter web make-admin <email> [--revoke]    # admin chỉ cấp qua CLI
 pnpm --filter web content <build|load|qa|review|publish|unpublish|list|licenses>   # kho nội dung (EPIC-02)
 pnpm --filter web exec tsx --env-file=.env.local scripts/loadtest.ts --users 200 --rps 50 --seconds 60   # tải (xem load/README.md)
+pnpm --filter web content import-zones [--dry-run]  # dựng bài nháp cho từng vùng từ nguồn mở (cần content/.cache/open)
+pnpm --filter web content translate-export|translate-import [file.csv]  # bản dịch bài báo do NGƯỜI dịch
+pnpm --filter web world:build                      # dựng lại từ vựng + hội thoại của thị trấn (src/content/world.json)
 pnpm audit --prod --audit-level=high               # phụ thuộc (CI chạy)
 scripts/ops/backup.sh && scripts/ops/restore-drill.sh   # backup + diễn tập khôi phục
 ```
@@ -50,4 +53,5 @@ Vận hành/phát hành: `docs/runbooks/` (launch-checklist, rollback, incidents
 - Chuỗi UI tiếng Việt nằm ở `apps/web/src/i18n/vi.json`, dùng `t("khu.vuc")`; test `i18n.test.ts` fail nếu component viết thẳng tiếng Việt.
 - Test trình duyệt ở `apps/web/e2e/`: chọn phần tử theo role/tên truy cập (đừng dùng CSS); người dùng test tạo trực tiếp qua `register()` (helpers.ts) để khỏi dính rate-limit đăng ký.
 - `ms` (thời gian trả lời) tính bằng `performance.now()` và kẹp [0, 600000]; `Date.now()` có thể nhảy lùi làm server từ chối cả chặng.
+- Thế giới sống (`docs/08-living-world.md`): vật chạm được bọc `<Touch w="từ">`; từ mới của một nơi phải có vật 3D (`test/touch.test.ts`).
 - Bộ class 3D UI: `.btn3d`, `.card`, `.pill`, `.bar` trong `apps/web/src/app/globals.css` (US-3.1/3.2 sẽ mở rộng).

@@ -1,17 +1,11 @@
 "use client";
-import { Fragment, type ReactNode } from "react";
-import { Color } from "three";
-import { Ball, Blob, Box, Cone, Disc, Pyramid, Tube } from "./parts";
+import { createContext, Fragment, useContext, useRef, type ReactNode } from "react";
+import { useFrame } from "@react-three/fiber";
+import type { Group } from "three";
+import { Ball, Blob, Box, Cone, Disc, Ink, Pyramid, Tube } from "./parts";
 
 export type PlotState = "open" | "locked" | "soon";
 type Tone = (c: string) => string;
-const cache = new Map<string, string>();
-/** Vùng khóa: cùng hình dáng nhưng màu xám đi. */
-const grey: Tone = (c) => {
-  let g = cache.get(c);
-  if (!g) { g = `#${new Color(c).lerp(new Color("#7a819c"), 0.72).getHexString()}`; cache.set(c, g); }
-  return g;
-};
 const same: Tone = (c) => c;
 
 /** Lưới cửa sổ mặt trước; số ô sáng đèn = tiến độ học của vùng. */
@@ -22,7 +16,14 @@ function Windows({ cols, rows, w, h, y, z, lit, t, x = 0 }: { cols: number; rows
     return <Box key={i} c={i < on ? "#ffd86b" : t("#35507e")} glow={i < on ? 0.75 : 0} s={[(w / cols) * 0.62, (h / rows) * 0.58, 0.08]} position={[x - w / 2 + (w / cols) * (c + 0.5), y + (h / rows) * (r + 0.5), z]} />;
   })}</>;
 }
-const Door = ({ t, z, c = "#6a3f1f", w = 0.9 }: { t: Tone; z: number; c?: string; w?: number }) => <><Box c={t(c)} s={[w, 1.4, 0.1]} position={[0, 0.7, z]} /><Box c={t("#d8dcea")} s={[w + 0.8, 0.12, 0.8]} position={[0, 0.06, z + 0.35]} /></>;
+/** Độ mở cửa (0–1) của từng tòa nhà, cảnh ghi vào mỗi khung hình khi có người ra vào. */
+export const DoorCtx = createContext<{ open: number } | null>(null);
+function Leaf({ c, w, z }: { c: string; w: number; z: number }) {
+  const ref = useRef<Group>(null), door = useContext(DoorCtx);
+  useFrame((_, dt) => { if (ref.current) ref.current.rotation.y += (-(door?.open ?? 0) * 1.9 - ref.current.rotation.y) * Math.min(1, dt * 7); });
+  return <><Box c="#ffe9a8" glow={0.55} s={[w * 0.92, 1.36, 0.04]} position={[0, 0.69, z - 0.02]} /><group ref={ref} position={[-w / 2, 0.7, z + 0.02]}><Box c={c} s={[w, 1.4, 0.1]} position={[w / 2, 0, 0]} /><Ball c="#ffd45c" s={0.13} position={[w * 0.82, 0, 0.08]} /></group></>;
+}
+const Door = ({ t, z, c = "#6a3f1f", w = 0.9 }: { t: Tone; z: number; c?: string; w?: number }) => <><Leaf c={t(c)} w={w} z={z} /><Box c={t("#d8dcea")} s={[w + 0.8, 0.12, 0.8]} position={[0, 0.06, z + 0.35]} /></>;
 const Awning = ({ t, a, b, w, y, z }: { t: Tone; a: string; b: string; w: number; y: number; z: number }) => <group position={[0, y, z]} rotation={[0.5, 0, 0]}>{Array.from({ length: 8 }, (_, i) => <Box key={i} c={t(i % 2 ? a : b)} s={[w / 8, 0.09, 1]} position={[-w / 2 + (w / 8) * (i + 0.5), 0, 0]} />)}</group>;
 const Columns = ({ t, n, w, h, z }: { t: Tone; n: number; w: number; h: number; z: number }) => <>{Array.from({ length: n }, (_, i) => <Tube key={i} c={t("#fdf6e6")} s={[0.32, h, 0.32]} position={[-w / 2 + (w / (n - 1)) * i, h / 2 + 0.3, z]} />)}</>;
 
@@ -38,27 +39,24 @@ const DESIGN: Record<string, Build> = {
   HEALTH: ({ t, lit }) => <><Box c={t("#f4fbff")} s={[4.2, 3.6, 2.8]} position={[0, 1.8, 0]} /><Box c={t("#5fd7e8")} s={[4.4, 0.3, 3]} position={[0, 3.7, 0]} /><Box c={t("#23b57f")} s={[0.4, 1.2, 0.14]} position={[0, 4.6, 0.6]} /><Box c={t("#23b57f")} s={[1.2, 0.4, 0.14]} position={[0, 4.6, 0.6]} /><Windows t={t} cols={4} rows={2} w={3.8} h={1.9} y={1.6} z={1.43} lit={lit} /><Door t={t} z={1.42} c="#5fd7e8" w={1.2} /></>,
   INTERVIEW: ({ t, lit }) => <><Tube c={t("#b48cf2")} s={[4.4, 2.6, 3.6]} position={[0, 1.3, 0]} /><Ball c={t("#7d52cf")} s={[4.4, 2.4, 3.6]} position={[0, 2.6, 0]} /><Tube c={t("#ffd45c")} s={[0.12, 0.9, 0.12]} position={[0, 4.1, 0]} /><Ball c={t("#ffd45c")} glow={0.4} s={0.45} position={[0, 4.6, 0]} /><Door t={t} z={1.8} w={1.1} /><Windows t={t} cols={1} rows={1} w={1} h={1} y={0.9} z={1.62} x={-1.1} lit={lit} /><Windows t={t} cols={1} rows={1} w={1} h={1} y={0.9} z={1.62} x={1.1} lit={lit > 0.5 ? 1 : 0} /></>,
 };
+/** Ba địa điểm ngoài vùng học: cửa hàng, nhà Lucy (tủ đồ), khu trò chơi. */
+DESIGN["@SHOP"] = ({ t }) => <><Box c={t("#ff9fc6")} s={[4.6, 2.6, 3]} position={[0, 1.3, 0]} /><Box c={t("#fff4e0")} s={[4.9, 0.3, 3.3]} position={[0, 2.7, 0]} /><Awning t={t} a="#ffffff" b="#e2447f" w={4.4} y={2} z={1.95} /><Door t={t} z={1.52} c="#d8fff0" w={1.2} /><group position={[0, 3.9, 0]}><Box c={t("#ffd45c")} glow={0.2} s={[1.5, 1.3, 0.8]} /><Tube c={t("#c98a1c")} s={[0.8, 0.16, 0.8]} rotation={[Math.PI / 2, 0, 0]} position={[0, 0.72, 0]} /></group></>;
+DESIGN["@HOUSE"] = ({ t }) => <><Tube c={t("#9a6a3f")} s={[3.4, 3.4, 3.4]} position={[0, 1.7, 0]} /><Ball c={t("#4fae63")} s={[6, 3.8, 5.4]} position={[0, 4.6, -0.2]} /><Ball c={t("#66c477")} s={[3.2, 2.4, 3]} position={[-1.6, 5.7, 0.4]} /><Door t={t} z={1.68} c="#7250ff" w={1.1} />{[-0.95, 0.95].map((x) => <Ball key={x} c="#ffd86b" glow={0.7} s={[0.62, 0.62, 0.3]} position={[x, 2.4, 1.36]} />)}</>;
+DESIGN["@ARCADE"] = ({ t }) => <><Tube c={t("#7a4fe0")} s={[4.4, 2.6, 4]} position={[0, 1.3, 0]} /><Tube c={t("#ffd45c")} glow={0.25} s={[4.7, 0.25, 4.3]} position={[0, 2.7, 0]} /><Ball c={t("#7fd0ff")} s={[2.2, 2.9, 2.2]} position={[0, 4.2, 0]} />{[[0.5, 4.9, 0.75], [-0.6, 4.1, 0.85], [0.2, 3.6, 0.98]].map(([x, y, z]) => <Ball key={String(y)} c="#ffffff" s={0.4} position={[x!, y!, z!]} />)}<Door t={t} z={1.98} c="#ff5fa8" w={1.3} />{[-1.5, 1.5].map((x) => <Ball key={x} c="#ff5fa8" glow={0.8} s={0.4} position={[x, 2, 1.55]} />)}</>;
+
 /** Vùng quản trị viên thêm sau này chưa có thiết kế riêng → ngôi nhà mặc định. */
 const House: Build = ({ t, lit }) => <><Box c={t("#cdbcf5")} s={[3.6, 2.4, 3]} position={[0, 1.2, 0]} /><Pyramid c={t("#6a4fd0")} s={[4.4, 1.8, 3.8]} position={[0, 3.3, 0]} /><Door t={t} z={1.52} /><Windows t={t} cols={1} rows={1} w={1} h={1} y={0.9} z={1.52} x={-1.1} lit={lit} /></>;
 
-/** Chưa có bài: công trường đang xây. */
-const Site = () => <>
-  <Box c="#b9a489" s={[3.8, 0.3, 3]} position={[0, 0.15, 0]} /><Box c="#d3754f" s={[3.2, 1.2, 0.35]} position={[0, 0.9, -1]} />
-  {[[-1.7, -1.3], [1.7, -1.3], [-1.7, 1.3], [1.7, 1.3]].map(([x, z]) => <Tube key={`${x}${z}`} c="#e8b23a" s={[0.14, 3, 0.14]} position={[x!, 1.7, z!]} />)}
-  <Box c="#e8b23a" s={[3.6, 0.12, 0.3]} position={[0, 2.4, 1.3]} /><Box c="#e8b23a" s={[3.6, 0.12, 0.3]} position={[0, 3.1, -1.3]} />
-  <Box c="#d9c08c" s={[1.2, 0.5, 0.8]} position={[0.9, 0.55, 0.5]} />
-  {[-1.2, 1.2].map((x) => <Cone key={x} c="#ff7a2e" s={[0.45, 0.7, 0.45]} position={[x, 0.35, 2.3]} />)}
-</>;
-const Fence = () => <>{Array.from({ length: 9 }, (_, i) => <Box key={i} c={i % 2 ? "#f1f4ff" : "#ff5a70"} s={[0.5, 0.75, 0.1]} position={[-2.4 + i * 0.6, 0.5, 2.7]} />)}<Box c="#8d94ad" s={[5.6, 0.1, 0.08]} position={[0, 0.6, 2.62]} /></>;
-
+/** Khóa hay chưa có bài chỉ ảnh hưởng bài học (ghi trên nhãn): phòng bên trong vẫn vào được nên nhà nào cũng là nhà thật; vùng đang mở thì sáng đèn theo tiến độ. */
 export function Building({ zone, state, lit }: { zone: string; state: PlotState; lit: number }) {
   const design = Object.hasOwn(DESIGN, zone) ? DESIGN[zone]! : House;
   return (
     <Fragment>
-      <Disc c={state === "open" ? "#e6d3a3" : "#93a08f"} s={[7.4, 1, 6.6]} position={[0, 0.025, 0.6]} />
+      <Disc c={state === "open" ? "#e6d3a3" : "#cfc8a0"} s={[7.4, 1, 6.6]} position={[0, 0.025, 0.6]} />
       <Blob r={3.1} />
-      {state === "soon" ? <Site /> : design({ t: state === "locked" ? grey : same, lit: state === "open" ? lit : 0 })}
-      {state === "locked" && <Fence />}
+      <Ink w={0.07}>
+        {design({ t: same, lit })}
+      </Ink>
     </Fragment>
   );
 }

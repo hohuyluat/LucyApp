@@ -1,14 +1,14 @@
 "use client";
 import { useEffect, useMemo, useRef, type RefObject } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { CanvasTexture, Object3D, PerspectiveCamera, SRGBColorSpace, type Group, type InstancedMesh, type Mesh } from "three";
+import { Object3D, PerspectiveCamera, type Group, type InstancedMesh, type Mesh } from "three";
 import { t } from "@/i18n";
 import { Pop } from "@/components/arcade/fx";
 import { RunnerControls, RunnerOverlay } from "@/components/arcade/RunnerHud";
 import type { StageProps } from "@/components/arcade/types";
 import { JUMP_MS, LANE_TINT, sceneOf, useRunner, type Item, type Runner, type Scene } from "@/components/arcade/useRunner";
 import { Owl, Pet, type OwlMotion } from "./Owl";
-import { Ball, Blob, Box, ContextGuard, Cone, Disc, GEO, Lights, mat, PerfGuard, startDpr, Tube } from "./parts";
+import { Ball, Blob, Box, ContextGuard, Cone, Disc, GEO, Lights, mat, PerfGuard, startDpr, Tube, useSign } from "./parts";
 
 const LANE_W = 2.5;
 /** Quãng đường (mét) ứng với z = 1 trong luật chơi. */
@@ -21,30 +21,6 @@ const LOOK: Record<Scene, { sky: string; ground: string; road: string; hill: str
   desert: { sky: "#ffd9a0", ground: "#ecc985", road: "#c89a5e", hill: "#dba45f", leaf: "#7d9a3a", dash: "#fff0cf" },
   snow: { sky: "#cfe4ff", ground: "#f2f8ff", road: "#a9bfdc", hill: "#bfd6ef", leaf: "#4a8f8a", dash: "#ffffff" },
 };
-
-/** Biển chữ trên cổng (vẽ bằng canvas 2D). Người dùng trình đọc màn hình dùng các nút HTML bên dưới. */
-function useSign(text: string, bg: string, struck: boolean) {
-  const tex = useMemo(() => {
-    const cv = document.createElement("canvas");
-    cv.width = 512; cv.height = 216;
-    const g = cv.getContext("2d")!;
-    g.fillStyle = "#ffffff"; g.beginPath(); g.roundRect(4, 4, 504, 208, 44); g.fill();
-    g.fillStyle = bg; g.beginPath(); g.roundRect(18, 18, 476, 180, 34); g.fill();
-    let px = 104;
-    const font = () => { g.font = `900 ${px}px "Nunito Variable", ui-rounded, system-ui, sans-serif`; };
-    font();
-    while (px > 30 && g.measureText(text).width > 440) { px -= 4; font(); }
-    g.textAlign = "center"; g.textBaseline = "middle";
-    g.fillStyle = "#ffffff"; g.strokeStyle = "#0009"; g.lineWidth = 8; g.lineJoin = "round";
-    g.strokeText(text, 256, 112); g.fillText(text, 256, 112);
-    if (struck) { g.strokeStyle = "#ff4d67"; g.lineWidth = 16; g.beginPath(); g.moveTo(40, 112); g.lineTo(472, 112); g.stroke(); }
-    const tx = new CanvasTexture(cv);
-    tx.colorSpace = SRGBColorSpace; tx.anisotropy = 4;
-    return tx;
-  }, [text, bg, struck]);
-  useEffect(() => () => tex.dispose(), [tex]);
-  return tex;
-}
 
 const GATE_BG = ["#1c6fb8", "#6b45d6", "#a85a08"];
 function Gate({ text, i, tone, struck, mine }: { text: string; i: number; tone: "" | "good" | "bad" | "off"; struck: boolean; mine: boolean }) {

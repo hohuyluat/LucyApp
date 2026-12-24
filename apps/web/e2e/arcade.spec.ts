@@ -81,4 +81,18 @@ test.describe("game giải trí", () => {
     await page.getByRole("button", { name: /Thoát/ }).click();
     await expect(page.getByRole("button", { name: "Chạy thôi" })).toBeVisible();
   });
+
+  for (const [button, label] of [["Lên xe giao hàng", "Chọn nhà để giao"], ["Leo ngay", "Chọn bệ để nhảy"]] as const) {
+    test(`${button} bản 2D: trả lời bằng nút, thưởng do server chấm`, async ({ page }) => {
+      await open(page);
+      const run = await start(page, button);
+      for (let i = 0; i < 4; i++) {
+        const q = run.rounds[i];
+        await expect(page.getByText(`· ${i + 1}/${run.rounds.length}`)).toBeVisible();
+        await page.getByRole("group", { name: label }).getByRole("button", { name: i < 1 ? q.answer : q.options.find((o: string) => o !== q.answer), exact: true }).click();
+      }
+      await expect(page.getByRole("heading", { name: "Đúng 1/4 câu" })).toBeVisible();
+      await expect(page.getByRole("group", { name: "+2 Xu" })).toBeVisible();
+    });
+  }
 });
