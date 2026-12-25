@@ -19,8 +19,8 @@ export interface UserDoc {
   /** xp_earned: có từ khi thêm mục tiêu ngày; tài khoản cũ không có → coi là 0 */
   daily: { date: string; coins_earned: number; xp_earned?: number };
   streak: StreakState;
-  stats: { lessons_completed: number; words_learned: number };
-  settings: { music: boolean; sfx: boolean; timezone: string; analytics_opt_out?: boolean; reduced_effects?: boolean; unlimited_time?: boolean };
+  stats: { lessons_completed: number };
+  settings: { music: boolean; sfx: boolean; timezone: string; analytics_opt_out?: boolean; reduced_effects?: boolean; unlimited_time?: boolean; avatar?: string; theme?: string };
   email_verified_at?: Date | null;
   onboarding: { completed_at: Date | null };
   consent: { terms_version: string; accepted_at: Date };
@@ -95,7 +95,7 @@ export interface LifeStateDoc {
 export interface LifeRunDoc {
   _id: ObjectId;
   user_id: ObjectId;
-  kind: "TALK" | "QUIZ" | "ACT";
+  kind: "TALK" | "QUIZ" | "ORDERS" | "STREET" | "ACT";
   place: string;
   npc: string | null;
   scene_id: string | null;
@@ -106,6 +106,36 @@ export interface LifeRunDoc {
   rewarded: boolean;
   local_date: string;
   result: Record<string, unknown> | null;
+  started_at: Date;
+  completed_at: Date | null;
+}
+
+/** Một phiên ôn tập; `key` = đáp án lúc phát, server chấm lại từ đây. */
+export interface ReviewRunDoc {
+  _id: ObjectId;
+  user_id: ObjectId;
+  key: { qid: string; word_id: string; answer: string }[];
+  status: "OPEN" | "DONE";
+  local_date: string;
+  result: Record<string, unknown> | null;
+  started_at: Date;
+  completed_at: Date | null;
+}
+
+/** Một lượt luyện đề; `key` = đáp án và thứ tự lựa chọn lúc phát, server chấm lại từ đây. Bài Nói/Viết không lưu. */
+export interface ExamRunDoc {
+  _id: ObjectId;
+  user_id: ObjectId;
+  section: string;
+  minutes: number;
+  item_ids: string[];
+  key: { qid: string; item: string; q: number; part: number; answer: number; order: number[] }[];
+  picks: Record<string, number | null>;
+  status: "OPEN" | "DONE";
+  rewarded: boolean;
+  local_date: string;
+  result: Record<string, unknown> | null;
+  deadline_at: Date;
   started_at: Date;
   completed_at: Date | null;
 }
@@ -172,6 +202,8 @@ export interface WordProgressDoc extends SrsProgress {
   word_id: string;
   /** thời điểm đến hạn (00:00 local) để index theo spec */
   next_review_at: string;
+  /** ngày (local) từ này vào lịch ôn; bản ghi cũ không có */
+  enrolled_at?: string;
 }
 
 export type WordBankDoc = Word & { lesson_id: string; zone: string };
@@ -185,6 +217,8 @@ export interface Collections {
   arcade_runs: Collection<ArcadeRunDoc>;
   life_states: Collection<LifeStateDoc>;
   life_runs: Collection<LifeRunDoc>;
+  review_runs: Collection<ReviewRunDoc>;
+  exam_runs: Collection<ExamRunDoc>;
   wallet_transactions: Collection<WalletTxDoc>;
   shop_items: Collection<ShopItemDoc>;
   user_inventory: Collection<InventoryDoc>;
@@ -203,7 +237,7 @@ export interface Collections {
 export const COLLECTION_NAMES = [
   "users", "lessons", "word_bank", "user_word_progress", "lesson_sessions", "wallet_transactions", "shop_items",
   "user_inventory", "inventory_transactions", "app_config", "analytics_events", "content_reports", "auth_sessions",
-  "email_tokens", "admin_audit_logs", "feedback", "invites", "kpi_daily", "arcade_runs", "life_states", "life_runs",
+  "email_tokens", "admin_audit_logs", "feedback", "invites", "kpi_daily", "arcade_runs", "life_states", "life_runs", "review_runs", "exam_runs",
 ] as const;
 
 export interface Database {

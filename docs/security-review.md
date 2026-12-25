@@ -36,6 +36,7 @@ Nguồn bằng chứng: `apps/web/scripts/security-smoke.ts` (HTTP thật), `app
 | Toán tử NoSQL trong body bị từ chối (zod) | ✅ | security-smoke (login + settings) |
 | XSS qua tên hiển thị / ghi chú báo lỗi | ✅ | React thoát HTML; `grep -rn dangerouslySetInnerHTML\|innerHTML apps/web/src` ⇒ 0 kết quả; Playwright `xss.spec.ts`: 3 payload không thành HTML/script ở trang chính, Hồ sơ, Cửa hàng, Kho đồ. **Chưa kiểm**: bảng xếp hạng (đang tắt), trang admin, ghi chú báo lỗi/phản hồi |
 | Giới hạn kích thước/số lượng (events ≤ 20/lô, answers ≤ 50, value ≤ 500) | ✅ | `schemas/api.ts`, smoke "events: tối đa 20/lô" |
+| Lệnh cho Lucy (`POST /api/life/command`): câu ≤ 120 ký tự, server tự hiểu lại câu, không đụng tới Xu | ✅ | security-smoke: object, câu quá dài, HTML → 422; chưa đăng nhập → 401; Origin lạ → 403. Giới hạn 60 lần/phút chưa có test riêng |
 | Zod 4: lỗi cấp phát bộ nhớ với collection lớn (GHSA) | ✅ | đã nâng `zod` lên ≥ 4.6.6 (xem mục 6) |
 
 ## 4. CSRF & header (V13/V14)
@@ -43,13 +44,14 @@ Nguồn bằng chứng: `apps/web/scripts/security-smoke.ts` (HTTP thật), `app
 |---|---|---|
 | Origin bắt buộc và phải khớp cho mọi request ghi | ✅ | security-smoke: Origin lạ và thiếu Origin → 403 trên mọi route ghi |
 | CSP (`default-src 'self'`, `object-src 'none'`, `frame-ancestors 'none'`, `script-src` không mở domain ngoài, chỉ nhúng `youtube-nocookie`) | ✅ | security-smoke snapshot header |
-| HSTS, nosniff, referrer-policy, permissions-policy, không lộ `X-Powered-By` | ✅ | security-smoke |
+| HSTS, nosniff, referrer-policy, permissions-policy, không lộ `X-Powered-By` | ✅ | security-smoke. Micro mở cho chính trang (`microphone=(self)`) để luyện Nói; bản ghi chỉ nằm trên máy người học |
 | `script-src` KHÔNG có `'unsafe-inline'` | ❌ | **Hiện có** `script-src 'self' 'unsafe-inline'` (`next.config.mjs`) vì Next chèn script khởi tạo nội tuyến. Nghĩa là CSP **không** chặn được XSS nội tuyến; chỉ còn dựa vào việc React thoát HTML + không dùng `dangerouslySetInnerHTML` (đã grep: 0 chỗ). Đổi sang nonce cần middleware + render động toàn bộ trang (SEC-4) |
 
 ## 5. Gian lận kinh tế & race (đặc thù sản phẩm)
 | Kiểm soát | Trạng thái | Bằng chứng |
 |---|---|---|
 | Server chấm lại từ `seed`, không tin `correct` từ client | ✅ | e2e-smoke (giá client gửi bị bỏ qua; nộp chặng 2 khi chưa xong chặng 1 → 422) |
+| Đề luyện thi phát về máy không kèm đáp án, giải thích; không nộp được bài của người khác | ✅ | security-smoke; `exam.test.ts` |
 | Nộp chặng lặp 10 lần song song ⇒ cùng kết quả, không nhân thưởng | ✅ | e2e-smoke; `economy.test.ts` |
 | Mua song song cùng (user, món) ⇒ không sở hữu kép, không ví âm | ✅ | `economy.test.ts`, `loadtest.ts`, Playwright `economy.spec.ts` |
 | `grantItem`/`consumeItem`/equip song song | ✅ | `inventory.test.ts` |
@@ -59,7 +61,7 @@ Nguồn bằng chứng: `apps/web/scripts/security-smoke.ts` (HTTP thật), `app
 ## 6. Phụ thuộc & secret (V1/V14)
 - `pnpm audit --prod`: lần đầu **5 lỗ hổng** (3 High, 2 Moderate): `zod` <4.6.6 và `postcss` ≤8.5.22 (qua `next`). Đã xử lý: nâng `zod` lên 4.6.7 (sửa các chỗ `z.record` đổi chữ ký), thêm `pnpm.overrides.postcss >=8.5.23`. Kết quả hiện tại: **"No known vulnerabilities found"**. Lưu ý: override `postcss` ép phiên bản cho cây của Next; đã chạy lại toàn bộ test + build + e2e-smoke + security-smoke + Playwright sau thay đổi. CI chạy `pnpm audit --prod --audit-level=high` ở mỗi lần đẩy code.
 - Secret: `scripts/guard/secrets.mjs` quét repo (có test), `.env*` nằm trong `.gitignore`; log không in token/mật khẩu (`log.test.ts`).
-- **Dự án chưa là git repo** nên chưa có Dependabot/lịch sử để quét secret trong commit cũ — phải quét lại khi đưa lên git.
+- Dự án đã là git repo nhưng **chưa bật Dependabot và chưa quét secret trong các commit cũ**; CI mới quét cây hiện tại.
 
 ## 7. Việc còn lại / rủi ro chấp nhận
 | ID | Mức | Nội dung | Quyết định |

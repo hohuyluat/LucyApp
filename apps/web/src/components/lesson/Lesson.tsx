@@ -282,7 +282,7 @@ function Final({ res, stageRes, sfx, onDone }: { res: ChestRes; stageRes: StageR
       <div className={`flex flex-col items-center gap-2 chest-glow ${tier ? `tier-${tier.id}` : ""}`}>
         <Art emoji="🏆" size={140} className="flat-only" />
         {tier && <span className="tier-badge">{t("lesson.chest_tier", { name: tier.name_vi })}</span>}
-        {tier && tier.mult > 1 && <span className="text-sm font-bold" style={{ color: "var(--tc)" }}>{t("lesson.chest_mult", { m: tier.mult })}</span>}
+        {tier && tier.mult > 1 && <span className="text-sm font-bold" style={{ color: "var(--warn)" }}>{t("lesson.chest_mult", { m: tier.mult })}</span>}
       </div>
       <Rewards a={res} />
       <GoalCard a={res} />

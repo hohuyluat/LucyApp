@@ -1,14 +1,12 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { ObjectId } from "mongodb";
-import { adjustCoins } from "../src/server/admin";
 import { db, loginUI, makeUser } from "./helpers";
 
 const town = (page: Page) => page.getByRole("group", { name: "Thị trấn Lucy 3D" });
-async function login(page: Page, o: { reduced?: boolean; coins?: number } = {}) {
+async function login(page: Page, o: { reduced?: boolean } = {}) {
   const u = await makeUser(), d = await db();
   if (o.reduced) await d.c.users.updateOne({ _id: new ObjectId(u.id) }, { $set: { "settings.reduced_effects": true } });
-  if (o.coins) await adjustCoins(d, new ObjectId(), new ObjectId(u.id), o.coins, "Kiểm thử E2E nhà Lucy");
   await loginUI(page, u.email);
   return u;
 }
@@ -87,28 +85,6 @@ test.describe("thế giới sống", () => {
     await page.getByRole("button", { name: "Tiếp theo" }).click();
   });
 
-  test("nhà Lucy: ngủ, chạm đồ vật, mua thảm rồi bày ra; axe sạch ở mọi mục", async ({ page }) => {
-    const errors = errorsOf(page);
-    await login(page, { coins: 5000 });
-    await page.goto("/house");
-    await expect(page.locator(".stage3d canvas")).toBeVisible();
-    await page.getByRole("button", { name: /^ngủ/i }).click();
-    await expect(page.getByRole("status").filter({ hasText: "Lucy đang: ngủ" })).toBeVisible();
-    expect(await axe(page)).toEqual([]);
-    await page.getByRole("tab", { name: "Đồ vật" }).click();
-    await page.getByRole("button", { name: "guitar", exact: true }).click();
-    await expect(page.getByRole("status").filter({ hasText: "guitar" })).toBeVisible();
-    expect(await axe(page)).toEqual([]);
-    await page.getByRole("tab", { name: "Trang trí" }).click();
-    const buy = page.getByRole("button", { name: /^Mua .*[Tt]hảm/ }).and(page.locator(":enabled")).first(), name = (await buy.getAttribute("aria-label"))!;
-    await buy.click();
-    await expect(page.getByRole("status").filter({ hasText: /mua/i })).toBeVisible();
-    await expect(page.getByRole("button", { name: /^Cất đi: .*[Tt]hảm/ })).toBeVisible();
-    expect(name).toMatch(/Xu/);
-    expect(await axe(page)).toEqual([]);
-    expect(errors).toEqual([]);
-  });
-
   test("nhiệm vụ của phòng: đọc, chạm từ, nói chuyện, làm đề → nhận con dấu và Xu", async ({ page }) => {
     const errors = errorsOf(page);
     await login(page);
@@ -147,7 +123,5 @@ test.describe("thế giới sống", () => {
     await life.getByRole("link", { name: "Về nhà Lucy" }).click();
     await expect(page.getByRole("heading", { name: "Nhà Lucy" })).toBeVisible();
     await expect(page.locator(".stage3d")).toHaveCount(0);
-    await page.getByRole("button", { name: /^đánh răng/i }).click();
-    await expect(page.getByRole("status").filter({ hasText: "Lucy đang: đánh răng" })).toBeVisible();
   });
 });

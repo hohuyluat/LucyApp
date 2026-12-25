@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { ObjectId, type ClientSession } from "mongodb";
 import {
-  applyReview, buildStagePlan, chestReward, enrollNewWord, gradeStage, isPerWordQuestion, localDate, mulberry32, newSeed, onLessonCompleted, pickChestTier, pickLesson, scoreStage, starsFor,
+  applyReview, buildStagePlan, chestReward, enrollNewWord, gradeStage, isDue, isPerWordQuestion, localDate, mulberry32, newSeed, pickChestTier, pickLesson, scoreStage, starsFor,
   unlockedZoneIds, wordCorrectInStage, STAGES_PER_LESSON, type LessonCandidate, type Question, type SrsProgress,
 } from "@lucy/game-engine";
 import type { BankWord, Lesson, Word } from "@lucy/schemas";
@@ -9,10 +9,8 @@ import { withTransaction, type Database, type LessonSessionDoc, type UserDoc, ty
 import { getConfig } from "./config";
 import { env } from "./env";
 import { AppError } from "./errors";
-import { awardProgress, trackAward, type AwardResult } from "./progress";
-import { consumeItem } from "./inventory";
+import { awardProgress, completeStudyDay, trackAward, trackStudyDay, type AwardResult, type StudyDay } from "./progress";
 import { track } from "./analytics";
-import { credit } from "./wallet";
 import { getUser } from "./users";
 
 const SESSION_TTL_MS = 24 * 3600 * 1000;
@@ -31,7 +29,7 @@ export interface StartResult {
 
 const toBank = (w: Word): BankWord => ({ word_id: w.word_id, word: w.word, pos: w.pos, meaning_vi: w.meaning_vi, image: w.image });
 
-async function buildBank(database: Database, words: readonly Word[], session?: ClientSession): Promise<Map<string, BankWord>> {
+export async function buildBank(database: Database, words: readonly Word[], session?: ClientSession): Promise<Map<string, BankWord>> {
   const ids = new Set<string>();
   for (const w of words) for (const d of w.distractor_ids) ids.add(d);
   for (const w of words) ids.delete(w.word_id);
@@ -132,7 +130,7 @@ export interface StageResult extends AwardResult {
   lesson_completed: boolean;
   accuracy?: number;
   stars?: number;
-  streak?: { current: number; longest: number; shields_used: number; broke: boolean; milestones: { milestone: number; coins: number }[] };
+  streak?: StudyDay;
   lesson_id?: string;
   replayed?: boolean;
 }
@@ -174,13 +172,15 @@ export async function submitStage(
     for (const q of graded.perQuestion) if (isPerWordQuestion(q.type)) byWord.set(q.word_id, [...(byWord.get(q.word_id) ?? []), q.correct]);
     const progressDocs = await c.user_word_progress.find({ user_id: userId, word_id: { $in: [...byWord.keys()] } }, { session: s }).toArray();
     const existing = new Map(progressDocs.map((p) => [p.word_id, p]));
-    const ops = [...byWord.entries()].map(([wordId, flags]) => {
+    const ops = [...byWord.entries()].flatMap(([wordId, flags]) => {
       const ok = wordCorrectInStage(flags);
       const prev = existing.get(wordId);
+      // đúng khi chưa tới hạn (chơi lại bài trong ngày) thì giữ nguyên bậc: "đã thuộc" phải qua đủ các lần ôn giãn cách
+      if (prev && ok && !isDue(prev, today)) return [];
       const base: SrsProgress = prev ?? enrollNewWord(today);
       const next = prev ? applyReview(prev, ok, today) : ok ? base : { ...base, wrong_count: 1 };
-      const { _id: _ignored, user_id: _u, word_id: _w, ...rest } = next as WordProgressDoc;
-      return { updateOne: { filter: { user_id: userId, word_id: wordId }, update: { $set: { ...rest, next_review_at: next.next_review_date } }, upsert: true } };
+      const { _id: _ignored, user_id: _u, word_id: _w, enrolled_at: _e, ...rest } = next as WordProgressDoc;
+      return [{ updateOne: { filter: { user_id: userId, word_id: wordId }, update: { $set: { ...rest, next_review_at: next.next_review_date }, $setOnInsert: { enrolled_at: today } }, upsert: true } }];
     });
     if (ops.length) await c.user_word_progress.bulkWrite(ops, { session: s });
 
@@ -206,25 +206,11 @@ export async function submitStage(
       const totalQ = prior.total + score.total;
       const accuracy = totalQ ? (prior.correct + score.correct) / totalQ : 0;
       const stars = starsFor(accuracy, eco);
-      const milestones = Object.keys(eco.streak_milestones).map(Number);
-      const upd = onLessonCompleted(user.streak, today, milestones);
-      const reached: { milestone: number; coins: number }[] = [];
-      for (const m of upd.milestonesReached) {
-        const coins = eco.streak_milestones[String(m)] ?? 0;
-        if (coins > 0) await credit(database, s, { userId, amount: coins, type: "EARN_STREAK_MILESTONE", key: `STREAK:${userId}:${m}`, ref: { milestone: m }, now });
-        reached.push({ milestone: m, coins });
-      }
-      await c.users.updateOne({ _id: userId }, { $set: { streak: upd.state }, $inc: { "stats.lessons_completed": 1 } }, { session: s });
-      if (upd.shieldsUsed > 0) {
-        // US-6.9 #3: Khiên bị trừ tự động qua consumeItem (chỉ trừ số đang có trong kho)
-        const owned = (await c.user_inventory.findOne({ user_id: userId, sku: "SHIELD_STREAK" }, { session: s }))?.quantity ?? 0;
-        const n = Math.min(owned, upd.shieldsUsed);
-        if (n > 0) await consumeItem(database, s, { userId, sku: "SHIELD_STREAK", qty: n, key: `SHIELD:${userId}:${sess._id}`, ref: { session_id: String(sess._id) }, now });
-      }
+      await c.users.updateOne({ _id: userId }, { $inc: { "stats.lessons_completed": 1 } }, { session: s });
+      result.streak = await completeStudyDay(database, s, user, cfg, { today, refId: String(sess._id), now });
       result.lesson_completed = true;
       result.accuracy = accuracy;
       result.stars = stars;
-      result.streak = { current: upd.state.current, longest: upd.state.longest, shields_used: upd.shieldsUsed, broke: upd.brokeStreak, milestones: reached };
       sessionUpdate = { status: "STAGES_DONE", accuracy, stars, completed_at: now };
     }
 
@@ -246,8 +232,7 @@ export async function submitStage(
       await track(database, "stage_completed", user, { lesson_id: result.lesson_id, stage: result.stage_idx, correct: result.correct, total: result.total, coins_capped: result.coins_capped }, { now, session_id: sid });
       if (result.lesson_completed) {
         await track(database, "lesson_completed", user, { lesson_id: result.lesson_id, stars: result.stars, accuracy: Math.round((result.accuracy ?? 0) * 100) / 100 }, { now, session_id: sid });
-        if (result.streak?.broke) await track(database, "streak_broken", user, {}, { now });
-        if (result.streak?.shields_used) await track(database, "shield_used", user, { count: result.streak.shields_used }, { now });
+        await trackStudyDay(database, user, result.streak, now);
       }
       await trackAward(database, user, result, now);
     }

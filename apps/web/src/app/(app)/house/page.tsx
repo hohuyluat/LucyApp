@@ -1,13 +1,18 @@
 "use client";
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { t } from "@/i18n";
 import { api, ApiError, newKey } from "@/lib/api";
 import { useDoing } from "@/lib/use-doing";
+import { rise } from "@/lib/home-store";
 import { useLife } from "@/lib/use-life";
+import { useLucy } from "@/lib/use-lucy";
 import { markView3DFailed } from "@/lib/view3d";
-import { Acts, ClockChip, NeedBars, Things } from "@/components/life/Bits";
+import { ClockChip, Things } from "@/components/life/Bits";
+import { CommandPanel, WordCommands } from "@/components/life/Command";
+import { House2D } from "@/components/life/House2D";
 import { Talk } from "@/components/life/Talk";
 import { WordPop } from "@/components/life/WordPop";
 import { useSession } from "@/components/SessionProvider";
@@ -23,17 +28,20 @@ type Tab = (typeof TABS)[number];
 const TAB_ART: Record<Tab, string> = { live: "🏠", things: "🔎", talk: "💬", decor: "🎨" };
 
 export default function HousePage() {
-  const { me, refresh } = useSession(), stage = useStage(), life = useLife();
+  const { me } = useSession(), stage = useStage(), life = useLife(), router = useRouter();
   const [tab, setTab] = useState<Tab>("live"), [who, setWho] = useState<"npc" | "you" | null>(null);
-  const d = useDoing(life, "HOME", () => void refresh());
-  const go = (k: Tab) => { setTab(k); if (k === "talk" || k === "decor") d.clear(); };
+  const d = useDoing(life, "HOME"), go = (k: Tab) => { setTab(k); d.clear(); if (k === "talk") rise(); };
+  const lucy = useLucy(life, { quiet: tab === "talk", onTalk: () => go("talk") }), out = useCallback(() => router.push("/"), [router]);
+  // bản 2D không có cảnh đi ra cửa: làm xong việc "đi ra ngoài" thì sang thị trấn
+  const left = !stage && lucy.house.over && lucy.house.play?.did.act === "out";
+  useEffect(() => { if (left) out(); }, [left, out]);
   const onKey = (e: React.KeyboardEvent) => { const n = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!n) return; e.preventDefault(); const k = TABS[(TABS.indexOf(tab) + n + TABS.length) % TABS.length]!; go(k); document.getElementById(`tab-${k}`)?.focus(); };
   if (!life.on) return <main id="main" className="page p-6 text-center">{t("life.off")} <Link className="underline" href="/inventory">{t("nav.inventory")}</Link></main>;
   const s = life.state;
   return (
     <>
-      {stage && <SceneBoundary fallback={null} onFail={markView3DFailed}><HouseRoom items={me.equipped} decor={me.equipped.map((e) => e.sku)} word={tab === "talk" ? null : d.focus} onWord={(w) => { setTab("things"); d.pick(w); }} talking={tab === "talk"} onMeet={() => go("talk")} speaking={who} pose={d.pose} /></SceneBoundary>}
-      <main id="main" className={`page zone-page flex flex-col gap-3 ${stage ? "on-stage" : "max-w-4xl lg:p-8"}`}>
+      {stage && <SceneBoundary fallback={null} onFail={markView3DFailed}><HouseRoom house={lucy.house} items={me.equipped} decor={me.equipped.map((e) => e.sku)} feel={lucy.feel.id} sound={me.settings.sfx} line={lucy.bubble && tab !== "talk" ? lucy.line : null} hints={tab === "things"} onWord={(w) => { if (tab !== "live") setTab("things"); d.pick(w); }} talking={tab === "talk"} onMeet={() => go("talk")} speaking={who} onOut={out} /></SceneBoundary>}
+      <main id="main" className={`page zone-page house-page flex flex-col gap-3 ${stage ? "on-stage" : "max-w-4xl lg:p-8"}`}>
         <header className="flex items-center gap-3">
           <Link href="/" className="icon-btn" aria-label={t("zone.back")}><Icon name="right" size={22} className="rotate-180" /></Link>
           <h1 className="page-title flex-1 min-w-0"><Art emoji="🏠" size={40} />{t("world.house")}</h1><ClockChip />
@@ -41,11 +49,12 @@ export default function HousePage() {
         <div className="zone-tabs four" role="tablist" aria-label={t("life.house_tabs")} onKeyDown={onKey}>
           {TABS.map((k) => <button key={k} id={`tab-${k}`} role="tab" type="button" aria-selected={tab === k} aria-controls="house-tab" tabIndex={tab === k ? 0 : -1} onClick={() => go(k)}><Art emoji={TAB_ART[k]} size={26} />{t(`life.house_tab.${k}`)}</button>)}
         </div>
-        {d.pop && tab !== "talk" && <WordPop w={d.pop.w} title={d.pop.title} onClose={d.closePop} />}
+        {!stage && tab !== "talk" && <House2D lucy={lucy} items={me.equipped} />}
+        {d.pop && tab !== "talk" && <><WordPop w={d.pop.w} title={d.pop.title} onClose={d.closePop} /><WordCommands w={d.pop.w.word} onSay={(s) => { go("live"); lucy.tell(s); }} /></>}
         {d.note && <p role="alert" style={{ color: "var(--bad)" }}>{d.note}</p>}
         <section id="house-tab" role="tabpanel" aria-labelledby={`tab-${tab}`} tabIndex={0} className="flex flex-col gap-3">
           {!s ? <p role="status">{t("common.loading")}</p> : <>
-            {tab === "live" && <><NeedBars s={s} /><p className="text-sm muted">{t("life.live_hint")}</p><Acts life={life} place="HOME" busy={d.busy} onAct={(a) => void d.doAct(a)} /></>}
+            {tab === "live" && <CommandPanel life={life} lucy={lucy} />}
             {tab === "things" && <><p className="text-sm muted">{t("life.things_hint")}</p><Things life={life} place="HOME" on={d.focus} onPick={d.pick} /></>}
             {tab === "talk" && <Talk npc="MOM" place="HOME" onSpeaker={setWho} />}
             {tab === "decor" && <Decor />}

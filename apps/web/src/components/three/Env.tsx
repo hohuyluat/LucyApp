@@ -1,55 +1,8 @@
 "use client";
-import { useEffect, useLayoutEffect, useMemo, useRef, type RefObject } from "react";
+import { useEffect, useMemo, useRef, type RefObject } from "react";
 import { useFrame } from "@react-three/fiber";
-import { Color, Object3D, type Group, type InstancedMesh } from "three";
-import { Ball, Cone, Disc, GEO, Ink, mat, Tube } from "./parts";
-
-/** Đám mây phồng trôi chậm quanh cảnh. */
-export function Clouds({ n = 9, r = 46, y = 13, night = false }: { n?: number; r?: number; y?: number; night?: boolean }) {
-  const ref = useRef<Group>(null), c = night ? "#7480c4" : "#ffffff";
-  useFrame((_, dt) => { if (ref.current) ref.current.rotation.y += Math.min(dt, 0.1) * 0.008; });
-  return (
-    <group ref={ref}>
-      {Array.from({ length: n }, (_, i) => {
-        const a = (i / n) * Math.PI * 2, d = r + ((i * 7) % 12), s = 1.5 + ((i * 5) % 4) * 0.4;
-        return <group key={i} position={[Math.sin(a) * d, y + ((i * 11) % 9) - 3, Math.cos(a) * d]} rotation={[0, a, 0]} scale={s}>
-          <Ball c={c} glow={0.25} s={[3, 1.7, 1.9]} /><Ball c={c} glow={0.25} s={[2.1, 1.3, 1.6]} position={[1.6, -0.15, 0]} /><Ball c={c} glow={0.25} s={[2, 1.2, 1.5]} position={[-1.6, -0.2, 0]} />
-        </group>;
-      })}
-    </group>
-  );
-}
-
-/** Đảo nhỏ lơ lửng ở xa: làm rõ rằng thị trấn cũng nằm trên một hòn đảo giữa trời. */
-export function SkyIslands({ night = false }: { night?: boolean }) {
-  const ref = useRef<Group>(null);
-  useFrame((st) => ref.current?.children.forEach((g, i) => { g.position.y = 2 + (i % 3) * 3 + Math.sin(st.clock.elapsedTime * 0.5 + i * 1.7) * 0.7; }));
-  return (
-    <group ref={ref}>
-      {[0.5, 1.35, 2.5, 3.7, 4.7, 5.7].map((a, i) => (
-        <group key={a} position={[Math.sin(a) * 60, 3, -Math.cos(a) * 60]} scale={1 + (i % 3) * 0.35}>
-          <Ink w={0.12}>
-            <Tube c={night ? "#4d8f6d" : "#86d179"} s={[9, 1, 9]} /><Cone c="#a07a58" s={[8.4, 6, 8.4]} rotation={[Math.PI, 0, 0]} position={[0, -3.4, 0]} />
-            <Tube c="#8a5a34" s={[0.6, 2, 0.6]} position={[1.6, 1.4, 0]} /><Ball c={i % 2 ? "#ff9fc0" : "#4fae63"} s={[3.4, 3.2, 3.4]} position={[1.6, 3.5, 0]} />
-            <Ball c={i % 2 ? "#ffc2d6" : "#66c477"} s={[2.2, 2, 2.2]} position={[-1.8, 1.2, 0.8]} />
-          </Ink>
-        </group>
-      ))}
-    </group>
-  );
-}
-
-/** Rải nhiều vật giống nhau bằng InstancedMesh (một lệnh vẽ). */
-export function Scatter({ geo, color, items, glow = 0 }: { geo: keyof typeof GEO; color: string; items: { p: [number, number, number]; s: [number, number, number] }[]; glow?: number }) {
-  const ref = useRef<InstancedMesh>(null);
-  useLayoutEffect(() => {
-    const o = new Object3D(), m = ref.current;
-    if (!m) return;
-    items.forEach((it, i) => { o.position.set(...it.p); o.scale.set(...it.s); o.updateMatrix(); m.setMatrixAt(i, o.matrix); });
-    m.instanceMatrix.needsUpdate = true; m.computeBoundingSphere();
-  }, [items]);
-  return <instancedMesh key={items.length} ref={ref} args={[GEO[geo], mat(color, glow), items.length]} />;
-}
+import { Color, Object3D, type InstancedMesh } from "three";
+import { GEO, mat } from "./parts";
 
 /** Hạt sáng lơ lửng quanh gốc cảnh (đom đóm ban đêm, bụi nắng ban ngày). */
 export function Motes({ n = 40, r = 14, color = "#fff6c8" }: { n?: number; r?: number; color?: string }) {
@@ -96,6 +49,3 @@ export function Party({ fire, n = 48, power = 7 }: { fire: RefObject<number>; n?
   });
   return <instancedMesh ref={ref} args={[GEO.BOX, mat("#ffffff", 0.01), n]} frustumCulled={false} visible={false} />;
 }
-
-/** Đảo tròn có vách đất bên dưới, dùng làm sân khấu. */
-export const Island = ({ r, top = "#7ccb70", y = 0 }: { r: number; top?: string; y?: number }) => <group position={[0, y, 0]}><Disc c={top} s={r * 2} position={[0, -0.02, 0]} /><Tube c="#5fae5a" s={[r * 2, 0.8, r * 2]} position={[0, -0.45, 0]} /><Cone c="#a07a58" s={[r * 1.92, r * 0.9, r * 1.92]} rotation={[Math.PI, 0, 0]} position={[0, -0.8 - r * 0.45, 0]} /></group>;

@@ -7,6 +7,7 @@ import { useSession } from "@/components/SessionProvider";
 import { GameButton } from "@/components/ui/GameButton";
 import { Modal } from "@/components/ui/Modal";
 import { Art } from "@/components/ui/Art";
+import { Note } from "@/components/ui/Note";
 import { Backdrop, useStage } from "@/components/three/Backdrop";
 import { TRY_ON } from "@/lib/wearables";
 
@@ -46,28 +47,28 @@ export default function ShopPage() {
       <div className="flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label={t("shop.filter")}>
         {SLOTS.map((s) => <button key={s} role="tab" aria-selected={slot === s} className={`btn3d sm shrink-0 ${slot === s ? "purple" : "alt"}`} onClick={() => setSlot(s)}>{t(`slot.${s}`)}</button>)}
       </div>
-      {msg && <p role="status" style={{ color: "var(--brand)" }}>{msg}</p>}
-      {err && <p role="alert" style={{ color: "var(--bad)" }}>{err}</p>}
-      <p className="text-xs muted">{t("shop.virtual_note")} <a href="/virtual-items">{t("legal.virtual")}</a></p>
+      {msg && <Note>{msg}</Note>}
+      {err && <Note bad>{err}</Note>}
+      <p className="text-xs muted self-start rounded-[var(--r-sm)] bg-[var(--card)] px-3 py-1.5">{t("shop.virtual_note")} <a href="/virtual-items">{t("legal.virtual")}</a></p>
       <div className={`grid grid-cols-2 sm:grid-cols-3 gap-4 ${stage ? "" : "xl:grid-cols-4"}`}>
-        {items.map((it) => (
-          <div key={it.sku} className="card flex flex-col items-center gap-1 text-center">
-            <div className="stage-art w-full !p-2"><Art emoji={it.emoji} size={80} /></div>
-            <div className="font-bold text-sm">{it.name_vi}</div>
-            <div className={`text-xs rarity-${it.rarity}`}>{t(`rarity.${it.rarity}`)} · {t(`slot.${it.slot}`)}</div>
-            <div className="font-extrabold flex items-center gap-1"><Art emoji="🪙" size={20} />{it.price_coins}</div>
+        {items.map((it) => { const worn = me.equipped.some((e) => e.sku === it.sku), has = it.status === "OWNED" || it.status === "MAXED"; return (
+          <div key={it.sku} style={{ "--rc": `var(--rarity-${it.rarity.toLowerCase()})` } as React.CSSProperties} className={`card flex flex-col items-center gap-1.5 text-center !p-3 ${worn ? "!border-[var(--pink)]" : has ? "!border-[var(--mint)]" : ""}`}>
+            <div className="stage-art w-full !p-3 !rounded-[var(--r-md)] border-2 border-dashed border-[color-mix(in_srgb,var(--rc)_32%,var(--card))] !bg-[color-mix(in_srgb,var(--rc)_10%,var(--card-2))]"><Art emoji={it.emoji} size={80} />{worn && <span className="absolute -top-2 -right-1 rotate-6 rounded-full bg-[var(--pink)] px-2.5 py-1 text-xs font-extrabold text-[var(--pink-ink)] shadow-[0_2px_0_var(--pink-dark)]">{t("inventory.on")}</span>}</div>
+            <div className="font-extrabold leading-snug">{it.name_vi}</div>
+            <div className={`rarity-${it.rarity} rounded-[var(--r-sm)] border-2 border-[color-mix(in_srgb,var(--rc)_38%,var(--card))] bg-[color-mix(in_srgb,var(--rc)_5%,var(--card))] px-2.5 py-0.5 text-xs font-extrabold`}>{t(`rarity.${it.rarity}`)} · {t(`slot.${it.slot}`)}</div>
+            <div className="mt-auto pt-1 text-lg font-black text-[var(--warn)] flex items-center gap-1"><Art emoji="🪙" size={24} />{it.price_coins}</div>
             {stage && TRY_ON.has(it.sku) && <GameButton block size="sm" variant="purple" aria-label={t("shop.try_aria", { action: t(trying?.sku === it.sku ? "shop.try_off" : "shop.try"), name: it.name_vi })} onClick={() => { setTrying(trying?.sku === it.sku ? null : it); if (window.innerWidth < 1024) window.scrollTo({ top: 0, behavior: "smooth" }); /* điện thoại: cuộn lên để thấy Lucy */ }}>{trying?.sku === it.sku ? t("shop.try_off") : t("shop.try")}</GameButton>}
             {it.status === "BUYABLE" && <GameButton block size="sm" onClick={() => setConfirm(it)} aria-label={t("shop.buy_aria", { name: it.name_vi, price: it.price_coins })}>{t("shop.buy")}</GameButton>}
             {it.status === "NEED_COINS" && <GameButton block size="sm" variant="alt" disabled>{t("shop.need", { n: it.missing_coins })}</GameButton>}
             {it.status === "LOCKED_BY_LEVEL" && <GameButton block size="sm" variant="alt" disabled><Art emoji="🔒" size={18} />{t("shop.need_level", { lv: it.min_level })}</GameButton>}
-            {(it.status === "OWNED" || it.status === "MAXED") && <GameButton block size="sm" variant="alt" disabled>{it.status === "MAXED" ? t("shop.maxed") : t("shop.owned")}</GameButton>}
+            {has && <GameButton block size="sm" variant="alt" disabled className="!bg-[color-mix(in_srgb,var(--mint)_26%,var(--card))] !text-[var(--brand-dark)]"><span aria-hidden>✓</span>{it.status === "MAXED" ? t("shop.maxed") : t("shop.owned")}</GameButton>}
           </div>
-        ))}
+        ); })}
       </div>
       {confirm && (
         <Modal title={t("shop.confirm")} onClose={() => setConfirm(null)}>
-          <h2 className="text-lg font-extrabold mb-1">{confirm.emoji} {confirm.name_vi}</h2>
-          <p className="mb-3">{t("shop.confirm_body", { price: confirm.price_coins, after: data.coins - confirm.price_coins })}</p>
+          <h2 className="text-xl font-black mb-2">{confirm.emoji} {confirm.name_vi}</h2>
+          <p className="card inset mb-4">{t("shop.confirm_body", { price: confirm.price_coins, after: data.coins - confirm.price_coins })}</p>
           <GameButton block loading={busy} onClick={() => buy(confirm)}>{t("shop.confirm_yes")}</GameButton>
         </Modal>
       )}

@@ -8,7 +8,8 @@ Bốn văn bản nằm ở `apps/web/src/content/legal.ts` và được hiển t
 2. Chủ sản phẩm đọc và duyệt từng văn bản; **gỡ cờ `draft`** sau khi duyệt.
 3. Đặt `NEXT_PUBLIC_CONTACT_EMAIL` thật (mặc định là địa chỉ giả `support@lucy.example`).
 4. Điều khoản vật phẩm ảo phải khớp thực tế: **Xu chỉ kiếm bằng cách chơi, không quy đổi ra tiền**; khi bật thanh toán sau này phải bổ sung Chính sách hoàn tiền và rà lại.
-5. Trang Nguồn dữ liệu phải khớp giấy phép thật của từng mẩu nội dung (`pnpm --filter web content licenses`) — chỉ đúng khi kho nội dung thật đã được dựng (hiện chỉ có dữ liệu `DEV-FIXTURE`).
+5. Trang Nguồn dữ liệu phải khớp giấy phép thật của từng mẩu nội dung (`pnpm --filter web content licenses`) — kho hiện dựng từ Tatoeba, Wiktionary và các bộ dữ liệu luyện đề; còn 2 bài `DEV-FIXTURE` phải gỡ trước khi lên production.
+6. Hình và phim trong cảnh 3D khai ở `lib/scene-credits.ts`: ảnh chất liệu Poly Haven (CC0), Blue Marble của NASA, clip của VOA và NASA (phạm vi công cộng). Riêng *Big Buck Bunny* là **CC BY 3.0, bắt buộc ghi công**: phải giữ dòng ghi công cạnh ti vi và ở `/sources`.
 
 ## Đã bảo đảm bằng kỹ thuật (để luật sư dễ rà)
 - Xuất dữ liệu cá nhân (JSON, không chứa hash mật khẩu) và xóa tài khoản (cần mật khẩu; ẩn danh hóa, giữ sổ cái để đối soát) — có test + E2E.

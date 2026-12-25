@@ -1,6 +1,9 @@
 import type { Database } from "./db";
 import { addDays, daysBetween } from "@lucy/game-engine";
 
+/** Sự kiện chứng tỏ người chơi có học hôm đó. */
+const ACTIVE_EVENTS = ["lesson_started", "stage_completed", "review_finished", "exam_finished", "life_finished", "arcade_finished"];
+
 export interface KpiRange { from: string; to: string }
 export interface Ratio { value: number | null; n: number; low_sample: boolean }
 const ratio = (num: number, den: number): Ratio => ({ value: den ? num / den : null, n: den, low_sample: den < 30 });
@@ -10,7 +13,10 @@ export interface Kpis {
   range: KpiRange;
   completion_rate: Ratio;
   lessons_per_active_user_day: Ratio;
+  /** quay lại học bằng bất kỳ cách nào: bài, ôn tập, nói chuyện/đề phòng, game */
   retention: { d1: Ratio; d7: Ratio; d30: Ratio };
+  /** chỉ tính người quay lại mở bài học */
+  retention_lesson: { d1: Ratio; d7: Ratio; d30: Ratio };
   funnel: { lesson_started: number; stage1: number; stage2: number; stage3: number; lesson_completed: number };
   level_distribution: { total: number; lv5: Ratio; lv10: Ratio; max: Ratio };
   economy: { coins_earned: number; coins_spent: number; buyers_7d: Ratio; cap_hit_rate: Ratio; median_days_to_first_purchase: number | null };
@@ -23,7 +29,7 @@ export interface Kpis {
 /**
  * US-9.2 — định nghĩa đúng PRD §4.1. Ngày = ngày lịch LOCAL của user (đã lưu `local_date` trên sự kiện).
  *  - Hoàn thành bài = lesson_completed ÷ lesson_started (cùng ngày lịch local)
- *  - Retention Dn: cohort theo signup_completed; "quay lại" = có lesson_started đúng ngày +n
+ *  - Retention Dn: cohort theo signup_completed; "quay lại" = có hoạt động học (ACTIVE_EVENTS) đúng ngày +n; retention_lesson chỉ tính lesson_started
  *  - Bài/người hoạt động/ngày = lesson_completed ÷ (user, ngày) có lesson_started
  */
 export async function computeKpis(db: Database, range: KpiRange, opts: { cohortFrom?: string; cohortTo?: string; maxLevel: number } = { maxLevel: 30 }): Promise<Kpis> {
@@ -48,13 +54,14 @@ export async function computeKpis(db: Database, range: KpiRange, opts: { cohortF
   // retention theo cohort đăng ký
   const cohortFrom = opts.cohortFrom ?? range.from, cohortTo = opts.cohortTo ?? range.to;
   const signups = await ev.find({ name: "signup_completed", local_date: { $gte: cohortFrom, $lte: cohortTo } }, { projection: { user_id: 1, local_date: 1 } }).toArray();
-  const plays = await ev.find({ name: "lesson_started", user_id: { $in: signups.map((s) => s.user_id) } }, { projection: { user_id: 1, local_date: 1 } }).toArray();
-  const playSet = new Set(plays.map((p) => `${p.user_id}|${p.local_date}`));
+  const plays = await ev.find({ name: { $in: ACTIVE_EVENTS }, user_id: { $in: signups.map((s) => s.user_id) } }, { projection: { name: 1, user_id: 1, local_date: 1 } }).toArray();
+  const daysOf = (ps: typeof plays) => new Set(ps.map((p) => `${p.user_id}|${p.local_date}`));
+  const activeDays = daysOf(plays), lessonDays = daysOf(plays.filter((p) => p.name === "lesson_started"));
   const today = range.to;
-  const ret = (n: number): Ratio => {
+  const ret = (n: number, seen: Set<string>): Ratio => {
     // chỉ tính user đã đủ n ngày tính tới `to` (tránh thiên lệch)
     const elig = signups.filter((s) => daysBetween(s.local_date as string, today) >= n);
-    return ratio(elig.filter((s) => playSet.has(`${s.user_id}|${addDays(s.local_date as string, n)}`)).length, elig.length);
+    return ratio(elig.filter((s) => seen.has(`${s.user_id}|${addDays(s.local_date as string, n)}`)).length, elig.length);
   };
 
   // level
@@ -89,7 +96,8 @@ export async function computeKpis(db: Database, range: KpiRange, opts: { cohortF
     range,
     completion_rate: ratio(completedN, startedN),
     lessons_per_active_user_day: ratio(completedN, started.length),
-    retention: { d1: ret(1), d7: ret(7), d30: ret(30) },
+    retention: { d1: ret(1, activeDays), d7: ret(7, activeDays), d30: ret(30, activeDays) },
+    retention_lesson: { d1: ret(1, lessonDays), d7: ret(7, lessonDays), d30: ret(30, lessonDays) },
     funnel: { lesson_started: startedN, stage1: st(0), stage2: st(1), stage3: st(2), lesson_completed: completedN },
     level_distribution: { total: users.length, lv5: lvl((l) => l >= 5), lv10: lvl((l) => l >= 10), max: lvl((l) => l >= opts.maxLevel) },
     economy: { coins_earned: earned, coins_spent: spent, buyers_7d: ratio(buyers7, cohortUsers.length), cap_hit_rate: ratio(capHits.length, started.length), median_days_to_first_purchase: median(daysToFirst) },
@@ -116,7 +124,7 @@ export function kpiToCsv(k: Kpis): string {
   const rows: (string | number)[][] = [
     ["metric", "value", "n"],
     ["completion_rate", r(k.completion_rate), k.completion_rate.n], ["retention_d1", r(k.retention.d1), k.retention.d1.n], ["retention_d7", r(k.retention.d7), k.retention.d7.n],
-    ["retention_d30", r(k.retention.d30), k.retention.d30.n], ["lessons_per_active_user_day", k.lessons_per_active_user_day.value?.toFixed(2) ?? "", k.lessons_per_active_user_day.n],
+    ["retention_d30", r(k.retention.d30), k.retention.d30.n], ["retention_lesson_d1", r(k.retention_lesson.d1), k.retention_lesson.d1.n], ["retention_lesson_d7", r(k.retention_lesson.d7), k.retention_lesson.d7.n], ["lessons_per_active_user_day", k.lessons_per_active_user_day.value?.toFixed(2) ?? "", k.lessons_per_active_user_day.n],
     ["coins_earned", k.economy.coins_earned, ""], ["coins_spent", k.economy.coins_spent, ""], ["buyers_7d", r(k.economy.buyers_7d), k.economy.buyers_7d.n],
     ["cap_hit_rate", r(k.economy.cap_hit_rate), k.economy.cap_hit_rate.n], ["level_5+", r(k.level_distribution.lv5), k.level_distribution.total], ["level_10+", r(k.level_distribution.lv10), k.level_distribution.total],
     ["level_max", r(k.level_distribution.max), k.level_distribution.total], ["video_fallback_rate", r(k.video_fallback_rate), k.video_fallback_rate.n],

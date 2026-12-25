@@ -4,6 +4,7 @@ export interface Kpis {
   range: { from: string; to: string };
   completion_rate: Ratio; lessons_per_active_user_day: Ratio;
   retention: { d1: Ratio; d7: Ratio; d30: Ratio };
+  retention_lesson: { d1: Ratio; d7: Ratio; d30: Ratio };
   funnel: { lesson_started: number; stage1: number; stage2: number; stage3: number; lesson_completed: number };
   level_distribution: { total: number; lv5: Ratio; lv10: Ratio; max: Ratio };
   economy: { coins_earned: number; coins_spent: number; buyers_7d: Ratio; cap_hit_rate: Ratio; median_days_to_first_purchase: number | null };

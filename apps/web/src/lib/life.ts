@@ -22,5 +22,9 @@ export interface LifeState {
 }
 export interface TalkStart { run_id: string; kind: "TALK"; npc: string; turns: TalkTurn[] }
 export interface QuizStart { run_id: string; kind: "QUIZ"; questions: QuizQuestion[] }
-export interface LifeResult extends Award { kind: "TALK" | "QUIZ"; correct: number; total: number; rewarded: boolean; bonus_xp: number; results: { qid: string; correct: boolean; answer: string }[]; state: LifeState; replayed?: boolean }
+/** Thử thách: ra đúng lệnh tiếng Anh cho từng việc. `id`/`x` là việc cần làm; câu đúng tra ở game-engine. */
+export interface OrdersStart { run_id: string; kind: "ORDERS"; orders: { qid: string; id: string; x: string | null }[] }
+/** Tình huống ngoài phố: nội dung tra ở game-engine theo `scene`; câu trả lời của bước thứ i có qid là i + 1. */
+export interface StreetStart { run_id: string; kind: "STREET"; scene: string }
+export interface LifeResult extends Award { kind: "TALK" | "QUIZ" | "ORDERS" | "STREET"; correct: number; total: number; rewarded: boolean; bonus_xp: number; results: { qid: string; correct: boolean; answer: string }[]; state: LifeState; replayed?: boolean }
 export interface ClaimResult { coins: number; gift: { sku: string; granted: number } | null; state: LifeState }

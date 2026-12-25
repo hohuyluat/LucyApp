@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import type { ArcadeGame } from "@lucy/game-engine";
 import { ARCADE_PACKS } from "@lucy/schemas";
@@ -9,6 +10,7 @@ import { GAME_INFO, GAME_ORDER } from "@/components/arcade/games";
 import { ArcadeSession } from "@/components/arcade/ArcadeSession";
 import { Backdrop, useStage } from "@/components/three/Backdrop";
 import { Art } from "@/components/ui/Art";
+import { Note } from "@/components/ui/Note";
 import { GameButton } from "@/components/ui/GameButton";
 
 type Pack = (typeof ARCADE_PACKS)[number];
@@ -68,11 +70,11 @@ export default function ArcadePage() {
       <h1 className="page-title"><Art emoji="🕹️" size={40} />{t("arcade.title")}</h1>
       <p className="muted">{t("arcade.intro")}</p>
       {info && <p className="pill self-start text-sm"><Art emoji="🎁" size={20} />{t("arcade.rewarded_left", { n: info.rewarded_left, total: info.rewarded_per_day })}</p>}
-      {err && <p role="alert" style={{ color: "var(--bad)" }}>{err}</p>}
+      {err && <Note bad>{err}</Note>}
       {info && (
         <section className="card flex flex-col gap-4" aria-label={t("arcade.pack_label")}>
           <div className="flex flex-col gap-2">
-            <h2 className="text-sm font-extrabold uppercase tracking-wide muted">{t("arcade.pack_label")}</h2>
+            <h2 className="sect">{t("arcade.pack_label")}</h2>
             <div className="flex flex-wrap gap-2" role="group" aria-label={t("arcade.pack_label")}>
               {(["MIX", "EASY", "MEDIUM", "HARD"] as const).map((p) => {
                 const count = info.packs[p] ?? 0;
@@ -85,17 +87,17 @@ export default function ArcadePage() {
                     aria-pressed={active}
                     disabled={disabled}
                     onClick={() => setDifficulty(p)}
-                    className={`arcade-chip ${active ? "on" : ""}`}
+                    className={`btn3d sm ${active ? "purple" : "alt"}`}
                   >
                     <span>{t(PACK_LABELS[p])}</span>
-                    <span className="text-xs opacity-75">({t("arcade.words_n", { n: count })})</span>
+                    <span className="text-xs font-bold">({t("arcade.words_n", { n: count })})</span>
                   </button>
                 );
               })}
             </div>
           </div>
           <div className="flex flex-col gap-2">
-            <h2 className="text-sm font-extrabold uppercase tracking-wide muted">{t("arcade.topic_label")}</h2>
+            <h2 className="sect">{t("arcade.topic_label")}</h2>
             <div className="flex flex-wrap gap-2" role="group" aria-label={t("arcade.topic_label")}>
               {info.topics.map((tp) => {
                 const disabled = tp.words < MIN_WORDS;
@@ -107,23 +109,24 @@ export default function ArcadePage() {
                     aria-pressed={active}
                     disabled={disabled}
                     onClick={() => setZone(tp.id)}
-                    className={`arcade-chip ${active ? "on" : ""}`}
+                    className={`btn3d sm ${active ? "purple" : "alt"}`}
                   >
                     <span>{tp.name_vi}</span>
-                    <span className="text-xs opacity-75">({tp.words})</span>
+                    <span className="text-xs font-bold">({tp.words})</span>
                   </button>
                 );
               })}
             </div>
           </div>
-          <p className="text-xs muted">{t("arcade.mode_hint")}</p>
+          <p className="card inset !p-3 text-sm muted">{t("arcade.mode_hint")}</p>
         </section>
       )}
+      <Link href="/folk" className="cmd-dare"><Art emoji="🪨" size={34} /><span><b>{t("folk.title")}</b><span className="vi">{t("folk.card")}</span></span></Link>
       <div className="grid gap-5 md:grid-cols-2">
         {GAMES.map((g) => (
           <section key={g.id} className="card arcade-card flex flex-col gap-3 text-center items-center" aria-labelledby={`g-${g.id}`}>
             <img src={g.shot} alt="" className="arcade-shot" width={640} height={400} loading="lazy" />
-            <h2 id={`g-${g.id}`} className="text-2xl font-black">{t(g.name)}</h2>
+            <h2 id={`g-${g.id}`} className="text-2xl font-black text-[var(--primary-dark)]">{t(g.name)}</h2>
             <p className="muted text-sm flex-1">{t(g.desc)}</p>
             {info && <span className="pill text-sm"><Art emoji="🏆" size={18} />{t("arcade.best", { n: info.best[g.id] })}</span>}
             <GameButton variant="warn" size="lg" block onClick={() => setPlaying({ game: g.id, n: 0, difficulty, zone })}>{t(g.play)}</GameButton>

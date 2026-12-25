@@ -10,7 +10,7 @@ const csp = [
   `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https:",
-  "media-src 'self' https:",
+  "media-src 'self' blob: https:",
   // clip YouTube (chỉ nocookie) nhúng trong iframe; không cho script/nguồn khác của YouTube
   "frame-src https://www.youtube-nocookie.com",
   `connect-src 'self'${dev ? " ws:" : ""}`,
@@ -43,7 +43,7 @@ const nextConfig = {
         { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
         { key: "X-Content-Type-Options", value: "nosniff" },
         { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-        { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        { key: "Permissions-Policy", value: "camera=(), microphone=(self), geolocation=()" },
       ],
     }];
   },

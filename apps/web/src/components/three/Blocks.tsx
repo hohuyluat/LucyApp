@@ -1,15 +1,14 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
-import { BufferGeometry, Color, ExtrudeGeometry, Float32BufferAttribute, Group, Mesh, MeshBasicMaterial, MeshToonMaterial, Shape, type PerspectiveCamera } from "three";
-import { INK } from "./parts";
+import { BackSide, BufferGeometry, Color, ExtrudeGeometry, Float32BufferAttribute, Group, Mesh, MeshBasicMaterial, MeshLambertMaterial, Shape, type PerspectiveCamera } from "three";
 
 /** Khoảng cách từ camera tới mặt trước của khối (mét) và độ dày khối (pixel). */
 const DIST = 5, DEPTH = 13, BEVEL = 5;
-const TINT = ["#1c6fb8", "#6b45d6", "#a85a08", "#b0306a"];
-const PANEL = "#33297e", GOOD = "#0f7f54", BAD = "#c81e42", OFF = "#525a78", ON = "#8a5200";
+const TINT = ["#d3ecff", "#e7dcff", "#ffeabd", "#ffdbe6"];
+const PANEL = "#fffaf0", GOOD = "#b4f0d1", BAD = "#ffc2cd", OFF = "#f3e6d6", ON = "#ffd36b";
 
-/** Màu khối theo trạng thái nút HTML. Chữ trắng trên mọi màu này đều đạt tương phản ≥ 4,5:1. */
+/** Màu khối theo trạng thái nút HTML. Mặt kem và kẹo sáng: chữ tím than (--ink) trên mọi màu này đều đạt tương phản ≥ 4,5:1. */
 export function blockColor(kind: string, cls: { contains: (c: string) => boolean }): string {
   if (cls.contains("good")) return GOOD;
   if (cls.contains("bad")) return BAD;
@@ -25,7 +24,7 @@ function slab(w: number, h: number) {
   return new ExtrudeGeometry(s, { depth: DEPTH, bevelEnabled: true, bevelThickness: BEVEL, bevelSize: BEVEL, bevelSegments: 2, curveSegments: 6 }).translate(0, 0, -DEPTH - BEVEL);
 }
 
-interface Block { mesh: Mesh; ink: Mesh; face: MeshBasicMaterial; side: MeshToonMaterial; w: number; h: number; born: number }
+interface Block { mesh: Mesh; ink: Mesh; face: MeshBasicMaterial; side: MeshLambertMaterial; w: number; h: number; born: number }
 
 /**
  * Dựng khối 3D thật phía sau mọi phần tử `[data-b3]` trong `#main`: vị trí, kích thước, màu lấy từ chính nút HTML mỗi khung hình.
@@ -57,7 +56,7 @@ export function Blocks() {
       const off = r.bottom < box.top - 40 || r.top > box.bottom + 40 || r.width < 16 || r.height < 16;
       if (off) { if (b) b.mesh.visible = false; return; }
       if (!b) {
-        const face = new MeshBasicMaterial({ fog: false }), side = new MeshToonMaterial({ fog: false });
+        const face = new MeshBasicMaterial({ fog: false, toneMapped: false }), side = new MeshLambertMaterial({ fog: false, toneMapped: false });
         const mesh = new Mesh(undefined, [face, side]), ink = new Mesh(undefined, INK);
         mesh.renderOrder = ink.renderOrder = 91; mesh.add(ink); g.add(mesh);
         b = { mesh, ink, face, side, w: 0, h: 0, born: st.clock.elapsedTime };
@@ -72,6 +71,7 @@ export function Blocks() {
         b.ink.scale.set(1 + 7 / w, 1 + 7 / h, 1); b.ink.position.z = -3;
       }
       b.face.color.lerp(tmp.set(blockColor(el.dataset.b3 ?? "", el.classList)), Math.min(1, dt * 14));
+      b.ink.material = inkOf(el.classList);
       b.side.color.copy(b.face.color).multiplyScalar(0.72);
       const nx = ((r.left + r.width / 2 - box.left) / box.width) * 2 - 1, ny = 1 - ((r.top + r.height / 2 - box.top) / box.height) * 2;
       const age = st.clock.elapsedTime - b.born, grow = Math.min(1, age / 0.28), spring = 1 + Math.sin(grow * Math.PI) * 0.06;
@@ -82,5 +82,9 @@ export function Blocks() {
   });
   return null;
 }
+/** Viền quanh khối: nâu ấm khi chưa chọn; đúng, sai, đang chọn đổi cả viền để không chỉ phân biệt bằng màu mặt khối. */
+const edge = (color: string) => new MeshBasicMaterial({ color, side: BackSide, toneMapped: false });
+const INK = edge("#a9835f"), INK_GOOD = edge("#117a55"), INK_BAD = edge("#c02447"), INK_ON = edge("#7a4fe0");
+const inkOf = (c: DOMTokenList) => (c.contains("good") ? INK_GOOD : c.contains("bad") ? INK_BAD : c.contains("sel") || c.contains("on") ? INK_ON : INK);
 const tmp = new Color();
 function drop(b: Block) { b.mesh.removeFromParent(); b.mesh.geometry.dispose(); b.face.dispose(); b.side.dispose(); }

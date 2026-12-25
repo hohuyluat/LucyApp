@@ -1,19 +1,30 @@
 "use client";
 import { useEffect, useMemo, useRef } from "react";
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { PerspectiveCamera, Vector3, type Group } from "three";
+import { useFrame, useThree } from "@react-three/fiber";
+import { PerspectiveCamera, TorusGeometry, Vector3, type Group } from "three";
 import type { WornItem } from "@/components/ui/Mascot";
 import { stage } from "@/lib/stage3d";
 import { Blocks } from "./Blocks";
 import { Building } from "./Buildings";
-import { Clouds, Motes, Party, Scatter } from "./Env";
-import { skyAt } from "./layout";
-import { Owl, Pet, type OwlMotion } from "./Owl";
-import { Ball, Blob, Box, ContextGuard, Ink, Lights, PerfGuard, startDpr, Tube } from "./parts";
+import { Motes, Party } from "./Env";
+import type { Kind } from "./look";
+import { Boulders, Bushes, Flowers, Mountains, Trees, Tufts, type TreeAt, type V3 } from "./Nature";
+import { Ball, Blob, Box, GEO, mat, Tube, View } from "./parts";
+import { hero3d } from "./people";
+import { Person, type Motion } from "./Person";
+import { Solid, turned, type Part } from "./Solid";
+import { DaySky, useDay } from "./Weather";
+import { Pet } from "./Wear";
 
 /** Khoảng cách giữa hai cổng; mỗi câu hỏi là một cổng. Cảnh hai bên lặp lại sau mỗi `LOOP` mét. */
 const GAP = 11, GATE_AHEAD = 5.2, LOOP = GAP * 6;
-const ZONE_GROUND: Record<string, string> = { AIRPORT: "#a9c7b8", LOGISTICS: "#c9d18a", HOTEL: "#a8d99a", HEALTH: "#9edcc0" };
+/** Mặt đường của từng vùng: sân bay, kho vận trải nhựa; nơi khác lát đá. */
+const PATH: Record<string, [string, Kind]> = { AIRPORT: ["#b9c4e8", "asphalt"], LOGISTICS: ["#f0c9a0", "asphalt"], OFFICE: ["#ffe0c2", "slab"], HEALTH: ["#d2f2ea", "slab"], INTERVIEW: ["#ead9ff", "slab"] };
+const BANNER = ["#3fa9f5", "#9b6cf0", "#ffab2e", "#ff6f9f"];
+/** Trụ đá và xà gỗ của một cổng. */
+const PORTAL = (): Part[] => [...[-1, 1].flatMap((d): Part[] => [{ c: "#fff0de", m: "blocks", s: [0.72, 3.5, 0.72], p: [d * 2.3, 1.75, 0] }, { c: "#ffd3c2", m: "slab", s: [0.92, 0.24, 0.92], p: [d * 2.3, 0.12, 0] }, { c: "#ffd3c2", m: "slab", s: [0.92, 0.16, 0.92], p: [d * 2.3, 3.56, 0] }, { g: turned("finial", [[0.2, 0], [0.16, 0.08], [0.1, 0.14], [0.24, 0.3], [0.28, 0.46], [0.2, 0.64], [0, 0.72]]), c: "#ffd3c2", m: "slab", s: 1, p: [d * 2.3, 3.64, 0] }]), { c: "#ff8fa8", m: "paint", s: [4, 0.36, 0.34], p: [0, 3.2, 0] }, { c: "#ff8fa8", m: "paint", s: [4, 0.14, 0.22], p: [0, 2.9, 0] }];
+/** Một cánh cổng: ván đứng, đai sắt, đinh tán, vòng kéo. `d` = 1 cánh trái, -1 cánh phải. */
+const LEAF = (d: 1 | -1) => (): Part[] => [...[0, 1, 2, 3, 4].map((i): Part => ({ c: i % 2 ? "#ff9f7a" : "#ffb38f", m: "wood", s: [0.375, 2.7, 0.13], p: [d * (0.2 + i * 0.385), 1.4, 0] })), ...[0.6, 2.2].flatMap((y): Part[] => [{ c: "#2f3338", m: "metal", s: [1.8, 0.16, 0.17], p: [d * 0.93, y, 0] }, ...[0.25, 0.7, 1.15, 1.6].map((x): Part => ({ g: "BALL", c: "#4a4f55", m: "metal", s: 0.09, p: [d * x, y, 0.09] }))]), { g: new TorusGeometry(0.13, 0.026, 8, 24), c: "#d9a63a", m: "metal", s: 1, p: [d * 1.7, 1.42, 0.12] }];
 
 function Gate({ i, heroZ }: { i: number; heroZ: React.RefObject<number> }) {
   const root = useRef<Group>(null), l = useRef<Group>(null), r = useRef<Group>(null);
@@ -32,14 +43,13 @@ function Gate({ i, heroZ }: { i: number; heroZ: React.RefObject<number> }) {
     if (l.current) l.current.rotation.y = s.open * 1.9;
     if (r.current) r.current.rotation.y = -s.open * 1.9;
   });
-  const c = ["#42b8ff", "#c79bff", "#ffb52e", "#ff7ac0"][i]!;
   return (
-    <group ref={root}><Ink w={0.07}>
-      {[-1, 1].map((d) => <group key={d} position={[d * 2.3, 0, 0]}><Tube c="#f1e6ff" s={[0.7, 3.6, 0.7]} position={[0, 1.8, 0]} /><Ball c={c} glow={0.3} s={0.95} position={[0, 3.9, 0]} /></group>)}
-      <Box c={c} s={[4.6, 0.5, 0.5]} position={[0, 3.35, 0]} />
-      <group ref={l} position={[-1.95, 0, 0]}><Box c="#7a5236" s={[1.92, 2.7, 0.2]} position={[0.97, 1.4, 0]} /><Ball c="#ffd45c" s={0.3} position={[1.65, 1.4, 0.16]} /></group>
-      <group ref={r} position={[1.95, 0, 0]}><Box c="#7a5236" s={[1.92, 2.7, 0.2]} position={[-0.97, 1.4, 0]} /><Ball c="#ffd45c" s={0.3} position={[-1.65, 1.4, 0.16]} /></group>
-    </Ink></group>
+    <group ref={root}>
+      <Solid id="portal" parts={PORTAL} />
+      {[-1, 1].map((d) => <Box key={d} c={BANNER[i]!} m="fabric" s={[0.5, 1.5, 0.03]} position={[d * 2.3, 2.35, 0.39]} />)}
+      <group ref={l} position={[-1.95, 0, 0]}><Solid id="gateL" parts={LEAF(1)} /></group>
+      <group ref={r} position={[1.95, 0, 0]}><Solid id="gateR" parts={LEAF(-1)} /></group>
+    </group>
   );
 }
 
@@ -60,19 +70,16 @@ function Chest({ party }: { party: React.RefObject<number> }) {
   return (
     <group ref={root} visible={false} position={[1.7, 0, -0.6]} rotation={[0, -0.35, 0]}>
       <Blob r={1.5} />
-      <Ink w={0.08}>
-        <Box c="#a8602a" s={[2.3, 1.1, 1.5]} position={[0, 0.55, 0]} />
-        {[-0.8, 0.8].map((x) => <Box key={x} c="#ffc933" s={[0.22, 1.16, 1.58]} position={[x, 0.56, 0]} />)}
-        <group ref={lid} position={[0, 1.1, -0.75]}><Box c="#c47634" s={[2.36, 0.55, 1.56]} position={[0, 0.28, 0.75]} />{[-0.8, 0.8].map((x) => <Box key={x} c="#ffc933" s={[0.24, 0.6, 1.62]} position={[x, 0.29, 0.75]} />)}<Box c="#ffe27a" glow={0.3} s={[0.42, 0.5, 0.16]} position={[0, 0, 1.56]} /></group>
-      </Ink>
-      <group ref={shine} visible={false}>{[0, 1, 2, 3, 4, 5].map((i) => <Tube key={i} c="#ffc933" glow={0.4} s={[0.42, 0.08, 0.42]} rotation={[Math.PI / 2, 0, i]} position={[Math.sin(i * 1.05) * 0.75, (i % 3) * 0.25, Math.cos(i * 1.05) * 0.5]} />)}</group>
+      <Solid id="chest" parts={() => [...[0, 1, 2].map((i): Part => ({ c: i % 2 ? "#8a5a34" : "#7a4726", m: "wood", s: [2.3, 0.36, 1.5], p: [0, 0.19 + i * 0.365, 0] })), ...[-0.8, 0.8].map((x): Part => ({ c: "#d9a63a", m: "metal", s: [0.2, 1.14, 1.56], p: [x, 0.56, 0] })), { c: "#3a2418", m: "matte", s: [2.1, 0.04, 1.3], p: [0, 1.09, 0] }]} />
+      <group ref={lid} position={[0, 1.1, -0.75]}><Solid id="lid" parts={() => [...[0, 1, 2, 3, 4].map((i): Part => { const a = 0.3 + i * 0.635; return { c: i % 2 ? "#8a5a34" : "#7a4726", m: "wood", s: [2.34, 0.12, 0.5], p: [0, Math.sin(a) * 0.52, 0.75 - Math.cos(a) * 0.68], r: [Math.PI / 2 - a, 0, 0] }; }), ...[-0.8, 0.8].flatMap((x) => [0, 1, 2, 3, 4].map((i): Part => { const a = 0.3 + i * 0.635; return { c: "#d9a63a", m: "metal", s: [0.22, 0.14, 0.52], p: [x, Math.sin(a) * 0.535, 0.75 - Math.cos(a) * 0.7], r: [Math.PI / 2 - a, 0, 0] }; })), { c: "#d9a63a", m: "metal", s: [0.36, 0.42, 0.1], p: [0, 0.02, 1.54] }, { c: "#33261c", m: "matte", s: [0.07, 0.15, 0.02], p: [0, 0, 1.6] }]} /></group>
+      <group ref={shine} visible={false}>{[0, 1, 2, 3, 4, 5].map((i) => <Tube key={i} c="#e2ae3a" m="metal" s={[0.42, 0.06, 0.42]} rotation={[Math.PI / 2, 0, i]} position={[Math.sin(i * 1.05) * 0.75, (i % 3) * 0.25, Math.cos(i * 1.05) * 0.5]} />)}</group>
     </group>
   );
 }
 
-function World({ zone, equipped, onReady }: { zone: string; equipped: WornItem[]; onReady: () => void }) {
-  const hero = useRef<Group>(null), pet = useRef<Group>(null), side = useRef<Group>(null), sky = useRef<Group>(null);
-  const motion = useRef<OwlMotion>({ run: 0, air: false, mood: "idle" });
+function World({ zone, equipped, onReady, focus, night, mid }: { zone: string; equipped: WornItem[]; onReady: () => void; /** nơi cần bóng đổ */ focus: React.RefObject<{ x: number; z: number }>; night: boolean; mid: string }) {
+  const hero = useRef<Group>(null), pet = useRef<Group>(null), side = useRef<Group>(null), sky = useRef<Group>(null), hills = useRef<Group>(null);
+  const motion = useRef<Motion>({ run: 0, air: false, mood: "idle" });
   const heroZ = useRef(0), party = useRef(0), seen = useRef({ hop: stage.hop, result: stage.result, jump: 0, cheer: 0, ready: false });
   const { camera, size } = useThree(), look = useMemo(() => new Vector3(), []);
   useEffect(() => {
@@ -104,31 +111,32 @@ function World({ zone, equipped, onReady }: { zone: string; equipped: WornItem[]
     const z = h.position.z;
     heroZ.current = z;
     if (side.current) side.current.position.z = Math.ceil(z / LOOP) * LOOP;
-    if (sky.current) sky.current.position.z = z;
+    if (sky.current) sky.current.position.z = z; if (hills.current) hills.current.position.z = z; focus.current.z = z - 3;
     camera.position.set(0, 3.5 + Math.sin(clock.elapsedTime * 0.6) * 0.06, z + (size.width >= 1024 ? 8.2 : 13));
     camera.lookAt(look.set(0, 1.5, z - 2));
   });
-  const { trunks, crowns, stones } = useMemo(() => {
-    const spots = Array.from({ length: 78 }, (_, i) => ({ x: (i % 2 ? 1 : -1) * (8.5 + ((i * 7) % 15)), z: LOOP * 0.5 - (i / 78) * LOOP * 3, s: 0.9 + ((i * 13) % 10) / 12 }));
-    type V = [number, number, number];
+  const wild = useMemo(() => {
+    // một đoạn dài LOOP mét, lặp lại ba lần nên khi cả cụm nhảy một đoạn thì cảnh vẫn khớp
+    const row = <T,>(n: number, near: number, wide: number, f: (x: number, z: number, i: number) => T) => Array.from({ length: n }, (_, i) => [0, 1, 2].map((k) => ({ x: (i % 2 ? 1 : -1) * (near + ((i * 7.3) % wide)), z: LOOP * 0.5 - (i / n + k) * LOOP, i }))).flat()
+      // chừa chỗ các tòa nhà hai bên đường
+      .filter(({ x, z }) => [0, 1, 2, 3, 4, 5].every((j) => [0, 1, -1].every((k) => Math.hypot(x - (j % 2 ? 1 : -1) * 8, z - (-4 - j * (LOOP / 2) + k * LOOP * 3)) > (near < 6 ? 4 : 5)))).map(({ x, z, i }) => f(x, z, i));
     return {
-      trunks: spots.map((p) => ({ p: [p.x, 0.7 * p.s, p.z] as V, s: [0.45 * p.s, 1.4 * p.s, 0.45 * p.s] as V })),
-      crowns: spots.map((p) => ({ p: [p.x, 2.5 * p.s, p.z] as V, s: [2.5 * p.s, 2.8 * p.s, 2.5 * p.s] as V })),
-      stones: Array.from({ length: 90 }, (_, i) => ({ p: [((i * 5) % 3 - 1) * 0.9, 0.02, LOOP * 0.5 - (i / 90) * LOOP * 3] as V, s: [1.1, 0.1, 0.8] as V })),
+      trees: row(34, 9, 15, (x, z, i): TreeAt => ({ x, z, s: 1.05 + ((i * 13) % 10) / 13, ...(i % 9 === 4 ? { k: 0, c: "#d9a3b4" } : i % 11 === 6 ? { k: 1, c: "#c9a04a" } : {}) })),
+      bushes: row(20, 4.4, 7, (x, z, i) => ({ p: [x, 0, z] as V3, s: 0.7 + (i % 4) * 0.2 })), tufts: row(150, 3.1, 12, (x, z, i) => ({ p: [x, 0, z] as V3, s: 0.7 + (i % 5) * 0.13 })), flowers: row(44, 3.2, 7, (x, z): V3 => [x, 0, z]), rocks: row(6, 5, 8, (x, z, i) => ({ p: [x, 0.06, z] as V3, s: [0.4 + (i % 3) * 0.2, 0.36, 0.4 + (i % 2) * 0.2] as V3 })),
     };
   }, []);
-  const ground = ZONE_GROUND[zone] ?? "#7ccb70";
+  const [pc, pm] = PATH[zone] ?? ["#ffd9b0", "paving"];
   return (
     <group dispose={null}>
       <group ref={side}>
-        <Box c={ground} s={[90, 0.4, LOOP * 3]} position={[0, -0.22, -LOOP]} />
-        <Box c="#ead9ae" s={[4.4, 0.06, LOOP * 3]} position={[0, -0.02, -LOOP]} />
-        <Scatter geo="TUBE" color="#d8c28e" items={stones} /><Scatter geo="TUBE" color="#8a5a34" items={trunks} /><Scatter geo="BALL" color="#4fae63" items={crowns} />
-        {[0, 1, 2, 3, 4, 5].map((i) => <group key={i} position={[(i % 2 ? 1 : -1) * 7.4, 0, -4 - i * (LOOP / 2)]} rotation={[0, (i % 2 ? -1 : 1) * 0.7, 0]}><Building zone={zone} state="open" lit={1} /></group>)}
+        <Trees at={wild.trees} /><Bushes at={wild.bushes} /><Tufts at={wild.tufts} /><Flowers at={wild.flowers} /><Boulders at={wild.rocks} />
+        {[0, 1, 2, 3, 4, 5].map((i) => <group key={i} position={[(i % 2 ? 1 : -1) * 7.4, 0, -4 - i * (LOOP / 2)]} rotation={[0, (i % 2 ? -1 : 1) * 0.7, 0]}><Building zone={zone} state="open" lit={night ? 1 : 0.4} night={night} /></group>)}
       </group>
-      <group ref={sky}><Clouds n={8} r={44} y={14} /><group position={[0, 0, -4]}><Motes n={26} r={6} /></group></group>
+      {/* mặt đất, mặt đường đứng yên suốt bài (vân ảnh không nhảy theo cụm cây nhà) */}
+      <mesh geometry={GEO.BOX} material={mat("#7ccb70", 0, 1, "grass")} scale={[260, 0.4, 460]} position={[0, -0.22, -160]} receiveShadow /><mesh geometry={GEO.BOX} material={mat(pc, 0, 1, pm)} scale={[4.2, 0.06, 460]} position={[0, -0.02, -160]} receiveShadow />{[-1, 1].map((d) => <mesh key={d} geometry={GEO.BOX} material={mat("#a89d8b", 0, 1, "slab")} scale={[0.22, 0.14, 460]} position={[d * 2.2, -0.02, -160]} receiveShadow />)}
+      <group ref={hills}><Mountains c={mid} r={140} h={26} /></group><group ref={sky}>{night && <group position={[0, 0, -4]}><Motes n={26} r={6} color="#d8ff9a" /></group>}</group>
       {[0, 1, 2, 3].map((i) => <Gate key={i} i={i} heroZ={heroZ} />)}
-      <group ref={hero}><Blob r={0.75} /><Owl motion={motion} items={equipped} /><group position={[0, 1, 0]}><Party fire={party} /></group><Chest party={party} /></group>
+      <group ref={hero}><Blob r={0.55} /><Person motion={motion} look={hero3d()} items={equipped} /><group position={[0, 1, 0]}><Party fire={party} /></group><Chest party={party} /></group>
       <group ref={pet}><Pet items={equipped} /></group>
     </group>
   );
@@ -136,18 +144,14 @@ function World({ zone, equipped, onReady }: { zone: string; equipped: WornItem[]
 
 /** Đường học 3D phủ sau bài học: mỗi câu là một cổng; trả lời đúng thì cổng mở và Lucy chạy tiếp, cuối bài có rương báu. */
 export default function LessonWorld({ zone, equipped, onReady, onLost }: { zone: string; equipped: WornItem[]; onReady: () => void; onLost: () => void }) {
-  const sky = useMemo(() => skyAt(new Date().getHours()), []);
+  const day = useDay(), focus = useRef({ x: 0, z: 0 });
   return (
     <div className="stage3d" aria-hidden>
-      <Canvas flat dpr={startDpr()} camera={{ fov: 46, near: 0.5, far: 130, position: [0, 3.5, 8.2] }} gl={{ antialias: true }}>
-        <color attach="background" args={[sky.sky]} />
-        <fog attach="fog" args={[sky.sky, 26, 78]} />
-        <Lights sky={sky.light} ground={sky.ground} sun={sky.sun} power={sky.power} />
-        <World zone={zone} equipped={equipped} onReady={onReady} />
+      <View camera={{ fov: 46, near: 0.5, far: 190, position: [0, 3.5, 8.2] }} onLost={onLost}>
+        <DaySky day={day} near={30} far={92} touch={false} area={16} focus={focus} />
+        <World zone={zone} equipped={equipped} onReady={onReady} focus={focus} night={day.night} mid={day.mid} />
         <Blocks />
-        <PerfGuard />
-        <ContextGuard onLost={onLost} />
-      </Canvas>
+      </View>
     </div>
   );
 }

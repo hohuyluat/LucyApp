@@ -18,7 +18,8 @@ export async function api<T>(path: string, method: "GET" | "POST" | "PATCH" | "D
     const r = await raw("/api/auth/refresh", { method: "POST" });
     if (r.ok) res = await raw(path, init);
   }
-  const data = await res.json().catch(() => ({}));
+  // 200 mà thân bị đứt giữa chừng thì là lỗi mạng, không được coi như thành công với dữ liệu rỗng
+  const data = await res.json().catch((e: unknown) => { if (res.ok) throw e; return {}; });
   if (!res.ok) throw new ApiError(data?.error?.code ?? "ERROR", data?.error?.message ?? t("common.error"), res.status);
   return data as T;
 }
@@ -32,14 +33,16 @@ export interface Me {
   streak: { current: number; longest: number; shields: number };
   daily: { coins_earned: number; cap: number; xp_earned: number; goal_xp: number; goal_coins: number };
   equipped: { sku: string; emoji: string; name_vi: string; slot: string }[];
-  flags: { shop_enabled: boolean; leaderboard_enabled: boolean; arcade_enabled: boolean; life_enabled: boolean; world3d_enabled: boolean };
+  flags: { shop_enabled: boolean; leaderboard_enabled: boolean; arcade_enabled: boolean; life_enabled: boolean; world3d_enabled: boolean; exam_enabled: boolean };
   role: "user" | "admin";
   toeic_target: number | null;
   stats: { lessons_completed: number };
-  settings: { music: boolean; sfx: boolean; timezone: string; analytics_opt_out?: boolean; reduced_effects?: boolean; unlimited_time?: boolean };
+  settings: { music: boolean; sfx: boolean; timezone: string; analytics_opt_out?: boolean; reduced_effects?: boolean; unlimited_time?: boolean; avatar?: string; theme?: string };
   consent: { required: boolean; terms_version: string };
   auth: { has_password: boolean };
 }
+/** Tình hình từ vựng (GET /api/review, và `study` trong /api/home). */
+export interface Study { due: number; total: number; mastered: number; learning: number; hard: number; new_today: number; new_goal: number; behind: boolean }
 export interface Gift { level: number; coins: number; items: { sku: string; granted: number; refund_coins: number }[] }
 export interface Award {
   xp_gained: number; coins_gained: number; coins_capped: number; level_before: number; level_after: number; gifts: Gift[];

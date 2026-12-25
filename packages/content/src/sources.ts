@@ -131,11 +131,12 @@ export class CsvSentenceSource implements SentenceSource {
   }
 }
 
-export interface SelectOptions { blocklist?: readonly string[]; max?: number }
+export interface SelectOptions { blocklist?: readonly string[]; max?: number; /** ưu tiên câu có bản dịch dùng đúng nghĩa đang dạy */ meaning?: string }
 
 /** US-2.3 #2: ≥ 2 câu 4–12 từ, chứa đúng từ mục tiêu hoặc biến cách, ưu tiên câu ngắn, loại từ cấm. */
 export function selectExamples(cands: readonly SentenceCandidate[], word: string, pos: Parameters<typeof findTarget>[2], opt: SelectOptions = {}): SentenceCandidate[] {
   const block = new Set((opt.blocklist ?? []).map((b) => b.toLowerCase()));
+  const m = opt.meaning?.normalize("NFC").toLowerCase(), uses = (c: SentenceCandidate) => !!m && c.vi.normalize("NFC").toLowerCase().includes(m);
   return cands
     .filter((c) => {
       const toks = tokenize(c.en).map((t) => t.text.toLowerCase());
@@ -143,6 +144,6 @@ export function selectExamples(cands: readonly SentenceCandidate[], word: string
       if (toks.some((t) => block.has(t))) return false;
       return findTarget(c.en, word, pos) !== null;
     })
-    .sort((a, b) => a.en.length - b.en.length || a.id.localeCompare(b.id))
+    .sort((a, b) => Number(uses(b)) - Number(uses(a)) || a.en.length - b.en.length || a.id.localeCompare(b.id))
     .slice(0, opt.max ?? 3);
 }

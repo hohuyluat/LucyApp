@@ -74,10 +74,23 @@ export const ArcadeFinishBody = z.object({
   answers: z.array(z.object({ rid: z.string().max(60), value: z.string().max(100), ms: z.number().int().min(0).max(600_000).optional(), hope: z.boolean().optional() })).max(50),
 });
 
+export const ReviewFinishBody = z.object({
+  run_id: z.string().min(1).max(40),
+  answers: z.array(z.object({ qid: z.string().max(80), value: z.string().max(500), ms: z.number().int().min(0).max(600_000).optional() })).max(50),
+});
+
+/** Luyện đề: `pick` = vị trí lựa chọn (0–3) hoặc null khi bỏ trống */
+export const ExamStartBody = z.object({ section: z.enum(["P1", "P2", "P3", "P4", "P5", "P6", "P7", "LISTENING", "READING"]), minutes: z.number().int().min(1).max(240) });
+export const ExamFinishBody = z.object({ run_id: z.string().min(1).max(40), answers: z.array(z.object({ qid: z.string().max(80), pick: z.number().int().min(0).max(3).nullable() })).max(200) });
+
 /** Thế giới sống: chạm/nghe từ, đọc bài, làm việc hằng ngày, nói chuyện và đề của phòng */
 export const LifeTouchBody = z.object({ place: z.string().min(1).max(40), words: z.array(z.string().min(1).max(60)).max(10).default([]), article: z.string().min(1).max(120).optional() });
 export const LifeActBody = z.object({ act: z.string().min(1).max(40), key: z.string().min(8).max(100) });
+/** Câu lệnh tiếng Anh cho Lucy; server tự hiểu lại câu, không tin máy khách nói đã làm gì */
+export const LifeCommandBody = z.object({ text: z.string().min(1).max(120), key: z.string().min(8).max(100) });
 export const LifeStartBody = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("ORDERS") }),
+  z.object({ kind: z.literal("STREET"), scene: z.string().min(1).max(20).optional() }),
   z.object({ kind: z.literal("TALK"), npc: z.string().min(1).max(20), place: z.string().min(1).max(40) }),
   z.object({ kind: z.literal("QUIZ"), place: z.string().min(1).max(40) }),
 ]);

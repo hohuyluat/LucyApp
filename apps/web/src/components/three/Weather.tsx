@@ -1,12 +1,12 @@
 "use client";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { gameClock, weatherAt, type Weather } from "@lucy/game-engine";
 import { lifeNow } from "@/lib/use-life";
 import { Glow, Sky, type SkyLook } from "./kit";
 import { dayLook, type DayLook } from "./layout";
-import { Ball, GEO } from "./parts";
+import { Ball, GEO, Sun } from "./parts";
 import { Touch } from "./Touch";
 
 export interface Day extends DayLook { hour: number; weather: Weather }
@@ -19,21 +19,25 @@ export function useDay(): Day {
 }
 
 /** Trời, ánh sáng, mặt trời/mặt trăng chuyển dần theo giờ. */
-export function DaySky({ day, near = 45, far = 125, touch = true, indoor = false }: { day: Day; near?: number; far?: number; touch?: boolean; /** trong nhà luôn có đèn: ánh sáng ấm, đêm chỉ dịu đi */ indoor?: boolean }) {
-  const L = indoor ? { light: "#fff4e2", ground: day.night ? "#a58a94" : "#c0a48c", key: day.night ? "#ffe0ae" : "#fff3d8", power: day.night ? 0.9 : 1 } : day;
-  const look = useMemo<SkyLook>(() => ({ top: day.top, mid: day.mid, low: day.low, sun: day.sun, sunAt: day.sunAt, stars: day.stars }), [day]);
+const COVER: Record<Weather, number> = { SUNNY: 0.46, WINDY: 0.56, CLOUDY: 0.82, RAINY: 0.97 };
+export function DaySky({ day, near = 45, far = 125, touch = true, indoor = false, dim, area = 24, focus }: { day: Day; near?: number; far?: number; touch?: boolean; /** nửa cạnh vùng có bóng đổ, và điểm vùng đó bám theo */ area?: number; focus?: RefObject<{ x: number; z: number }>; /** trong nhà luôn có đèn: ánh sáng ấm, đêm chỉ dịu đi */ indoor?: boolean; /** mức sáng trong nhà ban đêm (0–1): chưa bật đèn thì tối hẳn */ dim?: number }) {
+  const L = indoor ? { light: "#fff8ee", ground: day.night ? "#e0b8c4" : "#ffdcbc", key: day.night ? (dim !== undefined && dim < 0.7 ? "#d6d2ff" : "#ffe9c4") : "#fff6e2", power: day.night ? dim ?? 0.95 : 1.05 } : day;
+  const look = useMemo<SkyLook>(() => ({ top: day.top, mid: day.mid, low: day.low, sun: day.sun, sunAt: day.sunAt, stars: day.stars, cover: COVER[day.weather] }), [day]);
   const hemi = useRef<THREE.HemisphereLight>(null), key = useRef<THREE.DirectionalLight>(null), orb = useRef<THREE.Group>(null), c = useMemo(() => new THREE.Color(), []), v = useMemo(() => new THREE.Vector3(), []), first = useRef(true);
-  useFrame(({ camera }, raw) => {
+  useFrame(({ camera, scene }, raw) => {
     const k = first.current ? 1 : Math.min(1, Math.min(raw, 0.1) * 0.8); first.current = false;
-    if (hemi.current) { hemi.current.color.lerp(c.set(L.light), k); hemi.current.groundColor.lerp(c.set(L.ground), k); hemi.current.intensity += (1.7 * L.power - hemi.current.intensity) * k; }
-    if (key.current) { key.current.color.lerp(c.set(L.key), k); key.current.intensity += (2 * L.power - key.current.intensity) * k; key.current.position.lerp(v.set(day.sunAt[0] * 12, 13, 9), k); }
+    if (hemi.current) { hemi.current.color.lerp(c.set(L.light), k); hemi.current.groundColor.lerp(c.set(L.ground), k); hemi.current.intensity += (1.15 * L.power - hemi.current.intensity) * k; }
+    if (key.current) { key.current.color.lerp(c.set(L.key), k); key.current.intensity += ((indoor ? 2.1 : 2.8) * L.power - key.current.intensity) * k;
+      // trong nhà: nắng chếch từ phía trước; ngoài trời: theo mặt trời, bóng dài ngắn theo giờ
+      const f = focus?.current; if (indoor) v.set(-9, 15, 13); else v.set(day.sunAt[0] * 15 + (f?.x ?? 0), 15, 11 + (f?.z ?? 0)); key.current.position.lerp(v, k); }
+    if (dim !== undefined) scene.environmentIntensity += (0.45 * (day.night ? dim : 1) - scene.environmentIntensity) * k;
     if (orb.current) orb.current.position.copy(camera.position).add(v.set(...day.sunAt).normalize().multiplyScalar(72));
   });
   const night = day.night, show = day.weather === "SUNNY" || day.weather === "WINDY", disc = <><Ball c={night ? "#f4f1ff" : "#ffd35c"} glow={1} s={night ? 7 : 9} /><Glow c={night ? "#aebcff" : "#ffd98a"} s={night ? 16 : 26} opacity={0.5} /></>;
   return (
     <>
       <Sky look={look} near={near} far={far} speed={0.8} />
-      <hemisphereLight ref={hemi} /><directionalLight ref={key} />
+      <hemisphereLight ref={hemi} /><directionalLight ref={key} /><Sun light={key} area={area} focus={focus} />
       <group ref={orb} visible={show}>{show && (touch ? <Touch key={night ? "moon" : "sun"} w={night ? "moon" : "sun"}>{disc}</Touch> : disc)}</group>
     </>
   );

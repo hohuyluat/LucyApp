@@ -1,11 +1,11 @@
 import { ObjectId, type ClientSession } from "mongodb";
 import {
-  actById, applyEffect, applyReview, buildQuiz, buildTalk, EMPTY_ROOM, enrollNewWord, FULL_NEEDS, gradeChoices, isDue, localDate, moodOf, needsAfter, newSeed, npcById, pickScene, roomDone, roomTasks, scenesFor, talkAnswers,
-  type SrsProgress,
+  actById, nextStreet, streetById, streetSay, applyEffect, applyReview, buildOrders, buildQuiz, COMMANDS, buildTalk, EMPTY_ROOM, enrollNewWord, FULL_NEEDS, gradeChoices, gradeOrder, isDue, keyOf, localDate, moodOf, needsAfter, newSeed, npcById, orderWord, parseCommand, pickScene, roomDone, roomTasks, scenesFor, talkAnswers,
+  type Needs, type SrsProgress,
 } from "@lucy/game-engine";
-import type { AppConfig, LifeActBody, LifeClaimBody, LifeFinishBody, LifeStartBody, LifeTouchBody } from "@lucy/schemas";
+import type { AppConfig, LifeActBody, LifeClaimBody, LifeCommandBody, LifeFinishBody, LifeStartBody, LifeTouchBody } from "@lucy/schemas";
 import type { z } from "zod";
-import type { ClaimResult, LifeResult, LifeState, LifeWorld, QuizStart, TalkStart } from "@/lib/life";
+import type { ClaimResult, LifeResult, LifeState, LifeWorld, OrdersStart, StreetStart, QuizStart, TalkStart } from "@/lib/life";
 import { withTransaction, type Database, type LifeRunDoc, type LifeStateDoc, type UserDoc, type WordProgressDoc } from "./db";
 import { getConfig, requireFlag } from "./config";
 import { AppError } from "./errors";
@@ -74,11 +74,13 @@ export const lifeWorld = (): LifeWorld => ({ words: lifeWords(), places: WORLD.p
 async function enroll(database: Database, s: ClientSession, d: LifeStateDoc, words: readonly string[], cfg: AppConfig, today: string): Promise<void> {
   const ids = [...new Set(words.map(bankIdOf).filter((x): x is string => !!x))];
   if (!ids.length || d.today.enrolled >= cfg.life.new_words_per_day) return;
+  // đang dồn nhiều từ chưa ôn thì không thêm nữa (từ vẫn hiện nghĩa, vẫn tính nhiệm vụ)
+  if ((await database.c.user_word_progress.countDocuments({ user_id: d.user_id, next_review_at: { $lt: today } }, { session: s, limit: cfg.review.behind_at })) >= cfg.review.behind_at) return;
   const had = new Set((await database.c.user_word_progress.find({ user_id: d.user_id, word_id: { $in: ids } }, { session: s, projection: { word_id: 1 } }).toArray()).map((x) => x.word_id));
   const fresh = ids.filter((id) => !had.has(id)).slice(0, cfg.life.new_words_per_day - d.today.enrolled);
   if (!fresh.length) return;
   const base = enrollNewWord(today);
-  await database.c.user_word_progress.bulkWrite(fresh.map((word_id) => ({ updateOne: { filter: { user_id: d.user_id, word_id }, update: { $setOnInsert: { ...base, next_review_at: base.next_review_date } }, upsert: true } })), { session: s });
+  await database.c.user_word_progress.bulkWrite(fresh.map((word_id) => ({ updateOne: { filter: { user_id: d.user_id, word_id }, update: { $setOnInsert: { ...base, next_review_at: base.next_review_date, enrolled_at: today } }, upsert: true } })), { session: s });
   d.today.enrolled += fresh.length;
 }
 const roomOf = (d: LifeStateDoc, zone: string): Progress => ({ ...EMPTY_ROOM, ...d.rooms[zone] });
@@ -104,18 +106,27 @@ export async function lifeTouch(database: Database, userId: ObjectId, b: z.infer
 export async function lifeAct(database: Database, userId: ObjectId, b: z.infer<typeof LifeActBody>, now = new Date()): Promise<LifeState> {
   const act = actById(b.act);
   if (!act) throw new AppError("NOT_FOUND", "Không có việc này");
+  return perform(database, userId, act, b.key, now);
+}
+/** Ra lệnh bằng tiếng Anh trong nhà: server tự hiểu lại câu rồi áp kết quả của đúng việc đó (không tốn Xu, không trả Xu). */
+export async function lifeCommand(database: Database, userId: ObjectId, b: z.infer<typeof LifeCommandBody>, now = new Date()): Promise<LifeState> {
+  const p = parseCommand(b.text);
+  if (p.kind !== "OK") throw new AppError("VALIDATION", "Lucy chưa hiểu câu này");
+  return perform(database, userId, { id: keyOf(p.cmd), place: "HOME", words: p.cmd.words, effect: p.cmd.effect }, b.key, now);
+}
+async function perform(database: Database, userId: ObjectId, act: { id: string; place: string; words: string[]; effect: Partial<Needs>; price?: "meal" | "drink" }, key: string, now: Date): Promise<LifeState> {
   const { cfg, today } = await begin(database, userId, now), price = act.price ? cfg.life.prices[act.price] : 0;
   const d = await withTransaction(database, async (s) => {
     const d = await load(database, userId, cfg, today, now, s);
-    if (await database.c.life_runs.findOne({ user_id: userId, act_key: b.key }, { session: s, projection: { _id: 1 } })) return d;
-    if (price > 0) await debit(database, s, { userId, amount: price, type: "SPEND_LIFE", key: `LIFE:${userId}:${b.key}`, ref: { act: act.id }, now });
+    if (await database.c.life_runs.findOne({ user_id: userId, act_key: key }, { session: s, projection: { _id: 1 } })) return d;
+    if (price > 0) await debit(database, s, { userId, amount: price, type: "SPEND_LIFE", key: `LIFE:${userId}:${key}`, ref: { act: act.id }, now });
     d.needs = applyEffect(d.needs, act.effect);
     d.today = { ...d.today, acts: add(d.today.acts, [act.id]), words: add(d.today.words, act.words) };
     if (TOPICS[act.place]) { const p = roomOf(d, act.place), own = roomVocabulary(act.place); d.rooms = { ...d.rooms, [act.place]: { ...p, heard: add(p.heard, act.words.filter((w) => own.has(w))) } }; }
     await enroll(database, s, d, act.words, cfg, today);
     // ghi trạng thái trước khi thêm dòng nhật ký: hai request cùng khóa đụng nhau ở đây và bên sau chạy lại, thấy khóa đã có
     await save(database, d, s);
-    await database.c.life_runs.insertOne({ _id: new ObjectId(), user_id: userId, kind: "ACT", place: act.place, npc: null, scene_id: null, answer_key: [], act_key: b.key, status: "DONE", rewarded: false, local_date: today, result: { act: act.id, price }, started_at: now, completed_at: now }, { session: s });
+    await database.c.life_runs.insertOne({ _id: new ObjectId(), user_id: userId, kind: "ACT", place: act.place, npc: null, scene_id: null, answer_key: [], act_key: key, status: "DONE", rewarded: false, local_date: today, result: { act: act.id, price }, started_at: now, completed_at: now }, { session: s });
     return d;
   });
   return view(database, userId, cfg, d, now);
@@ -124,8 +135,22 @@ export async function lifeAct(database: Database, userId: ObjectId, b: z.infer<t
 const newRun = (userId: ObjectId, today: string, now: Date, o: Pick<LifeRunDoc, "kind" | "place" | "npc" | "scene_id" | "answer_key">): LifeRunDoc => ({ _id: new ObjectId(), user_id: userId, ...o, status: "OPEN", rewarded: false, local_date: today, result: null, started_at: now, completed_at: null });
 
 /** Bắt đầu nói chuyện với một cư dân hoặc làm đề của phòng. Đáp án đi kèm để phản hồi tức thì; điểm do server chấm lại từ `answer_key`. */
-export async function lifeStart(database: Database, userId: ObjectId, b: z.infer<typeof LifeStartBody>, now = new Date(), seed = newSeed()): Promise<TalkStart | QuizStart> {
+export async function lifeStart(database: Database, userId: ObjectId, b: z.infer<typeof LifeStartBody>, now = new Date(), seed = newSeed()): Promise<TalkStart | QuizStart | OrdersStart | StreetStart> {
   const { cfg, today } = await begin(database, userId, now);
+  if (b.kind === "ORDERS") {
+    const orders = buildOrders(seed, cfg.life.order_questions).map((c, i) => ({ qid: String(i + 1), c }));
+    const run = newRun(userId, today, now, { kind: "ORDERS", place: "HOME", npc: null, scene_id: null, answer_key: orders.map(({ qid, c }) => ({ qid, answer: keyOf(c), ...(orderWord(c) ? { word: orderWord(c)! } : {}) })) });
+    await database.c.life_runs.insertOne(run);
+    return { run_id: String(run._id), kind: "ORDERS", orders: orders.map(({ qid, c }) => ({ qid, id: c.id, x: c.x })) };
+  }
+  if (b.kind === "STREET") {
+    const recent = b.scene ? [] : await database.c.life_runs.find({ user_id: userId, kind: "STREET" }, { projection: { scene_id: 1 } }).sort({ started_at: -1 }).limit(20).toArray();
+    const scene = b.scene ? streetById(b.scene) : nextStreet(recent.map((r) => r.scene_id ?? ""));
+    if (!scene) throw new AppError("NOT_FOUND", "Không có tình huống này");
+    const run = newRun(userId, today, now, { kind: "STREET", place: "TOWN", npc: null, scene_id: scene.id, answer_key: scene.steps.map((x, i) => ({ qid: String(i + 1), answer: x.say, word: x.word })) });
+    await database.c.life_runs.insertOne(run);
+    return { run_id: String(run._id), kind: "STREET", scene: scene.id };
+  }
   if (b.kind === "QUIZ") {
     if (!TOPICS[b.place]) throw new AppError("NOT_FOUND", "Không có phòng này");
     const questions = buildQuiz(quizItems(b.place), seed, cfg.life.quiz_questions);
@@ -146,6 +171,21 @@ export async function lifeStart(database: Database, userId: ObjectId, b: z.infer
   return { run_id: String(run._id), kind: "TALK", npc: npc.id, turns: turns.map(({ qid, who, en, vi, options }) => ({ qid, who, en, vi, options })) };
 }
 
+const SAY = new Map(COMMANDS.map((c) => [keyOf(c), c.say]));
+/** Ra lệnh bằng tiếng Anh: so theo Ý của câu, không so nguyên văn. */
+function gradeOrders(key: LifeRunDoc["answer_key"], answers: readonly { qid: string; value: string }[]) {
+  const given = new Map<string, string>(); for (const a of answers) if (!given.has(a.qid)) given.set(a.qid, a.value.slice(0, 120));
+  const results = key.map((k) => ({ qid: k.qid, correct: gradeOrder(given.get(k.qid) ?? "", k.answer) }));
+  return { correct: results.filter((r) => r.correct).length, total: key.length, results };
+}
+
+/** Tình huống ngoài phố: đọc lại câu đầu tiên người chơi nói ở mỗi bước. */
+function gradeStreet(run: LifeRunDoc, answers: readonly { qid: string; value: string }[]) {
+  const scene = streetById(run.scene_id ?? ""), given = new Map<string, string>(); for (const a of answers) if (!given.has(a.qid)) given.set(a.qid, a.value.slice(0, 120));
+  const results = run.answer_key.map((k, i) => ({ qid: k.qid, correct: !!scene && streetSay(scene, i, given.get(k.qid) ?? "").kind === "OK" }));
+  return { correct: results.filter((r) => r.correct).length, total: results.length, results };
+}
+
 /** Chấm lại ở server và trả thưởng — MỘT giao dịch, nộp lại nhận đúng kết quả cũ. */
 export async function lifeFinish(database: Database, userId: ObjectId, b: z.infer<typeof LifeFinishBody>, now = new Date()): Promise<LifeResult> {
   if (!ObjectId.isValid(b.run_id)) throw new AppError("NOT_FOUND", "Lượt này không tồn tại");
@@ -157,7 +197,7 @@ export async function lifeFinish(database: Database, userId: ObjectId, b: z.infe
     if (run.status === "DONE") return { d, replayed: true, result: run.result as unknown as Omit<LifeResult, "state"> };
     const user = await c.users.findOne({ _id: userId }, { session: s });
     if (!user) throw new AppError("NOT_FOUND", "Không tìm thấy người dùng");
-    const graded = gradeChoices(run.answer_key, b.answers), kind = run.kind as "TALK" | "QUIZ", passed = graded.correct * 2 >= graded.total && graded.correct > 0;
+    const kind = run.kind as LifeResult["kind"], graded = kind === "ORDERS" ? gradeOrders(run.answer_key, b.answers) : kind === "STREET" ? gradeStreet(run, b.answers) : gradeChoices(run.answer_key, b.answers), passed = graded.correct * 2 >= graded.total && graded.correct > 0;
     const rewarded = graded.correct > 0 && (await rewardedToday(database, userId, today, s)) < cfg.life.rewarded_runs_per_day;
     const bonus = rewarded && moodOf(d.needs) === "HAPPY" ? cfg.life.happy_bonus_xp : 0;
     const award = await awardProgress(database, s, user, cfg, {
@@ -168,8 +208,9 @@ export async function lifeFinish(database: Database, userId: ObjectId, b: z.infe
       d.needs = applyEffect(d.needs, { fun: 12 });
       if (passed) { d.today = { ...d.today, talks: d.today.talks + 1 }; if (run.npc) d.friends = { ...d.friends, [run.npc]: (d.friends[run.npc] ?? 0) + 1 }; }
     } else await review(database, s, d, run.answer_key, graded.results, cfg, today);
+    if ((kind === "ORDERS" || kind === "STREET") && passed) { d.needs = applyEffect(d.needs, { fun: 12 }); d.today = { ...d.today, acts: add(d.today.acts, [kind]) }; }
     if (TOPICS[run.place]) { const p = roomOf(d, run.place); d.rooms = { ...d.rooms, [run.place]: kind === "QUIZ" ? { ...p, quiz: Math.max(p.quiz, graded.correct) } : { ...p, talks: p.talks + (passed ? 1 : 0) } }; }
-    const key = new Map(run.answer_key.map((k) => [k.qid, k.answer]));
+    const key = new Map(run.answer_key.map((k) => [k.qid, kind === "ORDERS" ? SAY.get(k.answer)! : k.answer]));
     const result: Omit<LifeResult, "state"> = { ...award, kind, correct: graded.correct, total: graded.total, rewarded, bonus_xp: bonus, results: graded.results.map((r) => ({ ...r, answer: key.get(r.qid)! })) };
     await save(database, d, s);
     const upd = await c.life_runs.updateOne({ _id: run._id, status: "OPEN" }, { $set: { status: "DONE", rewarded, local_date: today, result: result as unknown as Record<string, unknown>, completed_at: now } }, { session: s });

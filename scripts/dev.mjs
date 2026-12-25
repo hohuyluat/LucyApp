@@ -15,6 +15,7 @@ import { spawn, spawnSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { copyFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import net from "node:net";
+import { networkInterfaces } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -87,7 +88,10 @@ if (await reachable("localhost", port, 600)) {
   while (await reachable("localhost", port, 600)) port++;
   warn(`cổng ${taken} đang bị chương trình khác dùng → dùng cổng ${port}`);
 }
-const childEnv = { ...process.env, PORT: String(port), APP_ORIGIN: `http://localhost:${port}`, NEXT_TELEMETRY_DISABLED: "1" };
+// mở được cả bằng 127.0.0.1 và IP LAN (điện thoại, máy khác): bản production chỉ nhận đúng các địa chỉ khai báo ở đây
+const lan = Object.values(networkInterfaces()).flat().filter((i) => i && i.family === "IPv4" && !i.internal).map((i) => `http://${i.address}:${port}`);
+const extra = [process.env.APP_ORIGIN_EXTRA, `http://localhost:${port}`, `http://127.0.0.1:${port}`, ...lan].filter(Boolean).join(",");
+const childEnv = { ...process.env, PORT: String(port), APP_ORIGIN: process.env.APP_ORIGIN ?? `http://localhost:${port}`, APP_ORIGIN_EXTRA: extra, NEXT_TELEMETRY_DISABLED: "1" };
 const next = (a) => ["--filter", "web", "exec", "next", ...a];
 if (PROD) {
   step("Build bản production (1–2 phút lần đầu)");

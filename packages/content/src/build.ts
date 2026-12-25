@@ -50,7 +50,7 @@ export async function buildContent(inp: BuildInput): Promise<BuildResult> {
 
       let cands: ReturnType<typeof selectExamples> = [];
       for (const s of inp.sentences) {
-        cands = selectExamples(await s.find(r.word, r.pos), r.word, r.pos, { blocklist: inp.blocklist });
+        cands = selectExamples(await s.find(r.word, r.pos), r.word, r.pos, { blocklist: inp.blocklist, meaning: r.meaning_vi });
         if (cands.length >= 2) break;
       }
       if (cands.length === 0) { missing.push({ word: r.word, reason: "không có câu ví dụ Anh–Việt đạt chuẩn (4–12 từ, đúng từ/biến cách)" }); continue; }

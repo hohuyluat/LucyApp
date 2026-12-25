@@ -11,12 +11,11 @@ const LIST_ONLY = ["sky", "neighbor"];
 
 describe("chạm để học từ", () => {
   it("mọi đồ vật trong danh sách từ đều có vật 3D để chạm", () => {
-    const room = words(src("RoomProps.tsx") + src("ZoneRoom.tsx")), town = words(src("Town.tsx") + src("Weather.tsx")), home = words(src("HouseRoom.tsx"));
+    const room = words(src("RoomProps.tsx") + src("ZoneRoom.tsx")), town = words(src("Town.tsx") + src("Weather.tsx")), home = words(src("HouseRoom.tsx") + src("HouseSet.tsx"));
     town.add("sun").add("moon"); // chọn theo giờ trong Weather.tsx
-    for (const w of ["desk", "chair", "lamp", "cup", "plant", "clock", "box"]) home.add(w);
     for (const [place, list] of Object.entries(WORLD.places)) {
-      if (place === "ACTIONS" || place === "FOODS") continue;
-      const have = place === "TOWN" ? town : place === "HOME" ? new Set([...home, ...words(src("RoomProps.tsx"))]) : room;
+      if (["ACTIONS", "FOODS", "FEELINGS"].includes(place)) continue; // học qua ra lệnh, không phải đồ vật của một nơi
+      const have = place === "TOWN" ? town : place === "HOME" ? home : room;
       expect(list.filter((w) => !have.has(w) && !LIST_ONLY.includes(w)), place).toEqual([]);
     }
   });

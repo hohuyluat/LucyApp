@@ -10,14 +10,14 @@ export function Hud({ me }: { me: Me }) {
   return (
     <header className="card hero-card flex flex-col gap-3">
       <div className="flex items-center gap-3">
-        <div className="shrink-0 rounded-full p-1" style={{ background: "linear-gradient(135deg, var(--warn), var(--primary), var(--info))" }}>
-          <div className="rounded-full flex items-center justify-center" style={{ background: "var(--bg-2)", width: 64, height: 64 }}><Mascot mood="idle" size={56} items={me.equipped} /></div>
+        <div className="shrink-0 rounded-full p-1" style={{ background: "linear-gradient(135deg, var(--butter), var(--pink), var(--violet))", boxShadow: "var(--shadow-sm)" }}>
+          <div className="rounded-full flex items-center justify-center" style={{ background: "var(--card)", width: 64, height: 64 }}><Mascot mood="idle" size={56} items={me.equipped} /></div>
         </div>
         <div className="min-w-0 flex-1">
           <div className="text-xl font-black truncate">{me.display_name}</div>
           <div className="text-sm muted">{t("hud.rank")}: <b style={{ color: "var(--warn)" }}>{L.title}</b></div>
         </div>
-        <span className="pill text-lg" style={{ background: "linear-gradient(180deg, #7d5cff, #5a36e0)", color: "#fff" }}>Lv {L.level}{L.isMax ? ` · ${t("hud.max")}` : ""}</span>
+        <span className="pill lv text-lg">Lv {L.level}{L.isMax ? ` · ${t("hud.max")}` : ""}</span>
       </div>
       <div>
         <div className="flex justify-between text-sm mb-1"><b className="flex items-center gap-1"><Art emoji="⭐" size={18} />XP</b><span className="muted">{L.isMax ? t("hud.peak") : `${L.xpInLevel}/${L.xpForNext} XP`}</span></div>

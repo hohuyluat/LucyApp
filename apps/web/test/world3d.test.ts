@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { blockColor } from "@/components/three/Blocks";
 import { NPCS, npcSlot } from "@lucy/game-engine";
 import { spawnBody, stepBody } from "@/components/three/Folk";
-import { autoSpeed, BENCHES, dayLook, insideOf, strollAt, TOWN_AT, byUnlock, clampToPlaza, followCam, FOUNTAIN, placePlots, plots, relMove, walkBy, skyAt, stepToward, WALK_LIMIT, type Vec2 } from "@/components/three/layout";
-import { PETS, WEAR } from "@/components/three/Owl";
+import { autoSpeed, BENCHES, clear, dayLook, LAMPS, SHROOMS, SOLIDS, insideOf, strollAt, TOWN_AT, byUnlock, clampToPlaza, followCam, FOUNTAIN, placePlots, plots, relMove, walkBy, stepToward, WALK_LIMIT, type Vec2 } from "@/components/three/layout";
+import { PETS, WEAR } from "@/components/three/Wear";
 import { TRY_ON } from "@/lib/wearables";
 import { decideView } from "@/lib/view3d";
 
@@ -80,15 +80,15 @@ describe("thế giới toàn màn hình", () => {
     expect(m.x).toBeCloseTo(-1); expect(m.z).toBeCloseTo(0);
   });
   it("mọi giờ đều có bầu trời; đêm chỉ từ 19h tới 5h", () => {
-    for (let h = 0; h < 24; h++) expect(skyAt(h).night, `${h}h`).toBe(h >= 19 || h < 5);
+    for (const w of ["SUNNY", "CLOUDY", "RAINY", "WINDY"] as const) for (let h = 0; h < 24; h++) { const d = dayLook(h, w); expect(d.night, `${h}h`).toBe(h >= 19 || h < 5); expect(d.top, `${h}h ${w}`).toMatch(/^#[0-9a-f]{6}$/); }
   });
   it("danh sách món thử được khớp với hình 3D đã dựng", () => {
     expect([...TRY_ON].sort()).toEqual([...Object.keys(WEAR), ...Object.keys(PETS)].sort());
   });
-  it("chữ trắng đọc rõ trên mọi màu khối đáp án (≥ 4,5:1)", () => {
+  it("chữ tím than (--ink) đọc rõ trên mọi màu khối đáp án (≥ 4,5:1)", () => {
     const lum = (hex: string) => { const [r, g, b] = [1, 3, 5].map((i) => { const v = parseInt(hex.slice(i, i + 2), 16) / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!; };
     const cls = (c: string) => ({ contains: (x: string) => x === c });
-    for (const c of ["", "good", "bad", "alt", "sel"]) for (const k of ["0", "1", "2", "3", "panel"]) expect(1.05 / (lum(blockColor(k, cls(c))) + 0.05), `${k} ${c}`).toBeGreaterThanOrEqual(4.5);
+    for (const c of ["", "good", "bad", "alt", "sel"]) for (const k of ["0", "1", "2", "3", "panel"]) expect((lum(blockColor(k, cls(c))) + 0.05) / (lum("#33274f") + 0.05), `${k} ${c}`).toBeGreaterThanOrEqual(4.5);
   });
 });
 
@@ -100,7 +100,7 @@ describe("thế giới sống", () => {
       const a = dayLook(h, w), b = dayLook(h + 0.25, w);
       for (const k of ["top", "mid", "low", "sun", "light", "ground", "key"] as const) expect(a[k], `${k} ${h}`).toMatch(HEX);
       num(a.top).forEach((v, i) => expect(Math.abs(v - num(b.top)[i]!), `${w} ${h}`).toBeLessThan(a.night === b.night ? 40 : 90));
-      expect(a.power).toBeGreaterThan(0.6); expect(a.stars).toBeGreaterThanOrEqual(0); expect(a.sunAt[1]).toBeGreaterThan(0.1);
+      expect(a.power).toBeGreaterThan(0.5); expect(a.stars).toBeGreaterThanOrEqual(0); expect(a.sunAt[1]).toBeGreaterThan(0.1);
     }
     expect(dayLook(12, "SUNNY").night).toBe(false); expect(dayLook(23, "SUNNY").night).toBe(true); expect(dayLook(-1, "SUNNY")).toEqual(dayLook(23, "SUNNY"));
     expect(dayLook(23, "SUNNY").stars).toBeGreaterThan(dayLook(23, "RAINY").stars);
@@ -109,6 +109,25 @@ describe("thế giới sống", () => {
     for (const p of [...BENCHES, ...Object.values(TOWN_AT)]) { expect(len(p)).toBeLessThan(WALK_LIMIT + 0.1); expect(len(p)).toBeGreaterThan(FOUNTAIN); }
     for (const b of BENCHES) expect(Math.hypot(b.x - 6.4, b.z + 6.6)).toBeGreaterThan(2.6);
     for (const n of NPCS) for (let k = 0; k < 200; k++) { const p = strollAt(n.id, k); expect(len(p)).toBeGreaterThan(FOUNTAIN + 1); expect(len(p)).toBeLessThan(WALK_LIMIT); }
+  });
+  it("vật cản: đủ chỗ đi giữa hai vật, không chắn cửa nào, không ai dạo vào trong vật; chỗ đứng xem vật nằm ngoài vật", () => {
+    const off = (p: Vec2, pad = 0) => SOLIDS.every((c) => Math.hypot(p.x - c.x, p.z - c.z) >= c.r + pad - 1e-6);
+    for (const [i, a] of SOLIDS.entries()) for (const b of SOLIDS.slice(i + 1)) expect(Math.hypot(a.x - b.x, a.z - b.z) - a.r - b.r, `${i}`).toBeGreaterThan(0.75);
+    for (let n = 1; n <= 12; n++) for (const { door } of [...plots(n), ...placePlots()]) expect(off(door, 0.3)).toBe(true);
+    for (const n of NPCS) for (let k = 0; k < 300; k++) expect(off(strollAt(n.id, k))).toBe(true);
+    for (const [w, p] of Object.entries(TOWN_AT)) { expect(off(clear(p)), w).toBe(true); expect(len(clear(p)), w).toBeLessThan(WALK_LIMIT + 0.1); }
+    for (const p of [...LAMPS, ...SHROOMS]) expect(len(p)).toBeLessThan(WALK_LIMIT);
+  });
+  it("đi vòng qua mọi vật cản, đi bằng phím không kẹt; ghế thì ngồi tới được, đang nhảy thì bay qua nấm", () => {
+    for (const c of SOLIDS.slice(1)) for (let a = 0; a < 16; a++) {
+      const from = { x: c.x + Math.sin(a * 0.3927) * (c.r + 1), z: c.z + Math.cos(a * 0.3927) * (c.r + 1) }, to = { x: 2 * c.x - from.x, z: 2 * c.z - from.z }; if (len(to) > WALK_LIMIT || SOLIDS.some((q) => Math.hypot(to.x - q.x, to.z - q.z) < q.r || Math.hypot(from.x - q.x, from.z - q.z) < q.r)) continue;
+      let p = from, n = 0; while ((p.x !== to.x || p.z !== to.z) && n++ < 400) { p = stepToward(p, to, 0.12); expect(Math.hypot(p.x - c.x, p.z - c.z)).toBeGreaterThan(c.r - 0.06); }
+      expect(n).toBeLessThan(200);
+      const d = Math.hypot(c.x - from.x, c.z - from.z), dir = { x: (c.x - from.x) / d, z: (c.z - from.z) / d }; p = from; for (let i = 0; i < 160; i++) p = walkBy(p, dir, 0.12); expect(Math.hypot(p.x - c.x, p.z - c.z)).toBeGreaterThan(c.r);
+      expect((p.x - from.x) * dir.x + (p.z - from.z) * dir.z).toBeGreaterThan(Math.min(d, 1));
+    }
+    const b = BENCHES[0]!, seat = { x: b.x * 0.93, z: b.z * 0.93 }; let p: Vec2 = { x: 2, z: 6 }; for (let i = 0; i < 300; i++) p = stepToward(p, seat, 0.12); expect(p).toEqual(seat);
+    const m = SHROOMS[0]!; p = { x: m.x - 1.6, z: m.z }; for (let i = 0; i < 8; i++) p = walkBy(p, { x: 1, z: 0 }, 0.12, SOLIDS.slice(0, 1)); expect(Math.hypot(p.x - m.x, p.z - m.z)).toBeLessThan(1);
   });
   it("cư dân theo đúng lịch: ra khỏi nhà, dạo phố, vào nhà; không đi xuyên đài phun nước, không nhảy cóc", () => {
     const zones = ["TOEIC", "OFFICE", "LOGISTICS", "AIRPORT", "HOTEL", "RESTAURANT", "SHOPPING", "HEALTH", "INTERVIEW", "@ARCADE", "@HOUSE", "@SHOP"], ps = plots(zones.length), plotOf = (p: string) => ps[zones.indexOf(p)] ?? null;

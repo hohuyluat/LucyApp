@@ -2,41 +2,51 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, type RefObject } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
-import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
-import { GEO, INK, mat, RAMP } from "./parts";
+import { getTier, grain, natural, type Kind } from "./look";
+import { GEO, mat, roundGeo } from "./parts";
 
 /** Bộ dựng hình cho các game và không gian chủ đề: vòm trời, ánh sáng lóe, hạt, khối bo góc, đá, trứng. Vẫn 100% dựng bằng code, không tải model. */
 
-export interface SkyLook { top: string; mid: string; low: string; sun: string; sunAt: [number, number, number]; stars: number }
+export interface SkyLook { top: string; mid: string; low: string; sun: string; sunAt: [number, number, number]; stars: number; /** lượng mây 0–1 */ cover?: number }
 const SKY_FRAG = `
-uniform vec3 top, mid, low, sunCol, sunDir; uniform float stars; varying vec3 vDir;
+uniform vec3 top, mid, low, sunCol, sunDir; uniform float stars, cover, time; varying vec3 vDir;
 float hash(vec3 p){ return fract(sin(dot(p, vec3(127.1,311.7,74.7)))*43758.5453); }
+float h2(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(h2(i), h2(i+vec2(1,0)), f.x), mix(h2(i+vec2(0,1)), h2(i+vec2(1,1)), f.x), f.y); }
+float fbm(vec2 p){ float a = .5, s = 0.; for (int i = 0; i < OCT; i++) { s += a * noise(p); p = mat2(1.6,1.2,-1.2,1.6) * p; a *= .5; } return s; }
 void main(){
-  vec3 d = normalize(vDir); float h = d.y;
+  vec3 d = normalize(vDir), sd = normalize(sunDir); float h = d.y;
   vec3 c = h > 0. ? mix(mid, top, smoothstep(0., .62, h)) : mix(mid, low, smoothstep(0., .3, -h));
-  float s = max(0., dot(d, normalize(sunDir)));
-  c += sunCol * (pow(s, 7.) * .28 + pow(s, 60.) * .5);
-  c = mix(c, vec3(1., .98, .9), smoothstep(.9962, .9972, s));
+  float s = max(0., dot(d, sd));
+  c += sunCol * (pow(s, 7.) * .24 + pow(s, 60.) * .5);
+  c = mix(c, vec3(1., .98, .9), smoothstep(.9962, .9976, s));
   if (stars > 0. && h > 0.) { vec3 g = floor(d * 90.); float r = hash(g); vec3 f = fract(d * 90.) - .5; c += stars * step(.985, r) * smoothstep(.35, 0., length(f)) * smoothstep(0., .25, h) * 1.4; }
+  if (cover > 0. && h > 0.) {
+    vec2 q = d.xz / (h + .16) * 1.25 + vec2(time * .008, time * .003); float n = fbm(q), k = smoothstep(1.02 - cover, 1.34 - cover, n * 1.35 + .08);
+    float lit = clamp(.55 + (n - fbm(q + sd.xz * .16)) * 2.6, 0., 1.), day = clamp(dot(mid, vec3(.5)), .12, 1.);
+    vec3 cloud = mix(mix(top, mid, .55) * .82 + .1 * day, vec3(1., .985, .96) * (.35 + .72 * day) + sunCol * .12, lit);
+    c = mix(c, cloud, k * smoothstep(.0, .16, h) * .94);
+  }
   gl_FragColor = vec4(c, 1.);
   #include <colorspace_fragment>
 }`;
-/** Vòm trời chuyển màu có mặt trời và sao, luôn đi theo camera; đổi `look` thì chuyển từ từ. Sương mù lấy màu chân trời. */
+/** Vẽ sau mọi vật đặc, nằm ở độ sâu xa nhất: chỉ tốn công ở chỗ nhìn thấy trời.
+ * Vòm trời chuyển màu có mặt trời, sao và mây trôi, luôn đi theo camera; đổi `look` thì chuyển từ từ. Sương mù lấy màu chân trời. */
 export function Sky({ look, near = 40, far = 130, speed = 1.2 }: { look: SkyLook; near?: number; far?: number; speed?: number }) {
-  const ref = useRef<THREE.Mesh>(null), { scene } = useThree();
-  const u = useMemo(() => ({ top: { value: new THREE.Color(look.top) }, mid: { value: new THREE.Color(look.mid) }, low: { value: new THREE.Color(look.low) }, sunCol: { value: new THREE.Color(look.sun) }, sunDir: { value: new THREE.Vector3(...look.sunAt) }, stars: { value: look.stars } }), []);
+  const ref = useRef<THREE.Mesh>(null), { scene } = useThree(), cover = look.cover ?? 0.5;
+  const u = useMemo(() => ({ top: { value: new THREE.Color(look.top) }, mid: { value: new THREE.Color(look.mid) }, low: { value: new THREE.Color(look.low) }, sunCol: { value: new THREE.Color(look.sun) }, sunDir: { value: new THREE.Vector3(...look.sunAt) }, stars: { value: look.stars }, cover: { value: cover }, time: { value: 0 } }), []);
   const want = useMemo(() => ({ top: new THREE.Color(look.top), mid: new THREE.Color(look.mid), low: new THREE.Color(look.low), sun: new THREE.Color(look.sun), dir: new THREE.Vector3(...look.sunAt) }), [look]);
-  const m = useMemo(() => new THREE.ShaderMaterial({ uniforms: u, side: THREE.BackSide, depthWrite: false, depthTest: false, fog: false, vertexShader: "varying vec3 vDir; void main(){ vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }", fragmentShader: SKY_FRAG }), [u]);
+  const m = useMemo(() => new THREE.ShaderMaterial({ uniforms: u, defines: { OCT: getTier() === 2 ? 5 : 3 }, side: THREE.BackSide, depthWrite: false, fog: false, toneMapped: false, vertexShader: "varying vec3 vDir; void main(){ vDir = position; gl_Position = (projectionMatrix * modelViewMatrix * vec4(position, 1.)).xyww; }", fragmentShader: SKY_FRAG }), [u]);
   useLayoutEffect(() => { const f = new THREE.Fog(look.mid, near, far); scene.fog = f; return () => { if (scene.fog === f) scene.fog = null; }; }, [scene, near, far]);
   useEffect(() => () => m.dispose(), [m]);
-  useFrame(({ camera }, raw) => {
+  useFrame(({ camera, clock }, raw) => {
     const k = Math.min(1, Math.min(raw, 0.1) * speed);
-    ref.current?.position.copy(camera.position);
+    ref.current?.position.copy(camera.position); u.time.value = clock.elapsedTime;
     u.top.value.lerp(want.top, k); u.mid.value.lerp(want.mid, k); u.low.value.lerp(want.low, k); u.sunCol.value.lerp(want.sun, k); u.sunDir.value.lerp(want.dir, k);
-    u.stars.value += (look.stars - u.stars.value) * k;
+    u.stars.value += (look.stars - u.stars.value) * k; u.cover.value += (cover - u.cover.value) * k;
     if (scene.fog) scene.fog.color.copy(u.mid.value);
   });
-  return <mesh ref={ref} geometry={GEO.BALL} material={m} scale={60} renderOrder={-10} frustumCulled={false} />;
+  return <mesh ref={ref} geometry={GEO.BALL} material={m} scale={60} renderOrder={50} frustumCulled={false} />;
 }
 
 let glowTex: THREE.CanvasTexture | null = null;
@@ -101,26 +111,26 @@ export function Sparks({ api, max = 220, geo = "BALL" }: { api: RefObject<SparkA
   return <instancedMesh ref={ref} args={[GEO[geo], m, max]} frustumCulled={false} />;
 }
 
-const rounds = new Map<string, THREE.BufferGeometry>();
 type V3 = [number, number, number];
-/** Hộp bo góc (geometry dùng lại theo kích thước). `ink` = bề dày viền mực, 0 = không viền. */
-export function Round({ c, s, r = 0.12, ink = 0.05, glow, opacity, ...rest }: { c: string; s: V3; r?: number; ink?: number; glow?: number; opacity?: number; position?: V3; rotation?: V3 }) {
-  const g = useMemo(() => { const k = `${s}|${r}`; let x = rounds.get(k); if (!x) { x = new RoundedBoxGeometry(...s, 3, Math.min(r, Math.min(...s) * 0.49)); rounds.set(k, x); } return x; }, [s[0], s[1], s[2], r]);
-  return <mesh geometry={g} material={mat(c, glow, opacity)} {...rest}>{ink > 0 && <mesh geometry={g} material={INK} scale={[1 + (ink * 2) / s[0], 1 + (ink * 2) / s[1], 1 + (ink * 2) / s[2]]} />}</mesh>;
+/** Hộp bo góc (geometry dùng lại theo kích thước). */
+export function Round({ c, s, r = 0.12, glow, opacity, m, ...rest }: { c: string; s: V3; r?: number; /** không còn dùng: viền mực kiểu cũ */ ink?: number; glow?: number; opacity?: number; m?: Kind; position?: V3; rotation?: V3 }) {
+  const { ink: _, ...p } = rest as { ink?: number }, solid = !glow && (opacity ?? 1) === 1;
+  return <mesh geometry={roundGeo(s, r, 4)} material={mat(c, glow, opacity, m, grain(s))} castShadow={solid} receiveShadow={solid} {...p} />;
 }
 
-/** Tảng đá nhiều mặt phẳng: chóp ngược gồ ghề làm chân đảo bay. */
-const rock = (seed: number, taper: number) => {
-  const g = new THREE.CylinderGeometry(1, taper, 1, 11, 5), p = g.attributes.position!;
+/** Tán cây: khối tròn lồi lõm từng cụm lá, đường kính ~1. */
+const crown = (seed: number) => {
+  const g = new THREE.IcosahedronGeometry(0.5, 9), p = g.attributes.position!, v = new THREE.Vector3();
   for (let i = 0; i < p.count; i++) {
-    const x = p.getX(i), y = p.getY(i), z = p.getZ(i), a = Math.atan2(z, x), r = Math.hypot(x, z);
-    if (r < 0.001) continue;
-    const n = 1 + 0.16 * Math.sin(a * 3 + seed + y * 5) + 0.1 * Math.sin(a * 7 + seed * 2.3 + y * 9), curve = y < 0.5 ? 1 - 0.25 * (0.5 - y) : 1;
-    p.setXYZ(i, x * n * curve, y, z * n * curve);
+    v.fromBufferAttribute(p, i).normalize(); const { x, y, z } = v;
+    const n = Math.sin(x * 5 + seed) * Math.sin(y * 5.4 + seed * 1.7) * Math.sin(z * 4.8 - seed) * 0.13 + Math.abs(Math.sin(x * 11 + seed * 2) * Math.sin(y * 12 - seed) * Math.sin(z * 10.5 + seed)) * 0.13 + Math.sin(x * 23 + z * 19 + seed) * Math.sin(y * 21 + x * 17) * 0.035;
+    v.multiplyScalar(0.46 * (1 + n)); p.setXYZ(i, v.x, v.y * (y < 0 ? 0.86 : 1), v.z);
   }
-  const f = g.toNonIndexed(); f.computeVertexNormals(); return f;
+  g.computeVertexNormals(); return g;
 };
-export const ROCKS = [rock(1, 0.12), rock(4, 0.25), rock(8, 0.05)];
+export const CROWNS = [crown(1.3), crown(4.1), crown(7.7)];
+/** Cụm lá/hoa. */
+export const Leaves = ({ c, s, k = 0, m = "leaf", ...p }: { c: string; s: number | V3; k?: number; m?: Kind; position?: V3; rotation?: V3 }) => <mesh geometry={CROWNS[k % 3]} material={mat(c, 0, 1, m)} scale={s} castShadow receiveShadow {...p} />;
 
 /** Quả trứng thật sự hình trứng (tiện tròn), cao 2, tâm ở giữa. */
 const eggCurve = Array.from({ length: 25 }, (_, i) => { const t = (i / 24) * Math.PI, y = -Math.cos(t); return new THREE.Vector2(Math.max(0.0001, Math.sin(t) * (0.76 - 0.13 * y)), y); });
@@ -133,19 +143,19 @@ const half = (top: boolean) => {
 };
 export const SHELL_TOP = half(true), SHELL_BOTTOM = half(false);
 
-const eggMats = new Map<string, THREE.MeshToonMaterial>();
+const eggMats = new Map<string, THREE.MeshStandardMaterial>();
 /** Vỏ trứng loang màu có đốm và dải hoa văn. */
-export function eggMat(a: string, b: string, spot: string, gold = false): THREE.MeshToonMaterial {
+export function eggMat(a: string, b: string, spot: string, gold = false): THREE.MeshStandardMaterial {
   const k = `${a}${b}${spot}${gold}`; let m = eggMats.get(k);
   if (m) return m;
   const c = document.createElement("canvas"); c.width = 512; c.height = 256;
   const g = c.getContext("2d")!, r = g.createLinearGradient(0, 0, 0, 256);
-  r.addColorStop(0, a); r.addColorStop(1, b); g.fillStyle = r; g.fillRect(0, 0, 512, 256);
+  r.addColorStop(0, `#${natural(a).getHexString()}`); r.addColorStop(1, `#${natural(b).getHexString()}`); g.fillStyle = r; g.fillRect(0, 0, 512, 256);
   g.fillStyle = spot;
   if (gold) { g.lineWidth = 7; g.strokeStyle = spot; for (const y of [92, 164]) { g.beginPath(); for (let x = 0; x <= 512; x += 8) g.lineTo(x, y + Math.sin((x / 512) * 6.283 * 8) * 13); g.stroke(); } for (let i = 0; i < 8; i++) { g.beginPath(); g.arc(32 + i * 64, 128, 10, 0, 7); g.fill(); } }
   else for (let i = 0; i < 26; i++) { const x = (i * 97) % 512, y = 34 + ((i * 53) % 190), q = 9 + ((i * 7) % 15); for (const dx of [-512, 0, 512]) { g.beginPath(); g.ellipse(x + dx, y, q * 1.05, q, 0, 0, 7); g.fill(); } }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping;
-  m = new THREE.MeshToonMaterial({ map: t, gradientMap: RAMP, emissive: gold ? "#8a5200" : "#000000", emissiveIntensity: gold ? 0.35 : 0 });
+  m = new THREE.MeshStandardMaterial({ map: t, roughness: gold ? 0.25 : 0.42, metalness: gold ? 0.6 : 0, emissive: gold ? "#8a5200" : "#000000", emissiveIntensity: gold ? 0.2 : 0 });
   eggMats.set(k, m); return m;
 }
 

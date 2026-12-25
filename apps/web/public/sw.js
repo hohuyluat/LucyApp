@@ -5,7 +5,7 @@
  * - TUYỆT ĐỐI không cache /api/* (điểm, Xu, phiên) để không bao giờ phục vụ dữ liệu cũ/của người khác.
  * - Cập nhật: SW mới ở trạng thái "waiting"; chỉ kích hoạt khi người dùng bấm "Cập nhật" (postMessage SKIP_WAITING).
  */
-const VERSION = "lucy-sw-v2";
+const VERSION = "lucy-sw-v3";
 const SHELL = ["/offline", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png"];
 
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL))); });
