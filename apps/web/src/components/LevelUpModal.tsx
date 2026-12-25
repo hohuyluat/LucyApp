@@ -14,8 +14,8 @@ export function LevelUpModal({ award, maxLevel, titleOf, onClose }: { award: Awa
       <Confetti />
       <div className="text-center flex flex-col gap-2 items-center">
         <Mascot mood="cheer" size={96} />
-        <h2 className="text-2xl font-extrabold">{reachedMax ? t("levelup.max") : t("levelup.title")}</h2>
-        <p className="text-lg">Lv {award.level_before} → <b>Lv {award.level_after}</b> · {titleOf(award.level_after)}</p>
+        <h2 className="text-2xl font-black text-[var(--primary-dark)]">{reachedMax ? t("levelup.max") : t("levelup.title")}</h2>
+        <p className="text-lg">Lv {award.level_before} → <b className="text-[var(--pink-dark)]">Lv {award.level_after}</b> · {titleOf(award.level_after)}</p>
         <ul className="w-full flex flex-col gap-2 text-left">
           {award.gifts.map((g) => (
             <li key={g.level} className="card inset">

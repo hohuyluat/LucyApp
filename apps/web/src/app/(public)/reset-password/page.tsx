@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { t } from "@/i18n";
 import { api, ApiError } from "@/lib/api";
 import { GameButton } from "@/components/ui/GameButton";
+import { Note } from "@/components/ui/Note";
 
 function Form() {
   const token = useSearchParams().get("token") ?? "";
@@ -21,11 +22,11 @@ function Form() {
   ) : (
     <form className="card flex flex-col gap-3" onSubmit={submit}>
       <label className="flex flex-col gap-1 text-sm">{t("reset.new_password")}<input className="input" type="password" required minLength={8} value={pw} onChange={(e) => setPw(e.target.value)} autoComplete="new-password" /></label>
-      {err && <p role="alert" style={{ color: "var(--bad)" }}>{err}</p>}
+      {err && <Note bad>{err}</Note>}
       <GameButton type="submit" loading={busy} block>{t("reset.submit")}</GameButton>
     </form>
   );
 }
 export default function ResetPage() {
-  return <main id="main" className="flex flex-col gap-3"><h1 className="text-2xl font-extrabold">{t("reset.title")}</h1><Suspense fallback={null}><Form /></Suspense></main>;
+  return <main id="main" className="flex flex-col gap-3"><h1 className="page-title">{t("reset.title")}</h1><Suspense fallback={null}><Form /></Suspense></main>;
 }

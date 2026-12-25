@@ -19,6 +19,9 @@
     "db:kpi": "tsx scripts/kpi.ts",
     "ops": "tsx --env-file=.env.local scripts/ops.ts",
     "db:bootstrap": "tsx scripts/bootstrap.ts",
+    "tex:build": "node scripts/tex-build.mjs",
+    "tv:build": "node scripts/tv-build.mjs",
+    "exam:build": "NODE_OPTIONS=--max-old-space-size=6144 tsx scripts/exam-build.ts",
     "pack:windows": "node scripts/pack/windows.mjs"
   },
   "dependencies": {

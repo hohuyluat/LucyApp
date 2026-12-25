@@ -1,66 +1,87 @@
 "use client";
 import { useEffect, useLayoutEffect, useMemo, useRef, type RefObject } from "react";
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { DoubleSide, MeshBasicMaterial, Object3D, PerspectiveCamera, Vector3, type Group, type InstancedMesh, type Mesh } from "three";
+import { useFrame, useThree } from "@react-three/fiber";
+import { Color, CylinderGeometry, PerspectiveCamera, ShaderMaterial, TorusGeometry, Vector3, type Group, type Mesh } from "three";
 import { t } from "@/i18n";
 import { StageControls, StageOverlay } from "@/components/arcade/StageHud";
 import type { StageProps } from "@/components/arcade/types";
 import { useChoiceKeys, useHeldKeys, useQuest, type Quest } from "@/components/arcade/useQuest";
 import { haptic, playSfx } from "@/lib/sfx";
 import { BABIES, Dragon, MOTHER, STORM, useSpine, type Spine } from "./Dragon";
-import { EGG, eggMat, Glow, ROCKS, SHELL_BOTTOM, SHELL_TOP, Sky, Sparks, Wind, type SkyLook, type SparkApi } from "./kit";
-import { Owl, type OwlMotion } from "./Owl";
-import { Ball, ContextGuard, Cone, GEO, INK, Ink, Lights, mat, PerfGuard, startDpr, Tube, useSign } from "./parts";
+import { EGG, eggMat, Glow, SHELL_BOTTOM, SHELL_TOP, Sky, Sparks, Wind, type SkyLook, type SparkApi } from "./kit";
+import { BOULDER, Bushes, CloudSea, Mountains, seeded, Trees, type TreeAt, type V3 } from "./Nature";
+import { Ball, GEO, Lights, mat, useSign, View } from "./parts";
+import { hero3d } from "./people";
+import { Person, type Motion } from "./Person";
+import { Solid, type Part } from "./Solid";
 
 export const SIGN = ["#1c6fb8", "#6b45d6", "#a85a08", "#b0306a"];
 const EGGS: [string, string, string][] = [["#bfe9ff", "#4aa8ea", "#ffffff"], ["#e6d4ff", "#9a6bea", "#ffffff"], ["#ffe3a3", "#f79a2e", "#fff6dd"], ["#ffd0e4", "#ee5f9c", "#ffffff"]];
 const FAR = -25, NEAR = -9, READY = 750, SHOT = 0.34, SPEED = 26;
 
-interface Realm extends SkyLook { sea: string; grass: string; rock: string; leaf: string; leaf2: string; cloud: string }
-/** Ba miền trời: bình minh → ban ngày → đêm sao, đổi dần theo số câu. */
+interface Realm extends SkyLook { sea: string; grass: string; rock: string; leaf?: string; cloud: string }
+/** Ba buổi: bình minh → ban ngày → đêm trăng, đổi dần theo số câu. */
 const REALMS: Realm[] = [
-  { top: "#3f6fd0", mid: "#ffc49a", low: "#ff9f8a", sun: "#ffb36b", sunAt: [-0.35, 0.16, -1], stars: 0, sea: "#ffb7a0", grass: "#8fcf6a", rock: "#a3705c", leaf: "#ff9db8", leaf2: "#ffc3d3", cloud: "#ffe9dc" },
-  { top: "#1f7fe0", mid: "#a9e4ff", low: "#5cc3ee", sun: "#fff0b8", sunAt: [0.5, 0.5, -1], stars: 0, sea: "#5fc6ee", grass: "#74cc5e", rock: "#9a7657", leaf: "#3fa75c", leaf2: "#62c26d", cloud: "#ffffff" },
-  { top: "#0d1240", mid: "#5a3f9e", low: "#2a2468", sun: "#b9a6ff", sunAt: [0.3, 0.42, -1], stars: 1, sea: "#3a3488", grass: "#3f9c86", rock: "#5c4a86", leaf: "#7be0d0", leaf2: "#b48cf2", cloud: "#8f86d8" },
+  { top: "#7fa0ff", mid: "#ffd0b8", low: "#ffb8b0", sun: "#ffb873", sunAt: [-0.35, 0.16, -1], stars: 0, cover: 0.42, sea: "#ffd0c4", grass: "#7ccb70", rock: "#e8a9b8", cloud: "#fff0ea" },
+  { top: "#2f9dff", mid: "#c2ecff", low: "#b8e8ff", sun: "#fff0c8", sunAt: [0.5, 0.5, -1], stars: 0, cover: 0.42, sea: "#d0f0ff", grass: "#7ccb70", rock: "#d8b8e8", cloud: "#ffffff" },
+  { top: "#2a2a86", mid: "#6a62cf", low: "#4b4aa6", sun: "#cdd3ff", sunAt: [0.3, 0.42, -1], stars: 1, cover: 0.2, sea: "#5a54b8", grass: "#4fb88a", rock: "#8f86d8", leaf: "#5fa8a0", cloud: "#b4aef0" },
 ];
 const realmOf = (i: number) => (i < 4 ? 0 : i < 8 ? 1 : 2);
 
-/** Đảo bay và biển mây trôi ngược về sau lưng. */
+/** Cột núi đá dựng đứng, thân nứt dọc và phân tầng; cao 1, đỉnh ở y = 0, chân rộng hơn đỉnh. */
+const peak = (seed: number) => {
+  const g = new CylinderGeometry(0.74, 1.2, 1, 40, 34), p = g.attributes.position!;
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i) - 0.5, z = p.getZ(i); if (Math.hypot(x, z) < 0.01) { p.setXYZ(i, x, y, z); continue; }
+    const a = Math.atan2(z, x), crack = Math.abs(Math.sin(a * 3.5 + seed + Math.sin(y * 7 + seed) * 0.5)), n = 1 - 0.2 * (1 - crack) ** 4 + 0.09 * Math.sin(a * 2 + seed * 1.7 + y * 4) + 0.05 * Math.sin(a * 5 - y * 9 + seed) + 0.03 * Math.sin(y * 52 + seed + 1.3 * Math.sin(a * 2)) + 0.02 * Math.sin(a * 13 + y * 31);
+    p.setXYZ(i, x * n, y, z * n);
+  }
+  g.computeVertexNormals(); return g;
+};
+const PEAKS = [peak(1), peak(4), peak(8)];
+const LEN = 150;
+/** Núi đá nhô lên khỏi biển mây, trôi ngược về sau lưng. */
 function World({ r }: { r: Realm }) {
-  const isles = useRef<Group>(null), puffs = useRef<InstancedMesh>(null), o = useMemo(() => new Object3D(), []);
-  const list = useMemo(() => Array.from({ length: 11 }, (_, i) => ({ x: (i % 2 ? 1 : -1) * (19 + ((i * 7) % 5) * 5), y: -6 + ((i * 5) % 7) * 2.1, z: (i / 11) * 150, s: 1.6 + ((i * 3) % 4) * 0.9 })), []);
-  useFrame(({ clock }) => {
-    const e = clock.elapsedTime, d = e * SPEED;
-    isles.current?.children.forEach((g, i) => { const it = list[i]!; g.position.set(it.x, it.y + Math.sin(e * 0.7 + i) * 0.4, ((it.z + d * 0.8) % 150) - 132); });
-    const m = puffs.current;
-    if (m) { for (let i = 0; i < 90; i++) { const s = 4 + ((i * 7) % 6) * 1.5; o.position.set(((i * 37) % 120) - 60, -11 - ((i * 3) % 4), (((i * 53) % 150) + d * 0.6) % 150 - 130); o.scale.set(s * 1.7, s * 0.75, s); o.updateMatrix(); m.setMatrixAt(i, o.matrix); } m.instanceMatrix.needsUpdate = true; }
-  });
+  const peaks = useRef<Group>(null);
+  const list = useMemo(() => Array.from({ length: 13 }, (_, i) => {
+    const R = seeded(i + 5), w = 3.4 + ((i * 3) % 4) * 1.1, on = Array.from({ length: 9 }, () => { const a = R() * 6.283, q = Math.sqrt(R()) * w * 0.62; return { x: Math.sin(a) * q, z: Math.cos(a) * q, i }; });
+    return { x: (i % 2 ? 1 : -1) * (19 + ((i * 7) % 5) * 5.5), y: -6.5 + ((i * 5) % 7) * 2.1, z: (i / 13) * LEN, w, trees: on.slice(0, 5 + (i % 3)).map(({ x, z }, k): TreeAt => ({ x, z, y: 0.1, s: 0.8 + R() * 0.55, k: k % 3 === 1 ? i % 3 : 3, c: r.leaf })), bush: [...on.map(({ x, z }) => ({ p: [x * 1.1, 0.1, z * 1.1] as V3, s: 0.9 })), ...Array.from({ length: 8 }, () => { const a = R() * 6.283, y = -1.5 - R() * 7, q = w * (0.76 + -y * 0.013); return { p: [Math.sin(a) * q, y, Math.cos(a) * q] as V3, s: 0.8 + R() * 0.7 }; })] };
+  }), [r.leaf]);
+  useFrame(({ clock }) => { const d = clock.elapsedTime * SPEED * 0.8; peaks.current?.children.forEach((g, i) => { g.position.z = ((list[i]!.z + d) % LEN) - 134; }); });
   return (
     <group>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -13, -60]}><planeGeometry args={[400, 300]} /><meshBasicMaterial color={r.sea} /></mesh>
-      <instancedMesh ref={puffs} args={[GEO.BALL, mat(r.cloud, 0.22), 90]} frustumCulled={false} />
-      <group ref={isles}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -24, -60]}><planeGeometry args={[420, 320]} /><meshBasicMaterial color={r.sea} toneMapped={false} /></mesh><Mountains c={r.mid} r={158} h={34} y={-20} />
+      <CloudSea c={r.cloud} speed={SPEED * 0.6} />
+      <group ref={peaks}>
         {list.map((it, i) => (
-          <group key={i} scale={it.s} rotation={[0, i * 1.7, 0]}>
-            <mesh geometry={ROCKS[i % 3]} material={mat(r.rock)} scale={[2, 3.4, 2]} position={[0, -1.7, 0]} />
-            <mesh geometry={GEO.TUBE} material={mat(r.grass)} scale={[4.15, 0.42, 4.15]} position={[0, 0.06, 0]} /><mesh geometry={GEO.TUBE} material={INK} scale={[4.35, 0.5, 4.35]} position={[0, 0.04, 0]} />
-            <Ball c={r.grass} s={[2.2, 0.9, 1.8]} position={[-0.6, 0.2, 0.5]} />
-            {i % 3 === 0 ? <Ink w={0.08}>{[[-0.7, 1.5], [0.8, 1.15]].map(([x, h]) => <group key={x} position={[x!, 0.2, -0.3]}><Tube c="#e9dcc2" s={[0.5, h! * 2, 0.5]} position={[0, h!, 0]} /><Tube c="#cbb894" s={[0.72, 0.18, 0.72]} position={[0, h! * 2, 0]} /></group>)}</Ink>
-              : <Ink w={0.09}><Tube c="#7d5238" s={[0.3, 1.5, 0.3]} position={[0.5, 0.9, 0]} /><Ball c={r.leaf} s={[1.9, 1.6, 1.8]} position={[0.5, 2.1, 0]} /><Ball c={r.leaf2} s={[1.2, 1, 1.1]} position={[1, 2.75, 0.2]} />{i % 2 === 0 && <Cone c={r.leaf2} s={[1.1, 1.9, 1.1]} position={[-0.9, 1.2, -0.4]} />}</Ink>}
+          <group key={i} position={[it.x, it.y, 0]}>
+            <mesh geometry={PEAKS[i % 3]} material={mat(r.rock, 0, 1, "cliff")} scale={[it.w, 28, it.w]} rotation={[0, i * 1.7, 0]} receiveShadow />
+            <mesh geometry={BOULDER()} material={mat(r.grass, 0, 1, "grass")} scale={[it.w * 0.86, 0.8, it.w * 0.86]} position={[0, -0.28, 0]} rotation={[0, i, 0]} receiveShadow />
+            <Trees at={it.trees} cast={false} /><Bushes at={it.bush} c={r.leaf ? "#4f9f78" : undefined} />
           </group>
         ))}
       </group>
     </group>
   );
 }
+/** Yên cương da đặt trên lưng rồng: chăn lót, yên, dây đai. */
+const SADDLE = (): Part[] => [
+  { g: new CylinderGeometry(0.5, 0.6, 0.86, 28, 1, true, -1.75, 3.5).rotateX(Math.PI / 2).rotateZ(Math.PI / 2).rotateZ(-Math.PI / 2), c: "#8a3b34", m: "fabric", s: 1, p: [0, -0.02, 0] },
+  ...[-0.42, 0.42].map((z): Part => ({ g: new TorusGeometry(z < 0 ? 0.5 : 0.6, 0.022, 8, 40, 3.5).rotateZ(-0.18), c: "#d9a63a", m: "metal", s: 1, p: [0, -0.02, z] })),
+  { g: "BALL", c: "#6b4630", m: "fabric", s: [0.62, 0.2, 0.74], p: [0, 0.51, 0] }, { g: "BALL", c: "#5a3826", m: "fabric", s: [0.56, 0.32, 0.16], p: [0, 0.6, 0.36] }, { g: "BALL", c: "#5a3826", m: "fabric", s: [0.2, 0.3, 0.14], p: [0, 0.6, -0.36] },
+];
 
+/** Bong bóng xà phòng: gần như trong suốt ở giữa, viền óng nhiều màu. */
+const film = (c: string) => new ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { tint: { value: new Color(c) } },
+  vertexShader: "varying vec3 vN, vV; void main(){ vec4 p = modelViewMatrix * vec4(position, 1.); vN = normalize(normalMatrix * normal); vV = normalize(-p.xyz); gl_Position = projectionMatrix * p; }",
+  fragmentShader: "uniform vec3 tint; varying vec3 vN, vV; void main(){ float f = pow(1. - abs(dot(normalize(vN), normalize(vV))), 2.4); vec3 rainbow = .55 + .45 * cos(6.283 * (f * 1.3 + vN.y * .4 + vec3(0., .33, .67))); gl_FragColor = vec4(mix(tint, rainbow, .4), .06 + .6 * f);\n#include <colorspace_fragment>\n}" });
 const PLATE_W = 3.5;
 function Egg({ p, g, i, at, size }: { p: StageProps; g: Quest; i: number; at: [number, number]; size: number }) {
   const word = p.round.options[i]!, isAnswer = word === p.round.answer, chosen = g.done && i === g.hitIdx, good = g.done && isAnswer, bad = chosen && !g.hit;
   const tex = useSign(word, g.done ? (isAnswer ? "#0f7f54" : bad ? "#c81e42" : "#59607c") : g.boss ? "#8a5200" : SIGN[i % 4]!);
   const c = EGGS[i % 4]!, m = g.boss ? eggMat("#fff3b8", "#f5a81c", "#fffbe0", true) : eggMat(...c);
   const egg = useRef<Group>(null), top = useRef<Group>(null), bottom = useRef<Group>(null), bubble = useRef<Mesh>(null), crack = useRef(0);
-  const glass = useMemo(() => new MeshBasicMaterial({ color: g.boss ? "#ffe59a" : "#e4f6ff", transparent: true, opacity: 0.2, depthWrite: false, side: DoubleSide }), [g.boss]);
+  const glass = useMemo(() => film(g.boss ? "#ffe0a0" : "#dcefff"), [g.boss]);
   useEffect(() => () => glass.dispose(), [glass]);
   useFrame(({ clock }, raw) => {
     const dt = Math.min(raw, 0.1), e = clock.elapsedTime;
@@ -74,7 +95,7 @@ function Egg({ p, g, i, at, size }: { p: StageProps; g: Quest; i: number; at: [n
     <group visible={!g.hidden.includes(word)} position={[at[0], at[1], 0]} scale={size}>
       <Glow c={g.boss ? "#ffcf4a" : c[1]} s={6.4} opacity={0.5} />
       <mesh ref={bubble} geometry={GEO.BALL} material={glass}><mesh geometry={GEO.BALL} material={mat("#ffffff", 0.9, 0.85)} scale={[0.16, 0.09, 0.05]} position={[-0.2, 0.28, 0.36]} rotation={[0, 0, 0.6]} /></mesh>
-      <group ref={egg} scale={1.18}><mesh geometry={EGG} material={m} /><mesh geometry={EGG} material={INK} scale={1.06} /></group>
+      <group ref={egg} scale={1.18}><mesh geometry={EGG} material={m} /></group>
       <group ref={top} visible={false} scale={1.18}><mesh geometry={SHELL_TOP} material={m} /></group><group ref={bottom} visible={false} scale={1.18}><mesh geometry={SHELL_BOTTOM} material={m} /></group>
       <mesh position={[0, -1.75, 1.5]} renderOrder={5}><planeGeometry args={[PLATE_W, PLATE_W * 0.422]} /><meshBasicMaterial map={tex} transparent fog={false} depthTest={false} /></mesh>
     </group>
@@ -107,7 +128,7 @@ function Scene({ p, g, live, land }: SceneProps) {
   const at = useMemo<[number, number][]>(() => (tall ? [[-2.75, 7.5], [2.75, 7.1], [-2.75, 2.2], [2.75, 1.8]] : [[-7.1, 3.1], [-2.4, 4.7], [2.4, 3.9], [7.1, 4.9]]).slice(0, n) as [number, number][], [tall, n]);
   const eggs = useRef<Group>(null), hero = useRef<Group>(null), ball = useRef<Group>(null), aim = useRef<Group>(null), foe = useRef<Group>(null);
   const spark = useRef<SparkApi | null>(null), lead = useRef(new Vector3(0, 0.4, 0)), born = useRef(new Vector3(0, 4, NEAR)), flap = useRef(0), foeFlap = useRef(0), shake = useRef(0), out = useRef(0);
-  const motion = useRef<OwlMotion>({ run: 0, air: false, mood: "idle" }), v = useMemo(() => new Vector3(), []);
+  const motion = useRef<Motion>({ run: 0, air: false, mood: "idle", posture: "SIT" }), v = useMemo(() => new Vector3(), []);
   const spine = useSpine(), small = useSpine(1.8), held = useHeldKeys();
   const r = REALMS[realmOf(p.index)]!;
   useLayoutEffect(() => {
@@ -127,7 +148,7 @@ function Scene({ p, g, live, land }: SceneProps) {
     const dt = Math.min(raw, 0.1), e = clock.elapsedTime, L = live.current, H = lead.current;
     const k = held(); if (k.x || k.y) { L.ax = Math.max(-0.95, Math.min(0.95, L.ax + k.x * dt * 1.5)); L.ay = Math.max(-0.5, Math.min(0.85, L.ay + k.y * dt * 1.5)); }
     flap.current += dt * (6 + Math.sin(e * 0.8) * 1.6); foeFlap.current += dt * 5;
-    const hx = L.ax * (tall ? 1.7 : 4.6), hy = 0.1 + L.ay * 1.3 + Math.sin(e * 1.7) * 0.16;
+    const hx = L.ax * (tall ? 1.7 : 4.6), hy = (tall ? 0.1 : 0.75) + L.ay * 1.3 + Math.sin(e * 1.7) * 0.16;
     H.x += (hx - H.x) * Math.min(1, dt * 4.5); H.y += (hy - H.y) * Math.min(1, dt * 4.5);
     if (hero.current) { hero.current.position.set(H.x, H.y, 0); hero.current.rotation.set(-0.08 + L.ay * 0.18, -(hx - H.x) * 0.1 - L.ax * 0.16, -(hx - H.x) * 0.22); }
     // cụm trứng: lao vào từ xa, tiến dần tới gần; trả lời xong thì vụt qua
@@ -167,7 +188,7 @@ function Scene({ p, g, live, land }: SceneProps) {
   const flame = p.state.combo >= 6 ? "#ff5ad0" : p.state.combo >= 3 ? "#ff6a1f" : "#ffb52e";
   return (
     <>
-      <Sky look={r} near={60} far={150} /><Lights sky={r.stars ? "#b9b0ff" : "#fdfbff"} ground={r.sea} sun={r.sun} power={r.stars ? 0.85 : 1} />
+      <Sky look={r} near={52} far={134} /><Lights sky={r.stars ? "#d3ccff" : "#f4fbff"} ground={r.sea} sun={r.sun} power={r.stars ? 0.8 : 1} area={14} />
       <group dispose={null}>
         <World r={r} />{!p.reduced && <Wind />}
         <group ref={eggs}>{p.round.options.map((o, i) => <group key={`${p.round.rid}-${o}`}><Egg p={p} g={g} i={i} at={at[i]!} size={tall ? 1.3 : 1.12} /></group>)}</group>
@@ -175,7 +196,7 @@ function Scene({ p, g, live, land }: SceneProps) {
         <group ref={hero}>
           {p.hopeArmed && <Glow c="#ffd35c" s={9} opacity={0.55} />}
           <Dragon look={MOTHER} spine={spine} flap={flap} open={0.3}>
-            <group position={[0, 0.5, -0.15]} rotation={[0, Math.PI, 0]} scale={0.66}><Owl motion={motion} items={p.equipped} /></group>
+            <group position={[0, 0, -0.12]}><Solid id="saddle" parts={SADDLE} /></group><group position={[0, 0.56, -0.12]} rotation={[0, Math.PI, 0]} scale={0.66}><Person motion={motion} look={hero3d()} items={p.equipped} /></group>
           </Dragon>
         </group>
         <Flock n={p.state.correct} born={born} lead={lead} spine={small} />
@@ -210,10 +231,9 @@ export default function DragonRide({ onLost, ...p }: StageProps & { onLost: () =
   return (
     <div className="egs">
       <div ref={box} className={`eg-field eg3d ${g.done && g.hit ? "flash" : ""} ${g.frozen ? "frozen" : ""}`} onPointerMove={(e) => { if (!g.done && (e.pointerType === "mouse" || e.buttons)) point(e); }} onPointerDown={(e) => { if (g.done) return; point(e); free(); }}>
-        <Canvas flat dpr={startDpr()} camera={{ fov: 50, near: 0.3, far: 220, position: [0, 3.7, 9.5] }} gl={{ antialias: true }} aria-hidden>
+        <View camera={{ fov: 50, near: 0.3, far: 220, position: [0, 3.7, 9.5] }} onLost={onLost} aria-hidden>
           <Scene p={p} g={g} live={live} land={land} />
-          <PerfGuard /><ContextGuard onLost={onLost} />
-        </Canvas>
+        </View>
         <StageOverlay p={p} g={g} bossKey="arcade.boss_nest" finaleKey="arcade.final_boss" />
       </div>
       <StageControls p={p} g={g} choose={shoot} label={t("arcade.spells")} hint={t("arcade.ride_hint")} />

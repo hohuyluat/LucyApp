@@ -8,10 +8,10 @@ import { PwaRegister } from "@/components/PwaRegister";
 
 export const metadata: Metadata = {
   title: t("meta.title"), description: t("meta.description"),
-  manifest: "/manifest.webmanifest", appleWebApp: { capable: true, title: "Lucy", statusBarStyle: "black-translucent" },
+  manifest: "/manifest.webmanifest", appleWebApp: { capable: true, title: "Lucy", statusBarStyle: "default" },
   icons: { icon: [{ url: "/icons/icon-192.png", sizes: "192x192" }, { url: "/icons/icon.svg", type: "image/svg+xml" }], apple: "/icons/apple-touch-icon.png" },
 };
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0b1024" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#fffaf3" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -4,13 +4,14 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { t } from "@/i18n";
-import { api, ApiError, type Me } from "@/lib/api";
+import { api, ApiError, type Me, type Study } from "@/lib/api";
 import { Hud } from "@/components/Hud";
 import { LifeHome } from "@/components/life/LifeHome";
 import { Lesson, type StartData } from "@/components/lesson/Lesson";
 import { useSession } from "@/components/SessionProvider";
 import { SceneBoundary } from "@/components/three/SceneBoundary";
 import { ZoneMap, type ZoneInfo } from "@/components/ZoneMap";
+import { StudyPlan } from "@/components/StudyPlan";
 import { GameButton } from "@/components/ui/GameButton";
 import { Art } from "@/components/ui/Art";
 import { Icon } from "@/components/ui/Icon";
@@ -23,6 +24,7 @@ interface HomeRes {
   zones: ZoneInfo[];
   in_progress: { zone: string } | null;
   goal: { xp: number; target: number; coins: number; done: boolean };
+  study: Study;
 }
 // Three.js chỉ tải khi thật sự mở thị trấn 3D, không làm nặng lần mở đầu
 const Town = dynamic(() => import("@/components/three/Town"), { ssr: false, loading: () => <TownLoading /> });
@@ -61,14 +63,18 @@ export default function Home() {
     </div>
   );
   const map = home && !empty && <ZoneMap zones={home.zones} busy={busy} myLevel={me.level.level} current={home.in_progress?.zone} onPick={(z) => router.push(`/zone/${z}`)} />;
+  // bỏ lỡ nhiều từ thì nút Ôn đứng trước (đổi thứ tự thật, không đảo bằng CSS, để phím Tab đi đúng như mắt thấy)
+  const behind = !!home?.study.behind;
+  const playBtn = <GameButton variant={behind ? "alt" : "warn"} size="lg" className="town-play" loading={busy} onClick={() => play()}><Icon name="play" size={24} fill stroke={1} /><span>{home?.in_progress ? t("home.continue") : t("home.play_random")}</span></GameButton>;
+  const reviewBtn = !!home?.study.due && <Link href="/review" className={`btn3d lg town-play ${behind ? "warn" : "purple"}`}><Art emoji="🧠" size={24} /><span>{t("review.cta", { n: home.study.due })}</span></Link>;
   if (view.on && !empty) return (
     <main id="main" className="absolute inset-0">
       {err && <p role="alert" className="town-err">{err} <button className="underline min-h-[44px]" onClick={() => void load()}>{t("common.retry")}</button></p>}
       {home ? (
         <SceneBoundary fallback={map} onFail={markView3DFailed}>
           <Town zones={home.zones} busy={busy} current={home.in_progress?.zone} equipped={me.equipped} streak={me.streak.current} arcade={me.flags.arcade_enabled} shop={me.flags.shop_enabled} sfx={me.settings.sfx}
-            top={<PlayerCard me={me} goal={home.goal} pct={pct} week={home.week} />}
-            action={<GameButton variant="warn" size="lg" className="town-play" loading={busy} onClick={() => play()}><Icon name="play" size={24} fill stroke={1} /><span>{home.in_progress ? t("home.continue") : t("home.play_random")}</span></GameButton>} />
+            top={<PlayerCard me={me} study={home.study} goal={home.goal} pct={pct} week={home.week} />}
+            action={<div className="town-acts">{behind ? <>{reviewBtn}{playBtn}</> : <>{playBtn}{reviewBtn}</>}</div>} />
         </SceneBoundary>
       ) : !err && <TownLoading />}
     </main>
@@ -91,6 +97,7 @@ export default function Home() {
               </div>
             </div>
           )}
+          {home && !empty && <section className="card" aria-labelledby="plan-h"><h2 id="plan-h" className="font-extrabold mb-2">{t("review.plan_title")}</h2><StudyPlan study={home.study} /></section>}
           {goal && goal.target > 0 && (
             <section className="card flex items-center gap-4" aria-label={t("home.goal_title")}>
               <div className="goal-ring" style={{ ["--p" as string]: pct }}><Art emoji={goal.done ? "🏆" : "⭐"} size={34} /></div>
@@ -114,6 +121,12 @@ export default function Home() {
               </ol>
             </section>
           )}
+          {me.flags.exam_enabled && (
+            <Link href="/exam" className="nav-item card !text-left">
+              <Art emoji="📋" size={56} />
+              <span className="flex-1 min-w-0"><span className="block text-lg" style={{ color: "var(--ink)" }}>{t("home.exam_title")}</span><span className="block text-sm font-normal muted">{t("home.exam_desc")}</span></span>
+            </Link>
+          )}
           {me.flags.arcade_enabled && (
             <Link href="/arcade" className="nav-item card monster-theme !text-left">
               <Art emoji="🐉" size={56} />
@@ -135,7 +148,7 @@ export default function Home() {
 }
 
 /** Thẻ người chơi nổi trên thế giới 3D: level, XP, chuỗi ngày, Xu; bấm mũi tên để xem mục tiêu và tuần này. */
-function PlayerCard({ me, goal, pct, week }: { me: Me; goal: HomeRes["goal"]; pct: number; week: HomeRes["week"] }) {
+function PlayerCard({ me, study, goal, pct, week }: { me: Me; study: Study; goal: HomeRes["goal"]; pct: number; week: HomeRes["week"] }) {
   const [more, setMore] = useState(false);
   const L = me.level;
   return (
@@ -152,6 +165,7 @@ function PlayerCard({ me, goal, pct, week }: { me: Me; goal: HomeRes["goal"]; pc
         {more && (
           <div id="town-today" className="flex flex-col gap-3 pt-3">
             <div className="text-sm muted">{t("hud.rank")}: <b style={{ color: "var(--warn)" }}>{L.title}</b> · {L.isMax ? t("hud.peak") : `${L.xpInLevel}/${L.xpForNext} XP`}</div>
+            <StudyPlan study={study} />
             {goal.target > 0 && (
               <div className="flex items-center gap-3">
                 <div className="goal-ring" style={{ ["--p" as string]: pct }}><Art emoji={goal.done ? "🏆" : "⭐"} size={30} /></div>

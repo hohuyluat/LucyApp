@@ -21,8 +21,8 @@ const MCQ = new Set<Question["type"]>(["MEANING", "REVERSE", "LISTEN", "CLOZE", 
  * (đáp án đúng + giải thích + nút Tiếp). Phím 1–4 chọn đáp án; nút Tiếp tự nhận focus nên Enter đi tiếp.
  * Điểm/combo do engine+server tính — UI chỉ hiển thị chuỗi đúng liên tiếp.
  */
-export function GameShell({ questions, start = 0, initial = [], unlimited, showText = false, sfx = true, practice = false, captions, onProgress, onFinish, onExit }: {
-  questions: Question[]; start?: number; initial?: AnswerIn[]; unlimited: boolean; showText?: boolean; sfx?: boolean; practice?: boolean; captions?: Record<string, string>;
+export function GameShell({ questions, start = 0, initial = [], unlimited, showText = false, sfx = true, practice = false, finishLabel, captions, onProgress, onFinish, onExit }: {
+  questions: Question[]; start?: number; initial?: AnswerIn[]; unlimited: boolean; showText?: boolean; sfx?: boolean; practice?: boolean; /** chữ trên nút của câu cuối */ finishLabel?: string; captions?: Record<string, string>;
   onProgress?: (i: number, a: AnswerIn[]) => void; onFinish: (a: AnswerIn[]) => void; onExit?: () => void;
 }) {
   const [i, setI] = useState(Math.min(start, questions.length - 1));
@@ -109,7 +109,7 @@ export function GameShell({ questions, start = 0, initial = [], unlimited, showT
           </div>
           <div className="flex gap-2 items-center shrink-0">
             {!practice && <ReportButton wordId={q.word_id} />}
-            <GameButton ref={nextRef} variant={correct ? "good" : "bad"} onClick={next}>{i + 1 >= questions.length ? t("game.finish") : t("game.next")}</GameButton>
+            <GameButton ref={nextRef} variant={correct ? "good" : "bad"} onClick={next}>{i + 1 >= questions.length ? finishLabel ?? t("game.finish") : t("game.next")}</GameButton>
           </div>
         </div>
       )}

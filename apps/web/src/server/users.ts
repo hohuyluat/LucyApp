@@ -32,7 +32,7 @@ export function buildUser(n: NewUser): Omit<UserDoc, "_id"> {
     wallet: { coins: 0, gems: 0 },
     daily: { date: localDate(now, n.timezone ?? "Asia/Ho_Chi_Minh"), coins_earned: 0, xp_earned: 0 },
     streak: { current: 0, longest: 0, last_completed_date: null, freeze_shields: 0 },
-    stats: { lessons_completed: 0, words_learned: 0 },
+    stats: { lessons_completed: 0 },
     settings: { music: true, sfx: true, timezone: n.timezone ?? "Asia/Ho_Chi_Minh" },
     onboarding: { completed_at: null },
     consent: { terms_version: "1", accepted_at: now },

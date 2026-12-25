@@ -1,9 +1,9 @@
 import type { ClientSession, ObjectId } from "mongodb";
-import { applyDailyCap, levelFromXp, levelUpRewards } from "@lucy/game-engine";
+import { applyDailyCap, levelFromXp, levelUpRewards, onLessonCompleted } from "@lucy/game-engine";
 import type { AppConfig } from "@lucy/schemas";
 import type { Database, UserDoc } from "./db";
 import { credit, type WalletTxType } from "./wallet";
-import { grantItem } from "./inventory";
+import { consumeItem, grantItem } from "./inventory";
 
 export interface Gift {
   level: number;
@@ -74,6 +74,37 @@ export async function awardProgress(
     { session: s },
   );
   return { xp_gained: p.xp, coins_gained: granted, coins_capped: capped, level_before: levelBefore, level_after: levelAfter, total_xp: totalXp, gifts, xp_today: xpToday, goal_xp: goal, goal_reached: goalReached, goal_coins: goalCoins };
+}
+
+export interface StudyDay { current: number; longest: number; shields_used: number; broke: boolean; milestones: { milestone: number; coins: number }[] }
+
+/**
+ * Ghi nhận "hôm nay có học" vào chuỗi ngày, TRONG transaction của người gọi. Bài học và phiên ôn tập dùng chung.
+ * Cùng ngày gọi nhiều lần không đếm đôi; `refId` (phiên) là khóa chống trừ Khiên hai lần.
+ */
+export async function completeStudyDay(database: Database, s: ClientSession, user: UserDoc, cfg: AppConfig, p: { today: string; refId: string; now?: Date }): Promise<StudyDay> {
+  const table = cfg.economy.streak_milestones;
+  const upd = onLessonCompleted(user.streak, p.today, Object.keys(table).map(Number));
+  const milestones: StudyDay["milestones"] = [];
+  for (const m of upd.milestonesReached) {
+    const coins = table[String(m)] ?? 0;
+    if (coins > 0) await credit(database, s, { userId: user._id, amount: coins, type: "EARN_STREAK_MILESTONE", key: `STREAK:${user._id}:${m}`, ref: { milestone: m }, now: p.now });
+    milestones.push({ milestone: m, coins });
+  }
+  await database.c.users.updateOne({ _id: user._id }, { $set: { streak: upd.state } }, { session: s });
+  if (upd.shieldsUsed > 0) {
+    // US-6.9 #3: Khiên bị trừ tự động qua consumeItem (chỉ trừ số đang có trong kho)
+    const owned = (await database.c.user_inventory.findOne({ user_id: user._id, sku: "SHIELD_STREAK" }, { session: s }))?.quantity ?? 0;
+    const n = Math.min(owned, upd.shieldsUsed);
+    if (n > 0) await consumeItem(database, s, { userId: user._id, sku: "SHIELD_STREAK", qty: n, key: `SHIELD:${user._id}:${p.refId}`, ref: { session_id: p.refId }, now: p.now });
+  }
+  return { current: upd.state.current, longest: upd.state.longest, shields_used: upd.shieldsUsed, broke: upd.brokeStreak, milestones };
+}
+
+export async function trackStudyDay(database: Database, user: Pick<UserDoc, "_id" | "settings">, d: StudyDay | undefined, now?: Date): Promise<void> {
+  const { track } = await import("./analytics");
+  if (d?.broke) await track(database, "streak_broken", user, {}, { now });
+  if (d?.shields_used) await track(database, "shield_used", user, { count: d.shields_used }, { now });
 }
 
 export type { ObjectId };

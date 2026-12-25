@@ -37,6 +37,9 @@ pnpm --filter web ops show | flag <tên> <bool> | access <tên> <bool> | invites
 pnpm --filter web make-admin <email> [--revoke]    # admin chỉ cấp qua CLI
 pnpm --filter web content <build|load|qa|review|publish|unpublish|list|licenses>   # kho nội dung (EPIC-02)
 pnpm --filter web exec tsx --env-file=.env.local scripts/loadtest.ts --users 200 --rps 50 --seconds 60   # tải (xem load/README.md)
+pnpm --filter web content import-open [--dry-run]   # dựng bài từ vựng nháp từ nguồn mở (nghĩa phải khớp hai nguồn)
+pnpm --filter web content publish-drafts --skip-review --reason "…"  # phát hành bài nháp không duyệt tay: chỉ khi chủ sản phẩm quyết
+pnpm --filter web exam:build [--no-photos]         # dựng lại kho luyện đề (src/content/exam.json, public/exam) từ nguồn mở
 pnpm --filter web content import-zones [--dry-run]  # dựng bài nháp cho từng vùng từ nguồn mở (cần content/.cache/open)
 pnpm --filter web content translate-export|translate-import [file.csv]  # bản dịch bài báo do NGƯỜI dịch
 pnpm --filter web world:build                      # dựng lại từ vựng + hội thoại của thị trấn (src/content/world.json)
@@ -54,4 +57,6 @@ Vận hành/phát hành: `docs/runbooks/` (launch-checklist, rollback, incidents
 - Test trình duyệt ở `apps/web/e2e/`: chọn phần tử theo role/tên truy cập (đừng dùng CSS); người dùng test tạo trực tiếp qua `register()` (helpers.ts) để khỏi dính rate-limit đăng ký.
 - `ms` (thời gian trả lời) tính bằng `performance.now()` và kẹp [0, 600000]; `Date.now()` có thể nhảy lùi làm server từ chối cả chặng.
 - Thế giới sống (`docs/08-living-world.md`): vật chạm được bọc `<Touch w="từ">`; từ mới của một nơi phải có vật 3D (`test/touch.test.ts`).
+- Ôn tập (`src/server/review.ts`, `docs/09-upgrade-plan.md`): từ chỉ lên bậc khi ĐÃ tới hạn; ghi nhận ngày học qua `completeStudyDay` (`progress.ts`), không tự sửa `streak`.
+- Luyện đề (`src/server/exam.ts`, luật dựng đề ở `packages/content/src/exam/`, `docs/09-upgrade-plan.md` mục 8): đáp án và giải thích không gửi về máy trước khi nộp; Nói/Viết không ghi DB. Đừng sửa tay `exam.json`: sửa luật rồi `exam:build`; luật mới phải có đúng 3 phương án chắc chắn sai và một dòng trong bảng `S` của `exam.test.ts`.
 - Bộ class 3D UI: `.btn3d`, `.card`, `.pill`, `.bar` trong `apps/web/src/app/globals.css` (US-3.1/3.2 sẽ mở rộng).

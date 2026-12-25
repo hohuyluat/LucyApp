@@ -33,8 +33,8 @@ export function toCsv(rows: (string | number | null | undefined)[][]): string {
   return rows.map((r) => r.map(esc).join(",")).join("\n") + "\n";
 }
 
-export function parseCsvObjects(text: string): { header: string[]; records: { line: number; data: Record<string, string> }[] } {
-  const rows = parseCsv(text);
+export function parseCsvObjects(text: string, delimiter = ","): { header: string[]; records: { line: number; data: Record<string, string> }[] } {
+  const rows = parseCsv(text, delimiter);
   const header = (rows[0] ?? []).map((h) => h.trim());
   const records = rows.slice(1).map((r, i) => ({ line: i + 2, data: Object.fromEntries(header.map((h, j) => [h, (r[j] ?? "").trim()])) }));
   return { header, records };

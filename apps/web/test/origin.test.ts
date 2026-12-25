@@ -21,4 +21,11 @@ describe("checkOrigin", () => {
     expect(() => checkOrigin(post("http://192.168.1.20:3000"))).toThrow();
     expect(() => checkOrigin(post("http://localhost:3000"))).not.toThrow();
   });
+  it("production: nhận thêm địa chỉ khai báo ở APP_ORIGIN_EXTRA, địa chỉ khác vẫn bị chặn", () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("APP_ORIGIN_EXTRA", "http://192.168.1.20:3000/, http://127.0.0.1:3000");
+    resetEnvCache();
+    for (const o of ["http://192.168.1.20:3000", "http://127.0.0.1:3000", "http://localhost:3000"]) expect(() => checkOrigin(post(o))).not.toThrow();
+    for (const o of ["http://192.168.1.20:4000", "http://192.168.1.21:3000", "https://192.168.1.20:3000", "http://evil.example", "null", undefined]) expect(() => checkOrigin(post(o, "evil.example"))).toThrow();
+  });
 });

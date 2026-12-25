@@ -15,6 +15,8 @@ export interface WorldPlan {
   places: Record<string, string[]>;
   actions: string[];
   foods: string[];
+  /** tính từ tả cảm giác của Lucy */
+  feelings?: string[];
   /** từ → nghĩa phải chọn và loại từ. Nghĩa phải có thật: là một cụm trong Wiktionary, hoặc xuất hiện trong ≥ MIN_EVIDENCE bản dịch Tatoeba của câu chứa từ đó */
   hints: Record<string, { vi?: string; pos?: Word["pos"]; skip?: boolean }>;
   scenes: { id: string; place: string; npc: string; when?: string[]; turns: ["npc" | "you", string][] }[];
@@ -84,6 +86,7 @@ export function buildWorld(inp: WorldInput): WorldBuild {
   for (const z of ["HOME", "TOWN"]) for (const w of plan.places[z] ?? []) add(w, z, "noun");
   for (const w of plan.foods) add(w, "HOME", "noun");
   for (const w of plan.actions) if (!zoneOf.has(w)) add(w, "HOME", "verb");
+  for (const w of plan.feelings ?? []) if (!zoneOf.has(w)) add(w, "HOME", "adj");
   for (const [z, ws] of Object.entries(inp.topics)) for (const w of ws) if (!zoneOf.has(w)) zoneOf.set(w, z);
 
   const byToken = new Map<string, SentenceCandidate[]>();
@@ -139,6 +142,6 @@ export function buildWorld(inp: WorldInput): WorldBuild {
     const turns = s.turns.map(([who, en]) => { const l = lines.get(lineKey(en)); if (!l) missing.push({ what: `${s.id}: ${en}`, reason: "câu không có trong nguồn" }); return l ? { who, ...l } : null; });
     if (turns.every((x): x is SceneTurn => !!x)) scenes.push({ id: s.id, place: s.place, npc: s.npc, when: s.when ?? [], turns });
   }
-  const places = Object.fromEntries([...Object.entries(plan.places), ["ACTIONS", plan.actions], ["FOODS", plan.foods]].map(([k, ws]) => [k, (ws as string[]).filter((w) => have.has(w))]));
+  const places = Object.fromEntries([...Object.entries(plan.places), ["ACTIONS", plan.actions], ["FOODS", plan.foods], ["FEELINGS", plan.feelings ?? []]].map(([k, ws]) => [k, (ws as string[]).filter((w) => have.has(w))]));
   return { words, places, scenes, missing };
 }

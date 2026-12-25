@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AppConfigSchema, DEFAULT_CONFIG, LessonSchema, RegisterBody, SubmitStageBody, PurchaseBody, buildDevFixtureLessons, DEV_FIXTURE_LICENSE } from "../src";
+import { AppConfigSchema, DEFAULT_CONFIG, LessonSchema, RegisterBody, SubmitStageBody, PurchaseBody, buildDevFixtureLessons, DEV_FIXTURE_LICENSE, ExamFinishBody, ExamItemSchema, ExamStartBody } from "../src";
 
 describe("app_config", () => {
   it("giá trị mặc định hợp lệ và khớp PRD", () => {
@@ -7,7 +7,12 @@ describe("app_config", () => {
     const e = DEFAULT_CONFIG.economy;
     expect([e.daily_coin_cap, e.stage_coins, e.chest_coins, e.welcome_coins]).toEqual([200, 15, 30, 50]);
     expect(DEFAULT_CONFIG.levels.max_level).toBe(30);
-    expect(DEFAULT_CONFIG.flags).toEqual({ shop_enabled: true, arena_enabled: false, leaderboard_enabled: false, payments_enabled: false, arcade_enabled: true, world3d_enabled: true, life_enabled: true });
+    expect(DEFAULT_CONFIG.flags).toEqual({ shop_enabled: true, arena_enabled: false, leaderboard_enabled: false, payments_enabled: false, arcade_enabled: true, world3d_enabled: true, life_enabled: true, exam_enabled: true });
+    expect([DEFAULT_CONFIG.exam.minutes, DEFAULT_CONFIG.exam.rewarded_runs_per_day]).toEqual([[10, 15, 20], 6]);
+  });
+  it("cấu hình cũ chưa có phần luyện đề vẫn đọc được, nhận giá trị mặc định", () => {
+    const { exam: _e, ...old } = DEFAULT_CONFIG;
+    expect(AppConfigSchema.parse(old).exam).toEqual(DEFAULT_CONFIG.exam);
   });
   it("từ chối cấu hình sai", () => {
     expect(AppConfigSchema.safeParse({ ...DEFAULT_CONFIG, levels: { ...DEFAULT_CONFIG.levels, max_level: 0 } }).success).toBe(false);
@@ -29,6 +34,25 @@ describe("nội dung", () => {
     expect(LessonSchema.safeParse({ ...l, words: l.words.slice(0, 14) }).success).toBe(false);
     const noLicense = { ...l, words: l.words.map((w, i) => (i ? w : { ...w, examples: [{ ...w.examples[0]!, source: { type: "X", license: "", attribution: "a" } }] })) };
     expect(LessonSchema.safeParse(noLicense).success).toBe(false);
+  });
+});
+
+describe("luyện đề", () => {
+  const source = { type: "X", id: "1", license: "CC BY 4.0", attribution: "a" };
+  const item = { id: "P5-1", part: 5, questions: [{ q: "A _____ b.", options: ["x", "y", "z"], answer: 1, note: "vì" }], source };
+  const withQ = (q: object) => ({ ...item, questions: [{ ...item.questions[0], ...q }] });
+  it("câu hỏi phải có đáp án trong phạm vi, lựa chọn khác nhau, có giải thích và giấy phép", () => {
+    expect(ExamItemSchema.safeParse(item).success).toBe(true);
+    expect(ExamItemSchema.safeParse(withQ({ answer: 3 })).success).toBe(false);
+    expect(ExamItemSchema.safeParse(withQ({ options: ["x", "X ", "z"] })).success).toBe(false);
+    expect(ExamItemSchema.safeParse(withQ({ note: "" })).success).toBe(false);
+    expect(ExamItemSchema.safeParse({ ...item, source: { ...source, license: "" } }).success).toBe(false);
+  });
+  it("yêu cầu làm bài/nộp bài sai dạng bị từ chối", () => {
+    expect(ExamStartBody.safeParse({ section: "P5", minutes: 10 }).success).toBe(true);
+    expect(ExamStartBody.safeParse({ section: "P8", minutes: 10 }).success).toBe(false);
+    expect(ExamFinishBody.safeParse({ run_id: "r", answers: [{ qid: "P5-1:0", pick: null }] }).success).toBe(true);
+    expect(ExamFinishBody.safeParse({ run_id: "r", answers: [{ qid: "P5-1:0", pick: 4 }] }).success).toBe(false);
   });
 });
 

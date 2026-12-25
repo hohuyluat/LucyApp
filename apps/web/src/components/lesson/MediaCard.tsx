@@ -7,7 +7,7 @@ import { trackClient } from "@/lib/events";
 import { GameButton } from "@/components/ui/GameButton";
 import { Art } from "@/components/ui/Art";
 
-const POS_COLOR: Record<string, string> = { noun: "#38bdf8", verb: "#22c55e", adj: "#f59e0b", adv: "#c084fc", prep: "#f472b6", conj: "#2dd4bf", phrase: "#fb923c" };
+const POS_COLOR: Record<string, string> = { noun: "var(--sky)", verb: "var(--mint)", adj: "var(--butter)", adv: "var(--zone-interview)", prep: "var(--zone-hotel)", conj: "var(--zone-health)", phrase: "var(--zone-restaurant)" };
 export type FallbackReason = "ERROR" | "TIMEOUT" | "OFFLINE" | "BLOCKED" | "BROKEN";
 // 2/5: tham số/HTML5; 100: video bị xóa/riêng tư; 101/150/152: chủ video cấm nhúng; 153: lỗi cấu hình player (thiếu Referer/nhúng bị hạn chế)
 const YT_ERRORS = new Set([2, 5, 100, 101, 150, 152, 153]);
@@ -26,9 +26,9 @@ export function MediaCard({ word, sfx = true, size = "lg" }: { word: Word; sfx?:
         <div className={size === "lg" ? "bob" : ""}><Art emoji={img.emoji} size={px} /></div>
       ) : img.kind === "PHOTO" && imgOk ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={img.url} alt="" width={px} height={px} loading="lazy" decoding="async" onError={() => setImgOk(false)} style={{ width: px, height: px, objectFit: "cover", borderRadius: 16, background: "#0b1220" }} />
+        <img src={img.url} alt="" width={px} height={px} loading="lazy" decoding="async" onError={() => setImgOk(false)} style={{ width: px, height: px, objectFit: "cover", borderRadius: 16, background: "var(--card-2)" }} />
       ) : (
-        <div aria-hidden style={{ width: px, height: px, borderRadius: 16, background: POS_COLOR[word.pos] ?? "#64748b", color: "#0b1220", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: px * 0.26, padding: 6, textAlign: "center", overflow: "hidden" }}>{word.word}</div>
+        <div aria-hidden style={{ width: px, height: px, borderRadius: 16, background: POS_COLOR[word.pos] ?? "var(--track)", color: "var(--ink)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: px * 0.26, padding: 6, textAlign: "center", overflow: "hidden" }}>{word.word}</div>
       )}
       </div>
       <GameButton variant="purple" className="px-8" onClick={() => { if (!playWord(word, sfx)) speakText(word.word); }} aria-label={t("card.listen_word", { word: word.word })}><Art emoji="🔊" size={22} />{t("card.listen")}</GameButton>
@@ -69,8 +69,8 @@ export function ChallengeFrame({ word, onFallback }: { word: Word; onFallback: (
   const src = `https://www.youtube-nocookie.com/embed/${clip.youtube_id}?start=${Math.floor(clip.start_sec)}&end=${Math.ceil(clip.end_sec)}&rel=0&playsinline=1&modestbranding=1&enablejsapi=1&cc_load_policy=0${run > 0 ? "&autoplay=1" : ""}${muted ? "&mute=1" : ""}`;
   return (
     <div>
-      <div style={{ border: "5px solid #f59e0b", borderBottomWidth: 10, background: "#fff7d6", borderRadius: 16, padding: 6 }}>
-        <div style={{ position: "relative", aspectRatio: "16 / 9", background: "#000", borderRadius: 8, overflow: "hidden" }}>
+      <div style={{ border: "5px solid var(--butter)", borderBottomWidth: 10, background: "var(--card-2)", borderRadius: 16, padding: 6 }}>
+        <div style={{ position: "relative", aspectRatio: "16 / 9", background: "var(--ink)", borderRadius: 8, overflow: "hidden" }}>
           <iframe
             key={run} ref={frame} src={src} title={t("video.title", { word: word.word })} loading="lazy"
             allow="autoplay; encrypted-media; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin"
@@ -106,9 +106,9 @@ export function InteractiveSubtitle({ word }: { word: Word }) {
       <p className="text-lg leading-relaxed" lang="en">
         {tokens.map((tk, i) => tk.trim() === "" ? tk : (
           <span key={i} style={{ position: "relative" }}>
-            <button className="underline decoration-dotted" style={{ background: isTarget(tk) ? "#facc15" : "transparent", color: isTarget(tk) ? "#1f1300" : "inherit", borderRadius: 6, padding: "0 2px", minHeight: 28 }} onClick={() => { setOpen(open === `${i}` ? null : `${i}`); if (!isTarget(tk)) speakText(tk.replace(/[^\w'-]/g, "")); }} aria-expanded={open === `${i}`}>{tk}</button>
+            <button className="underline decoration-dotted" style={{ background: isTarget(tk) ? "var(--butter)" : "transparent", color: isTarget(tk) ? "var(--butter-ink)" : "inherit", borderRadius: 6, padding: "0 2px", minHeight: 28 }} onClick={() => { setOpen(open === `${i}` ? null : `${i}`); if (!isTarget(tk)) speakText(tk.replace(/[^\w'-]/g, "")); }} aria-expanded={open === `${i}`}>{tk}</button>
             {open === `${i}` && isTarget(tk) && (
-              <span role="dialog" aria-label={word.word} className="card pop" style={{ position: "absolute", zIndex: 5, left: 0, top: "100%", minWidth: 180, background: "var(--card-2)", color: "var(--ink)", boxShadow: "0 8px 24px #000a" }}>
+              <span role="dialog" aria-label={word.word} className="card pop" style={{ position: "absolute", zIndex: 5, left: 0, top: "100%", minWidth: 180, background: "var(--card-2)", color: "var(--ink)", boxShadow: "var(--float)" }}>
                 <b>{word.word}</b> {word.phonetic && <span className="muted">{word.phonetic}</span>}<br />{word.meaning_vi}<br />
                 <button className="underline text-sm" onClick={() => playWord(word)}>🔊 {t("card.listen")}</button>
               </span>

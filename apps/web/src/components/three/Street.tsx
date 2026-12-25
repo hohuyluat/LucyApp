@@ -1,0 +1,19 @@
+"use client";
+import { useRef } from "react";
+import { useFrame } from "@react-three/fiber";
+import { DoubleSide, MeshStandardMaterial, type Group } from "three";
+import { Glow } from "./kit";
+import { Bushes, Pool } from "./Nature";
+import { Blob, Box, Disc, GEO, mat, Ball, Tube } from "./parts";
+import { gable, Solid, turned, type Part, type V3 } from "./Solid";
+
+/** Đồ ngoài phố dùng chung cho thị trấn và các trò chơi: đài phun nước, ghế dài, đèn đường, nấm, nhà ở. */
+/** Bể đá và cột phun của đài phun nước (nước: `BasinWater`, tia: `Jets`). */
+export const Basin = () => <Solid id="fountain" parts={() => [{ g: turned("basin", [[2.6, 0], [2.58, 0.1], [2.42, 0.22], [2.46, 0.64], [2.58, 0.74], [2.52, 0.8], [2.24, 0.8], [2.18, 0.72], [2.15, 0.3]], 56), c: "#fff0de", m: "blocks", s: 1 }, { g: turned("pedestal", [[0.62, 0.3], [0.6, 0.5], [0.36, 0.66], [0.26, 1.1], [0.22, 1.66], [0.34, 1.86], [0.9, 2.06], [1.06, 2.24], [1.02, 2.3], [0.92, 2.24], [0.3, 2.12], [0, 2.12]], 40), c: "#fff6e8", m: "plaster", s: 1 }, { g: "TUBE", c: "#7fd8e8", m: "slab", s: [4.5, 0.1, 4.5], p: [0, 0.3, 0] }]} />;
+export const BasinWater = ({ night = false }: { night?: boolean }) => <><Pool s={4.36} c="#3fc0e0" sky={night ? "#8a86e0" : "#dcf6ff"} f={2.2} k={0.12} position={[0, 0.62, 0]} /><Pool s={1.86} c="#3fc0e0" sky={night ? "#8a86e0" : "#dcf6ff"} f={3} k={0.12} position={[0, 2.23, 0]} /></>;
+export const Bench = () => <><Blob r={1.1} /><Solid id="bench" parts={() => [...[-0.24, -0.08, 0.08, 0.24].map((z): Part => ({ c: "#ff9f6b", s: [2.1, 0.07, 0.13], p: [0, 0.52, z] })), ...[0.74, 0.93, 1.12].map((y): Part => ({ c: "#ff9f6b", s: [2.1, 0.14, 0.05], p: [0, y, -0.34 - (y - 0.74) * 0.2], r: [-0.18, 0, 0] })), ...[-0.85, 0.85].flatMap((x): Part[] => [{ c: "#3fa796", m: "metal", s: [0.08, 0.5, 0.08], p: [x, 0.25, 0.24] }, { c: "#3fa796", m: "metal", s: [0.08, 1.2, 0.08], p: [x, 0.6, -0.38], r: [-0.12, 0, 0] }, { c: "#3fa796", m: "metal", s: [0.08, 0.06, 0.66], p: [x, 0.46, -0.04] }, { c: "#3fa796", m: "metal", s: [0.09, 0.05, 0.6], p: [x, 0.8, -0.02] }, { c: "#3fa796", m: "metal", s: [0.06, 0.3, 0.06], p: [x, 0.66, 0.24] }])]} /></>;
+/** Đèn đường gang đúc có lồng kính. */
+export const StreetLamp = ({ night }: { night: boolean }) => <><Solid id="streetlamp" parts={() => [{ g: turned("pole", [[0, 0], [0.24, 0], [0.24, 0.1], [0.15, 0.2], [0.15, 0.36], [0.08, 0.46], [0.055, 1.4], [0.075, 1.48], [0.05, 1.56], [0.04, 2.7], [0.1, 2.8], [0.17, 2.86], [0, 2.86]], 16), c: "#3fa796", m: "metal", s: 1 }, { g: turned("lampcap", [[0.26, 0], [0.24, 0.05], [0.1, 0.2], [0.04, 0.24], [0.05, 0.3], [0, 0.36]], 6), c: "#3fa796", m: "metal", s: 1, p: [0, 3.36, 0] }, ...[0, 1, 2, 3, 4, 5].map((i): Part => ({ c: "#3fa796", m: "metal", s: [0.022, 0.52, 0.022], p: [Math.sin(i * 1.0472 + 0.52) * 0.2, 3.11, Math.cos(i * 1.0472 + 0.52) * 0.2] }))]} /><Tube c="#ffe3ae" glow={night ? 1 : 0.12} s={[0.3, 0.46, 0.3]} position={[0, 3.1, 0]} />{night && <><Glow c="#ffcf87" s={4} opacity={0.6} position={[0, 3.1, 0]} /><Disc c="#ffcf87" glow={0.5} opacity={0.13} s={5.4} position={[0, 0.04, 0]} /></>}</>;
+const cap = (c: string) => () => [{ g: turned("stem", [[0, 0], [0.42, 0], [0.34, 0.12], [0.27, 0.4], [0.3, 0.62], [0, 0.66]], 18), c: "#efe6d2", m: "plaster", s: 1 }, { g: turned("cap", [[0.28, 0.5], [0.95, 0.44], [1.1, 0.5], [1.06, 0.66], [0.8, 0.92], [0.42, 1.08], [0, 1.13]], 30), c, m: "enamel", s: 1 }, { g: turned("gills", [[0.26, 0.52], [1, 0.47]], 30), c: "#e9dcc2", m: "plaster", s: 1 }, ...[[0.45, 0.4, 0.99], [-0.6, 0.15, 0.95], [0.02, -0.62, 0.95], [-0.15, 0.62, 0.95], [0.82, -0.22, 0.78], [-0.45, -0.45, 0.94], [0.05, 0.02, 1.1]].map(([x, z, y], i): Part => ({ g: "BALL", c: "#f4eee0", m: "matte", s: [0.24 + (i % 3) * 0.06, 0.08, 0.24 + (i % 2) * 0.07], p: [x!, y!, z!] }))] satisfies Part[];
+/** Cây nấm lớn nhảy lên được, mặt mũ cao 1,1. */
+export const Mushroom = ({ c = "#ff5a6a" }: { c?: string }) => <Solid id={`shroom${c}`} parts={cap(c)} />;

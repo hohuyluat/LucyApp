@@ -6,7 +6,7 @@ import { createGunzip } from "node:zlib";
 import { dirname, join, resolve } from "node:path";
 import {
   CachedFetcher, CsvDictionarySource, CsvSentenceSource, DictionaryApiSource, LocalMediaStore, TatoebaFileSource, buildContent, collectLicenses, hasErrors,
-  assignZones, importWordlist, licensesToMarkdown, buildOpenRows, parseWiktLine, parseCsv, OPEN_WORD_SOURCE, type WiktEntry, parseCsvObjects, qaToHtml, type DictionarySource, type FetchLike, type LessonMap, type SentenceSource,
+  assignZones, importWordlist, licensesToMarkdown, buildOpenRows, parseWiktLine, parseCsv, OPEN_WORD_SOURCE, CHECKED_WORD_SOURCE, OPEN_REJECTS, type OpenInput, type WiktEntry, parseCsvObjects, qaToHtml, type DictionarySource, type FetchLike, type LessonMap, type SentenceSource,
 } from "@lucy/content";
 import { LessonSchema, type Lesson } from "@lucy/schemas";
 import { loadLessons, markReviewed, publishLesson, qaOne, unpublishLesson } from "../src/server/content";
@@ -84,7 +84,7 @@ const OPEN_FILES: Record<string, string> = {
 };
 
 /** Tải nguồn mở (một lần, có cache) và chọn các từ dựng được bài. */
-async function loadOpen(existing: ReadonlySet<string>, o: { limit?: number; minEvidence?: number } = {}) {
+async function loadOpen(existing: ReadonlySet<string>, o: Pick<OpenInput, "limit" | "minEvidence" | "translations" | "rejects" | "ipa"> = {}) {
   mkdirSync(OPEN_DIR, { recursive: true });
   for (const [name, url] of Object.entries(OPEN_FILES)) {
     const to = join(OPEN_DIR, name);
@@ -116,9 +116,21 @@ async function loadOpen(existing: ReadonlySet<string>, o: { limit?: number; minE
 
 /** Dựng bài TOEIC từ nguồn mở và nạp dạng BẢN NHÁP. */
 async function importOpen(database: Awaited<ReturnType<typeof connect>>) {
-  const { open } = await loadOpen(await existingWords(database), { limit: Number(flag("limit")) || undefined });
-  report(await buildAndInsert(database, "cli", { rows: open.rows, sentences: [open.sentences], dictionary: open.dictionary, wordlistSource: OPEN_WORD_SOURCE }, has("dry-run")));
+  // bản dịch tiếng Việt trong Wiktionary tiếng Anh, đã cô đọng bởi `exam:build`
+  const file = join(ROOT, "content/.cache/exam/enwikt.jsonl");
+  if (!existsSync(file)) throw new Error("Chưa có content/.cache/exam/enwikt.jsonl: chạy `pnpm --filter web exam:build --no-photos` trước");
+  const wikt = readFileSync(file, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l) as { w: string; ipa: string | null; vi: [string, string, string][] });
+  // từ của thế giới sống đã học được trong phòng → bài học dạy từ khác
+  const { open } = await loadOpen(new Set([...(await existingWords(database)), ...BANK_WORDS.map((w) => w.word), ...NOT_FOR_LESSONS]), {
+    limit: Number(flag("limit")) || undefined, rejects: OPEN_REJECTS,
+    translations: new Map(wikt.map((r) => [r.w, r.vi.map(([pos, , vi]) => ({ pos, vi }))])), ipa: new Map(wikt.flatMap((r) => (r.ipa ? [[r.w, r.ipa] as const] : []))),
+  });
+  const built = await buildAndInsert(database, "cli", { rows: open.rows, sentences: [open.sentences], dictionary: open.dictionary, wordlistSource: CHECKED_WORD_SOURCE }, has("dry-run"));
+  if (has("dry-run")) wr(join(OUT, "import-open.txt"), built.lessons.map((l) => `${l.lesson_id} khó ${l.difficulty}\n${l.words.map((w) => `  ${w.word} (${w.pos}) = ${w.meaning_vi} | ${w.phonetic ?? "-"} | ${w.examples.map((x) => `${x.en} → ${x.vi}`).join(" / ")}`).join("\n")}`).join("\n"));
+  report(built);
 }
+/** Từ không hợp với người học mọi lứa tuổi. */
+const NOT_FOR_LESSONS = ["terrorist", "murder", "breast", "bomb", "abuse", "slave", "suicide", "kill", "weapon", "gun"];
 /** Hợp thống kê nhưng không hợp để dạy, hoặc nghĩa phổ biến nhất trong câu dịch lệch khỏi nghĩa của vùng (bank = bờ…). */
 const NOT_FOR_ZONES = ["terrorist", "attack", "cancer", "die", "breast", "soul", "bank", "patient", "content", "strike", "polish", "race", "treat"];
 /** Dựng bài cho từng vùng (khách sạn, sân bay…): xếp từ vào vùng theo mức độ đi cùng từ của vùng đó trong kho câu Tatoeba. Nạp dạng BẢN NHÁP. */
@@ -179,6 +191,16 @@ async function main() {
     } else if (cmd === "publish") {
       const qa = await publishLesson(database, "cli", args[1]!, { reason: flag("reason") });
       console.log(`✓ publish ${args[1]} (QA ${qa.status})`);
+    } else if (cmd === "publish-drafts") {
+      // phát hành mọi bản nháp dựng từ nguồn mở theo quyết định của chủ sản phẩm; curation vẫn là DRAFT (không giả là đã có người duyệt)
+      const reason = flag("reason");
+      if (!has("skip-review") || !reason?.trim()) throw new Error('Cần --skip-review và --reason "ai quyết định, vì sao"');
+      const ids = (await database.c.lessons.find({ lesson_id: /^L\d+$/, is_published: false }, { projection: { lesson_id: 1 } }).sort({ lesson_id: 1 }).toArray()).map((l) => l.lesson_id);
+      const failed: string[] = [];
+      for (const id of ids) await publishLesson(database, "cli", id, { reason, skipReview: true }).catch((e: Error) => failed.push(`${id}: ${e.message}`));
+      const words = (await database.c.lessons.distinct("words.word", { is_published: true })).length;
+      console.log(`✓ phát hành ${ids.length - failed.length}/${ids.length} bài; ${words} từ khác nhau trong các bài đang mở`);
+      for (const f of failed) console.error(`✗ ${f}`);
     } else if (cmd === "unpublish") {
       await unpublishLesson(database, "cli", args[1]!);
       console.log(`✓ unpublish ${args[1]}`);
@@ -190,7 +212,7 @@ async function main() {
       wr(join(ROOT, "docs/content-sources.md"), md);
       console.log(`✓ docs/content-sources.md (${lessons.length} bài)`);
     } else {
-      console.log("Dùng: content <build|import-open|import-zones|load|qa|review|publish|unpublish|list|licenses|translate-export|translate-import> [id|file] [--flags]\nXem content/inputs/README.md");
+      console.log("Dùng: content <build|import-open|import-zones|load|qa|review|publish|publish-drafts|unpublish|list|licenses|translate-export|translate-import> [id|file] [--flags]\nXem content/inputs/README.md");
     }
   } finally {
     await database.client.close();

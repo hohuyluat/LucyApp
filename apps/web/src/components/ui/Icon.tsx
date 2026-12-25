@@ -10,6 +10,7 @@ const P: Record<string, string> = {
   play: "M8 5v14l11-7z",
   up: "M12 20V5M5 12l7-7 7 7",
   reset: "M4 12a8 8 0 108-8M4 4v5h5",
+  eye: "M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 100 6 3 3 0 000-6z",
 };
 export type IconName = keyof typeof P;
 export function Icon({ name, size = 22, stroke = 3, fill = false, className = "" }: { name: IconName; size?: number; stroke?: number; fill?: boolean; className?: string }) {

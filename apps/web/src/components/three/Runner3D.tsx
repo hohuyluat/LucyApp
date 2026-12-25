@@ -1,14 +1,19 @@
 "use client";
 import { useEffect, useMemo, useRef, type RefObject } from "react";
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Object3D, PerspectiveCamera, type Group, type InstancedMesh, type Mesh } from "three";
+import { useFrame, useThree } from "@react-three/fiber";
+import { ExtrudeGeometry, Object3D, PerspectiveCamera, Shape, type Group, type InstancedMesh, type Mesh } from "three";
 import { t } from "@/i18n";
 import { Pop } from "@/components/arcade/fx";
 import { RunnerControls, RunnerOverlay } from "@/components/arcade/RunnerHud";
 import type { StageProps } from "@/components/arcade/types";
 import { JUMP_MS, LANE_TINT, sceneOf, useRunner, type Item, type Runner, type Scene } from "@/components/arcade/useRunner";
-import { Owl, Pet, type OwlMotion } from "./Owl";
-import { Ball, Blob, Box, ContextGuard, Cone, Disc, GEO, Lights, mat, PerfGuard, startDpr, Tube, useSign } from "./parts";
+import { Glow, Sky, type SkyLook } from "./kit";
+import type { Kind } from "./look";
+import { BOULDER, Boulders, Bushes, Cacti, Flowers, Mountains, Trees, Tufts, type TreeAt, type V3 } from "./Nature";
+import { Blob, Box, GEO, Lights, mat, Tube, useSign, View } from "./parts";
+import { hero3d } from "./people";
+import { Person, type Motion } from "./Person";
+import { Pet } from "./Wear";
 
 const LANE_W = 2.5;
 /** Quãng đường (mét) ứng với z = 1 trong luật chơi. */
@@ -16,11 +21,19 @@ const LEN = 80;
 const laneX = (i: number) => (i - 1) * LANE_W;
 const LOOP = 96, BACK = 12;
 
-const LOOK: Record<Scene, { sky: string; ground: string; road: string; hill: string; leaf: string; dash: string }> = {
-  meadow: { sky: "#8fd8ff", ground: "#7ccb70", road: "#c9b28a", hill: "#5fb488", leaf: "#3f9f5c", dash: "#fff6dc" },
-  desert: { sky: "#ffd9a0", ground: "#ecc985", road: "#c89a5e", hill: "#dba45f", leaf: "#7d9a3a", dash: "#fff0cf" },
-  snow: { sky: "#cfe4ff", ground: "#f2f8ff", road: "#a9bfdc", hill: "#bfd6ef", leaf: "#4a8f8a", dash: "#ffffff" },
+interface Place { sky: SkyLook; light: string; bounce: string; ground: [string, Kind, number]; road: [string, Kind, number]; hill: string }
+/** Trời, đất và đường của ba vùng. Số cuối của `ground`/`road` là `rep` của chất liệu trong look.ts, để biết vân lặp lại sau bao nhiêu mét. */
+const LOOK: Record<Scene, Place> = {
+  meadow: { sky: { top: "#2f9dff", mid: "#c2ecff", low: "#b6ecb0", sun: "#fff0c8", sunAt: [0.5, 0.42, -1], stars: 0, cover: 0.5 }, light: "#eaf5ff", bounce: "#c2e89a", ground: ["#7ccb70", "grass", 0.27], road: ["#ffd9b0", "asphalt", 0.2], hill: "#cfe8f4" },
+  desert: { sky: { top: "#5fb8ff", mid: "#ffe2c2", low: "#ffcf9a", sun: "#ffdc9a", sunAt: [-0.5, 0.36, -1], stars: 0, cover: 0.24 }, light: "#fff3df", bounce: "#ffcf9a", ground: ["#ffd08a", "dirt", 0.17], road: ["#ffb8a0", "asphalt", 0.2], hill: "#efcfa2" },
+  snow: { sky: { top: "#6fb4ff", mid: "#e2f2ff", low: "#e6e9ff", sun: "#fff6e0", sunAt: [0.4, 0.26, -1], stars: 0, cover: 0.7 }, light: "#eef5ff", bounce: "#dfe4ff", ground: ["#eef3f8", "plaster", 0.16], road: ["#c2d4ff", "asphalt", 0.2], hill: "#dfe9f3" },
 };
+/** Mặt phẳng rộng `w` trôi về phía sau. Vân ảnh lặp lại gần như khít sau 73 ô nên khi vòng lại không thấy giật. */
+function Rolling({ dist, w, y, look: [c, m, rep] }: { dist: RefObject<number>; w: number; y: number; look: Place["ground"] }) {
+  const ref = useRef<Mesh>(null), P = 73 / rep, len = P + 150;
+  useFrame(() => { if (ref.current) ref.current.position.z = 14 - len / 2 + (dist.current % P); });
+  return <mesh ref={ref} geometry={GEO.BOX} material={mat(c, 0, 1, m)} scale={[w, 0.1, len]} position={[0, y, 0]} receiveShadow />;
+}
 
 const GATE_BG = ["#1c6fb8", "#6b45d6", "#a85a08"];
 function Gate({ text, i, tone, struck, mine }: { text: string; i: number; tone: "" | "good" | "bad" | "off"; struck: boolean; mine: boolean }) {
@@ -29,8 +42,8 @@ function Gate({ text, i, tone, struck, mine }: { text: string; i: number; tone: 
   const tex = useSign(text, bg, struck);
   return (
     <group position={[laneX(i), 0, 0]}>
-      {[-1.08, 1.08].map((x) => <Tube key={x} c={tint} glow={mine ? 0.5 : 0.1} s={[0.2, 3.1, 0.2]} position={[x, 1.55, 0]} />)}
-      <Box c={tint} glow={mine ? 0.5 : 0.1} s={[2.36, 0.16, 0.2]} position={[0, 2.1, 0]} />
+      {[-1.08, 1.08].map((x) => <Tube key={x} c="#59616b" m="metal" s={[0.16, 3.3, 0.16]} position={[x, 1.65, 0]} />)}
+      <Box c={tint} glow={mine ? 0.45 : 0.08} s={[2.36, 0.12, 0.18]} position={[0, 2.12, 0]} /><Box c={tint} glow={mine ? 0.45 : 0.08} s={[2.36, 0.12, 0.18]} position={[0, 3.3, 0]} /><Box c="#33383d" m="enamel" s={[2.3, 1.08, 0.08]} position={[0, 2.71, 0.03]} />
       <mesh position={[0, 2.72, 0.12]}><planeGeometry args={[2.42, 1.02]} /><meshBasicMaterial map={tex} transparent fog={false} /></mesh>
     </group>
   );
@@ -48,37 +61,36 @@ function Thing({ item, live }: { item: Item; live: Runner["live"] }) {
   });
   return (
     <group ref={ref} position={[laneX(item.lane), 0, -item.z * LEN]}>
-      {item.kind === "star" ? <>{[0, 1, 2, 3, 4].map((k) => <Cone key={k} c="#ffd35c" glow={0.7} s={[0.3, 0.44, 0.16]} position={[Math.sin(k * 1.2566) * 0.26, Math.cos(k * 1.2566) * 0.26, 0]} rotation={[0, 0, -k * 1.2566]} />)}<Ball c="#ffd35c" glow={0.7} s={[0.42, 0.42, 0.18]} /></>
-        : item.kind === "rock" ? <><Blob r={0.9} /><Ball c="#8d867e" s={[1.5, 1.1, 1.1]} position={[0, 0.4, 0]} /><Ball c="#a8a097" s={[0.8, 0.7, 0.7]} position={[0.4, 0.55, 0.25]} /></>
-          : <><Blob r={0.9} /><Tube c="#8a5527" s={[0.72, 1.9, 0.72]} position={[0, 0.38, 0]} rotation={[0, 0, Math.PI / 2]} />{[-0.96, 0.96].map((x) => <Tube key={x} c="#d9a46a" s={[0.6, 0.02, 0.6]} position={[x, 0.38, 0]} rotation={[0, 0, Math.PI / 2]} />)}</>}
+      {item.kind === "star" ? <><mesh geometry={STAR} material={mat("#e9b13a", 0.28, 1, "metal")} castShadow /><Glow c="#ffd98a" s={2} opacity={0.4} /></>
+        : item.kind === "rock" ? <><Blob r={0.95} /><mesh geometry={BOULDER()} material={mat("#a8a196", 0, 1, "asphalt")} scale={[0.82, 0.78, 0.66]} position={[-0.08, 0.36, 0]} rotation={[0, item.id, 0.12]} castShadow receiveShadow /><mesh geometry={BOULDER()} material={mat("#938d83", 0, 1, "asphalt")} scale={0.36} position={[0.7, 0.18, 0.3]} rotation={[0, item.id * 2, 0]} castShadow receiveShadow /></>
+          : <><Blob r={0.9} /><Tube c="#7b5a42" m="bark" s={[0.72, 1.9, 0.72]} position={[0, 0.38, 0]} rotation={[0, 0, Math.PI / 2]} />{[-0.955, 0.955].flatMap((x) => [["#d2ab78", 0.62, 0], ["#b98d5c", 0.4, 0.006], ["#cda270", 0.2, 0.012]].map(([c, d, o]) => <Tube key={`${x}${d}`} c={c as string} m="matte" s={[d as number, 0.02, d as number]} position={[x + Math.sign(x) * (o as number), 0.38, 0]} rotation={[0, 0, Math.PI / 2]} />))}<Tube c="#7b5a42" m="bark" s={[0.2, 0.5, 0.2]} position={[0.3, 0.8, 0.1]} rotation={[0.3, 0, -0.4]} /></>}
     </group>
   );
 }
 
-/** Cây/xương rồng và vạch kẻ đường trôi về phía sau theo quãng đường đã chạy (InstancedMesh, 3 lệnh vẽ). */
+const STAR = (() => { const s = new Shape(); for (let i = 0; i < 10; i++) { const a = (i / 10) * Math.PI * 2, r = i % 2 ? 0.24 : 0.52; if (i) s.lineTo(Math.sin(a) * r, Math.cos(a) * r); else s.moveTo(0, r); } s.closePath(); return new ExtrudeGeometry(s, { depth: 0.1, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.05, bevelSegments: 3 }).translate(0, 0, -0.05); })();
+/** Cây cỏ hai bên và vạch kẻ đường. Cảnh lặp lại sau `LOOP` mét: cả cụm trôi đi một vòng rồi về chỗ cũ, mắt không nhận ra. */
 function Scenery({ dist, scene }: { dist: RefObject<number>; scene: Scene }) {
-  const trunk = useRef<InstancedMesh>(null), leaf = useRef<InstancedMesh>(null), dash = useRef<InstancedMesh>(null);
-  const L = LOOK[scene];
-  const o = useMemo(() => new Object3D(), []);
-  const trees = useMemo(() => Array.from({ length: 44 }, (_, i) => ({ x: (i % 2 ? 1 : -1) * (6.2 + ((i * 7) % 11)), z: (i / 44) * LOOP, s: 0.8 + ((i * 13) % 10) / 11 })), []);
-  const shape = scene === "snow" ? GEO.CONE : GEO.BALL;
+  const root = useRef<Group>(null), dash = useRef<InstancedMesh>(null), o = useMemo(() => new Object3D(), []);
+  const at = useMemo(() => {
+    const row = <T,>(n: number, f: (x: number, z: number, i: number) => T, near = 6.4, wide = 13) => Array.from({ length: n }, (_, i) => [0, 1].map((k) => f((i % 2 ? 1 : -1) * (near + ((i * 7.3) % wide)), BACK - (i / n) * LOOP - k * LOOP, i))).flat();
+    return {
+      trees: row(46, (x, z, i): TreeAt => ({ x, z, s: 1.05 + ((i * 13) % 10) / 14, ...(scene === "snow" ? { k: 3, c: i % 3 ? "#8fa8a4" : "#dfe8ec" } : i % 9 === 4 ? { k: 0, c: "#c9a04a" } : {}) }), 7.6, 14),
+      bushes: row(scene === "meadow" ? 26 : 0, (x, z, i) => ({ p: [x, 0, z] as V3, s: 0.8 + (i % 4) * 0.2 }), 6),
+      tufts: row(scene === "snow" ? 0 : scene === "desert" ? 60 : 190, (x, z, i) => ({ p: [x, 0, z] as V3, s: 0.8 + (i % 5) * 0.14 }), 4.8, 12),
+      flowers: row(scene === "meadow" ? 60 : 0, (x, z): V3 => [x, 0, z], 5, 8), rocks: row(scene === "meadow" ? 6 : 16, (x, z, i) => ({ p: [x, 0.05, z] as V3, s: [0.5 + (i % 3) * 0.3, 0.5 + (i % 4) * 0.25, 0.5 + (i % 5) * 0.15] as V3 }), 6),
+    };
+  }, [scene]);
   useFrame(() => {
-    const T = trunk.current, F = leaf.current, D = dash.current;
-    if (!T || !F || !D) return;
-    trees.forEach((p, i) => {
-      const z = ((p.z + dist.current) % LOOP) - LOOP + BACK, s = p.s;
-      const cactus = scene === "desert";
-      o.position.set(p.x, 0.6 * s, z); o.scale.set(cactus ? 1.3 * s : 0.4 * s, 1.2 * s, cactus ? 0.35 * s : 0.4 * s); o.updateMatrix(); T.setMatrixAt(i, o.matrix);
-      o.position.set(p.x, (cactus ? 1.3 : 2.3) * s, z); o.scale.set((cactus ? 0.75 : 2.1) * s, (scene === "snow" ? 3.4 : 2.6) * s, (cactus ? 0.75 : 2.1) * s); o.updateMatrix(); F.setMatrixAt(i, o.matrix);
-    });
-    for (let i = 0; i < 32; i++) { o.position.set(i % 2 ? LANE_W / 2 : -LANE_W / 2, 0.02, ((Math.floor(i / 2) * 6 + dist.current) % LOOP) - LOOP + BACK); o.scale.set(0.14, 0.02, 2.2); o.updateMatrix(); D.setMatrixAt(i, o.matrix); }
-    T.instanceMatrix.needsUpdate = F.instanceMatrix.needsUpdate = D.instanceMatrix.needsUpdate = true;
+    if (root.current) root.current.position.z = dist.current % LOOP;
+    const D = dash.current; if (!D) return;
+    for (let i = 0; i < 32; i++) { o.position.set(i % 2 ? LANE_W / 2 : -LANE_W / 2, 0.045, ((Math.floor(i / 2) * 6 + dist.current) % LOOP) - LOOP + BACK); o.scale.set(0.13, 0.012, 2.2); o.updateMatrix(); D.setMatrixAt(i, o.matrix); }
+    D.instanceMatrix.needsUpdate = true;
   });
   return (
     <group key={scene}>
-      <instancedMesh ref={trunk} args={[GEO.TUBE, mat(scene === "desert" ? L.leaf : "#8a5a34"), 44]} frustumCulled={false} />
-      <instancedMesh ref={leaf} args={[shape, mat(L.leaf), 44]} frustumCulled={false} />
-      <instancedMesh ref={dash} args={[GEO.BOX, mat(L.dash), 32]} frustumCulled={false} />
+      <group ref={root}>{scene === "desert" ? <Cacti at={at.trees} /> : <Trees at={at.trees} />}<Bushes at={at.bushes} /><Tufts at={at.tufts} c={scene === "desert" ? "#c9b57a" : undefined} /><Flowers at={at.flowers} /><Boulders at={at.rocks} c={scene === "desert" ? "#b98f66" : scene === "snow" ? "#a9b0b6" : undefined} /></group>
+      <instancedMesh ref={dash} args={[GEO.BOX, mat("#f1ede2", 0, 1, "matte"), 32]} frustumCulled={false} receiveShadow />
     </group>
   );
 }
@@ -88,8 +100,8 @@ function World({ p, run }: { p: StageProps; run: Runner }) {
   const { live, lane, items, hint, done, ok, hurt } = run;
   const scene = sceneOf(index), L = LOOK[scene];
   const dist = useRef(0), shown = useRef(1), rid = useRef(round.rid), coast = useRef(0);
-  const gates = useRef<Group>(null), hero = useRef<Group>(null), pet = useRef<Group>(null), glow = useRef<Mesh>(null);
-  const motion = useRef<OwlMotion>({ run: 1, air: false, mood: "idle" });
+  const gates = useRef<Group>(null), hero = useRef<Group>(null), pet = useRef<Group>(null), glow = useRef<Group>(null);
+  const motion = useRef<Motion>({ run: 1, air: false, mood: "idle" });
   const camera = useThree((s) => s.camera), size = useThree((s) => s.size);
   useEffect(() => {
     if (!(camera instanceof PerspectiveCamera)) return;
@@ -132,21 +144,17 @@ function World({ p, run }: { p: StageProps; run: Runner }) {
   });
   return (
     <>
-      <color attach="background" args={[L.sky]} />
-      <fog attach="fog" args={[L.sky, 38, 84]} />
-      <Lights sky="#f2faff" ground={L.ground} />
+      <Sky look={L.sky} near={34} far={88} /><Lights sky={L.light} ground={L.bounce} area={16} />
       <group dispose={null}>
-        <Disc c={L.ground} s={260} position={[0, -0.05, -40]} />
-        <Box c={L.road} s={[LANE_W * 3 + 0.7, 0.05, 130]} position={[0, -0.02, -45]} />
-        {[-1, 1].map((d) => <Box key={d} c="#ffffff" s={[0.18, 0.1, 130]} position={[d * (LANE_W * 1.5 + 0.35), 0.02, -45]} />)}
-        {!done && <Box c={LANE_TINT[lane]!} glow={0.25} opacity={0.35} s={[LANE_W - 0.25, 0.02, 100]} position={[laneX(lane), 0.02, -40]} />}
-        {[[-34, 22], [-14, 14], [16, 16], [38, 26]].map(([x, s]) => <mesh key={x} geometry={GEO.BALL} scale={[s! * 1.7, s!, 8]} position={[x!, 0, -74]}><meshBasicMaterial color={L.hill} fog={false} /></mesh>)}
-        <mesh geometry={GEO.BALL} scale={8} position={[17, 25, -80]}><meshBasicMaterial color="#fff3b8" fog={false} /></mesh>
+        <Rolling dist={dist} w={300} y={-0.06} look={L.ground} /><Rolling dist={dist} w={LANE_W * 3 + 1.5} y={-0.015} look={L.road} />
+        {[-1, 1].map((d) => <Box key={d} c="#f1ede2" m="matte" s={[0.14, 0.02, 130]} position={[d * (LANE_W * 1.5 + 0.1), 0.035, -45]} />)}
+        {!done && <Box c={LANE_TINT[lane]!} glow={0.2} opacity={0.2} s={[LANE_W - 0.25, 0.012, 100]} position={[laneX(lane), 0.055, -40]} />}
+        <Mountains key={scene} c={L.hill} r={130} h={24} />
         <Scenery dist={dist} scene={scene} />
         {items.map((it) => <Thing key={it.id} item={it} live={live} />)}
-        <group ref={hero}><group rotation={[0, Math.PI, 0]}><Owl motion={motion} items={equipped} /></group></group>
+        <group ref={hero}><group rotation={[0, Math.PI, 0]}><Person motion={motion} look={hero3d()} items={equipped} /></group></group>
         <group ref={pet} position={[0.95, 0, 0.7]} rotation={[0, Math.PI, 0]}><Pet items={equipped} /></group>
-        <mesh ref={glow} geometry={GEO.DISC} material={mat(hopeArmed ? "#ffd35c" : "#0b1024", hopeArmed ? 0.8 : 0, hopeArmed ? 0.6 : 0.22)} scale={hopeArmed ? 2.2 : 1.5} position={[0, 0.045, 0]} />
+        <group ref={glow} position={[0, 0.04, 0]}><Blob r={0.75} />{hopeArmed && <Glow c="#ffd35c" s={4.6} opacity={0.6} position={[0, 0.8, 0]} />}</group>
       </group>
       <group ref={gates} position={[0, 0, -LEN]}>
         {round.options.map((o, i) => <Gate key={`${round.rid}-${o}`} i={i} text={o} struck={hint === o && !done} mine={lane === i && !done} tone={done ? (o === round.answer ? "good" : o === picked ? "bad" : "off") : ""} />)}
@@ -174,11 +182,9 @@ export default function Runner3D({ onLost, ...p }: StageProps & { onLost: () => 
           else jump();
         }}
       >
-        <Canvas flat dpr={startDpr()} camera={{ fov: 52, near: 0.3, far: 140, position: [0, 4.5, 7.2] }} gl={{ antialias: true }} aria-hidden>
+        <View camera={{ fov: 52, near: 0.3, far: 190, position: [0, 4.5, 7.2] }} onLost={onLost} aria-hidden>
           <World p={p} run={run} />
-          <PerfGuard />
-          <ContextGuard onLost={onLost} />
-        </Canvas>
+        </View>
         <RunnerOverlay p={p} run={run} track={track} />
         <span className="rn3d-pops" aria-hidden>{pops.map((x) => <Pop key={x.id} tone={x.kind === "star" ? "cyan" : "bad"}>{x.kind === "star" ? t("arcade.star_got") : t("arcade.stumble")}</Pop>)}</span>
       </div>

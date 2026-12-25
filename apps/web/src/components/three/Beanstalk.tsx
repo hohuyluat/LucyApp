@@ -1,25 +1,29 @@
 "use client";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { CatmullRomCurve3, Object3D, PerspectiveCamera, TubeGeometry, Vector3, type Group, type InstancedMesh } from "three";
+import { useFrame, useThree } from "@react-three/fiber";
+import { CatmullRomCurve3, PerspectiveCamera, TubeGeometry, Vector3, type Group, type Sprite } from "three";
 import { t } from "@/i18n";
 import { StageControls, StageOverlay } from "@/components/arcade/StageHud";
 import type { StageProps } from "@/components/arcade/types";
 import { useChoiceKeys, useQuest, type Quest } from "@/components/arcade/useQuest";
 import { haptic, playSfx } from "@/lib/sfx";
 import { SIGN } from "./DragonRide";
-import { Clouds } from "./Env";
-import { Glow, ROCKS, Sky, Sparks, type SkyLook, type SparkApi } from "./kit";
-import { Owl, Pet, type OwlMotion } from "./Owl";
-import { Ball, Blob, Box, ContextGuard, Cone, GEO, INK, Ink, Lights, mat, PerfGuard, startDpr, Tube, useSign } from "./parts";
+import { Glow, Sky, Sparks, type SkyLook, type SparkApi } from "./kit";
+import { BLADE, Boulders, Bushes, Cloud, Clouds, Flowers, Land, Many, Mountains, RIB, ring, Trees, Tufts, type TreeAt, type V3 } from "./Nature";
+import { Blob, Lights, mat, Tube, useSign, View } from "./parts";
+import { hero3d } from "./people";
+import { Person, type Motion } from "./Person";
+import { Solid, type Part } from "./Solid";
+import { Mushroom } from "./Street";
+import { Pet } from "./Wear";
 
 const STEP = 0.46, RISE = 2.35, MID = 11.5, JUMP_S = 0.62;
 /** Trời theo độ cao: đồng cỏ → trên mây → hoàng hôn → vũ trụ. */
 const HEIGHTS: SkyLook[] = [
-  { top: "#2f8be6", mid: "#c6eeff", low: "#8fd6a0", sun: "#fff0b8", sunAt: [0.7, 0.35, -0.6], stars: 0 },
-  { top: "#2a6fe0", mid: "#a8dcff", low: "#eaf7ff", sun: "#fff6d8", sunAt: [0.7, 0.3, -0.6], stars: 0 },
-  { top: "#4b3fae", mid: "#ff9f9a", low: "#ffd7a6", sun: "#ffb36b", sunAt: [0.8, 0.1, -0.6], stars: 0.3 },
-  { top: "#0a0f38", mid: "#4a3a9c", low: "#8f6ad0", sun: "#cdbcff", sunAt: [0.6, 0.3, -0.7], stars: 1 },
+  { top: "#2f9dff", mid: "#c2ecff", low: "#b6ecb0", sun: "#fff0c8", sunAt: [0.7, 0.35, -0.6], stars: 0 },
+  { top: "#3f9dff", mid: "#c9ecff", low: "#eef6ff", sun: "#fff6d8", sunAt: [0.7, 0.3, -0.6], stars: 0 },
+  { top: "#8a7bea", mid: "#ffb59f", low: "#ffd9b8", sun: "#ffb36b", sunAt: [0.8, 0.1, -0.6], stars: 0.3 },
+  { top: "#2a2478", mid: "#6a58c8", low: "#8a78d8", sun: "#cdd3ff", sunAt: [0.6, 0.3, -0.7], stars: 1, cover: 0.2 },
 ];
 const skyFor = (level: number) => HEIGHTS[level < 3 ? 0 : level < 5 ? 1 : level < 8 ? 2 : 3]!;
 const cyl = (r: number, a: number, y: number, v = new Vector3()) => v.set(Math.sin(a) * r, y, Math.cos(a) * r);
@@ -29,38 +33,37 @@ const padAt = (lv: number, i: number, gap: number, v?: Vector3) => cyl(MID + (i 
 class Helix extends CatmullRomCurve3 {}
 /** Ba thân dây đậu xoắn vào nhau + tua cuốn + lá to mọc dần theo chiều cao. */
 function Stalk() {
-  const vines = useMemo(() => [0, 1, 2].map((k) => new TubeGeometry(new Helix(Array.from({ length: 60 }, (_, i) => cyl(1.75 + Math.sin(i * 0.7 + k) * 0.25, i * 0.42 + k * 2.09, i * 1.35 - 12))), 240, 1.45, 10)), []);
+  const vines = useMemo(() => [0, 1, 2].map((k) => new TubeGeometry(new Helix(Array.from({ length: 60 }, (_, i) => cyl(1.75 + Math.sin(i * 0.7 + k) * 0.25, i * 0.42 + k * 2.09, i * 1.35 - 12))), 240, 1.45, 16)), []);
   const curl = useMemo(() => new TubeGeometry(new Helix(Array.from({ length: 26 }, (_, i) => new Vector3(i * 0.16, Math.sin(i * 0.75) * (0.75 - i * 0.022), Math.cos(i * 0.75) * (0.75 - i * 0.022)))), 90, 0.1, 6), []);
   useEffect(() => () => { vines.forEach((v) => v.dispose()); curl.dispose(); }, [vines, curl]);
-  const leaf = useRef<InstancedMesh>(null), rib = useRef<InstancedMesh>(null);
-  useLayoutEffect(() => {
-    const o = new Object3D();
-    for (let i = 0; i < 60; i++) { const a = i * 2.39996, y = i * 0.95 - 6; cyl(4.6, a, y, o.position); o.rotation.set(0.35, a, 0, "YXZ"); o.scale.set(2.1 + (i % 3) * 0.5, 0.26, 4 + (i % 4) * 0.6); o.updateMatrix(); leaf.current!.setMatrixAt(i, o.matrix); o.position.y += 0.1; o.scale.set(0.16, 0.22, o.scale.z * 0.92); o.updateMatrix(); rib.current!.setMatrixAt(i, o.matrix); }
-    leaf.current!.instanceMatrix.needsUpdate = rib.current!.instanceMatrix.needsUpdate = true; leaf.current!.computeBoundingSphere(); rib.current!.computeBoundingSphere();
-  }, []);
+  const leaves = useMemo(() => Array.from({ length: 60 }, (_, i) => { const a = i * 2.39996, p = cyl(2.5, a, i * 0.95 - 6), l = 4.4 + (i % 4) * 0.7; return { p: p.toArray() as V3, r: a, s: [l * 1.15, l, l] as V3, c: ["#ffffff", "#e9f2d2", "#dfeccb"][i % 3]! }; }), []);
   return (
     <group>
-      {vines.map((v, k) => <mesh key={k} geometry={v} material={mat(["#4fb355", "#3b9a49", "#66c45c"][k]!)} />)}
-      <instancedMesh ref={leaf} args={[GEO.BALL, mat("#6fd35f"), 60]} /><instancedMesh ref={rib} args={[GEO.BALL, mat("#b9f08a"), 60]} />
-      {[1, 4, 7.5, 11, 15, 19, 23].map((y, i) => <mesh key={y} geometry={curl} material={mat("#8fe06a")} position={cyl(3.2, i * 1.9, y).toArray()} rotation={[0, i * 1.9 - 1.57, 0.3]} />)}
+      {vines.map((v, k) => <mesh key={k} geometry={v} material={mat(["#6b8f45", "#587f3a", "#7a9c50"][k]!, 0, 1, "bark")} castShadow receiveShadow />)}
+      <Many geo={BLADE()} m={mat("#7fa850", 0, 1, "petal")} at={leaves} /><Many geo={RIB()} m={mat("#c3d392", 0, 1, "matte")} at={leaves} cast={false} />
+      {[1, 4, 7.5, 11, 15, 19, 23].map((y, i) => <mesh key={y} geometry={curl} material={mat("#8fae5c", 0, 1, "matte")} position={cyl(3.2, i * 1.9, y).toArray()} rotation={[0, i * 1.9 - 1.57, 0.3]} castShadow />)}
     </group>
   );
 }
 
 type PadKind = 0 | 1 | 2;
-/** Bệ nhảy: nấm, lá sen có hoa, hoặc mây bông tùy độ cao. */
-function PadBody({ kind, c, soft }: { kind: PadKind; c: string; soft: string }) {
-  if (kind === 0) return <Ink w={0.07}><Tube c="#fff1d6" s={[0.9, 1.7, 0.9]} position={[0, -1.15, 0]} /><Ball c={c} s={[3, 1.25, 3]} position={[0, -0.36, 0]} />{[[0.8, 0.5], [-0.75, 0.65], [-0.45, -0.85], [0.85, -0.6]].map(([x, z]) => <Ball key={x} c="#fff6e4" s={[0.55, 0.22, 0.55]} position={[x!, 0.02, z!]} />)}</Ink>;
-  if (kind === 1) return <Ink w={0.07}><Ball c={c} s={[3.1, 0.5, 3.1]} position={[0, -0.22, 0]} /><Ball c={soft} s={[2.3, 0.3, 2.3]} position={[0, -0.1, 0]} />{Array.from({ length: 9 }, (_, i) => <Ball key={i} c={i % 2 ? c : soft} s={[0.95, 0.24, 0.62]} position={[Math.cos(i * 0.698) * 1.62, -0.12, Math.sin(i * 0.698) * 1.62]} rotation={[0, -i * 0.698, 0.35]} />)}</Ink>;
-  return <Ink w={0.08}><Ball c="#ffffff" s={[2.9, 1, 2.6]} position={[0, -0.45, 0]} />{[[1.05, 0.3], [-1.05, 0.25], [0.2, 1], [-0.3, -0.95]].map(([x, z]) => <Ball key={x} c="#f4f0ff" s={[1.5, 0.95, 1.4]} position={[x!, -0.55, z!]} />)}<Tube c={c} glow={0.35} s={[1.7, 0.1, 1.7]} position={[0, 0.04, 0]} /></Ink>;
+const FLAT_LEAVES = Array.from({ length: 8 }, (_, i) => ({ p: [Math.sin(i * 0.785) * 0.1, -0.3, Math.cos(i * 0.785) * 0.1] as V3, r: i * 0.785, s: [2.6, 1.5, 2] as V3 }));
+const PETALS = [0, 1].flatMap((k) => Array.from({ length: 8 }, (_, i) => { const a = i * 0.785 + k * 0.39; return { p: [Math.sin(a) * 0.28, -0.06 - k * 0.05, Math.cos(a) * 0.28] as V3, r: a, s: [1.35 + k * 0.3, 1 - k * 0.5, 0.95 + k * 0.32] as V3 }; }));
+/** Bệ nhảy: nấm, hoa trên lá to, hoặc mây tùy độ cao. */
+function PadBody({ kind, c }: { kind: PadKind; c: [cap: string, petal: string] }) {
+  if (kind === 0) return <group position={[0, -1.5, 0]} scale={1.36}><Mushroom c={c[0]} /></group>;
+  if (kind === 1) return <group dispose={null}><Many geo={BLADE()} m={mat("#6f9a48", 0, 1, "petal")} at={FLAT_LEAVES} /><Many geo={RIB()} m={mat("#c3d392", 0, 1, "matte")} at={FLAT_LEAVES} cast={false} /><Many geo={BLADE()} m={mat(c[1], 0, 1, "matte")} at={PETALS} /><Tube c="#d9a83a" m="petal" s={[0.8, 0.16, 0.8]} position={[0, -0.02, 0]} /></group>;
+  return <group><Cloud s={5.6} k={0} position={[0, -0.75, -0.3]} /><Cloud s={4.4} k={1} position={[0.7, -0.7, 0.5]} /><Cloud s={4.2} k={2} position={[-0.8, -0.8, 0.4]} /><Tube c="#eef2f7" m="matte" s={[2, 0.12, 2]} position={[0, -0.05, 0]} /></group>;
 }
-const PADS: [string, string][] = [["#3f9fe8", "#a8dcff"], ["#9a6bea", "#dcc8ff"], ["#f79a2e", "#ffdc9a"]];
+const PADS: [string, string][] = [["#a8402f", "#e9b8c4"], ["#8a5c3a", "#f3efe4"], ["#c9862f", "#e6c766"]];
+/** Gốc cây cưa ngang: chỗ đứng đầu tiên. */
+const STUMP = (): Part[] => [{ g: "TUBE", c: "#7b5a42", m: "bark", s: [3.1, 1.8, 3.1], p: [0, -0.94, 0] }, ...[["#d2ab78", 2.86, 0], ["#b98d5c", 2.2, 0.006], ["#cda270", 1.9, 0.012], ["#b98d5c", 1.2, 0.018], ["#cda270", 0.9, 0.024]].map(([c, d, y]): Part => ({ g: "TUBE", c: c as string, m: "matte", s: [d as number, 0.06, d as number], p: [0, -0.045 + (y as number), 0] }))];
 const kindOf = (level: number): PadKind => (level < 3 ? 0 : level < 6 ? 1 : 2);
 
 function Pad({ p, g, i, lv, gap, sel, onTap }: { p: StageProps; g: Quest; i: number; lv: number; gap: number; sel: boolean; onTap: (i: number) => void }) {
   const word = p.round.options[i]!, ok = word === p.round.answer, bad = g.done && i === g.hitIdx && !g.hit;
   const tex = useSign(word, g.done ? (ok ? "#0f7f54" : bad ? "#c81e42" : "#59607c") : g.boss ? "#8a5200" : SIGN[i % 4]!);
-  const ref = useRef<Group>(null), born = useRef(0), drop = useRef(0), pos = useMemo(() => padAt(lv, i, gap), [lv, i, gap]), c = g.boss ? ["#ffc93a", "#fff0a8"] : PADS[i % 3]!;
+  const ref = useRef<Group>(null), born = useRef(0), drop = useRef(0), pos = useMemo(() => padAt(lv, i, gap), [lv, i, gap]), c: [string, string] = g.boss ? ["#d9a63a", "#e6c766"] : PADS[i % 3]!;
   useFrame(({ clock }, raw) => {
     const dt = Math.min(raw, 0.1), e = clock.elapsedTime, G = ref.current; if (!G) return;
     born.current = Math.min(1, born.current + dt * 2.6); if (bad) drop.current += dt;
@@ -69,33 +72,42 @@ function Pad({ p, g, i, lv, gap, sel, onTap }: { p: StageProps; g: Quest; i: num
   });
   return (
     <group ref={ref} visible={!g.hidden.includes(word)} onPointerDown={(e) => { e.stopPropagation(); onTap(i); }}>
-      <PadBody kind={kindOf(lv)} c={c[0]!} soft={c[1]!} />
+      <PadBody kind={kindOf(lv)} c={c} />
       {sel && !g.done && <Glow c="#fff3a8" s={6.2} opacity={0.6} />}
       <sprite position={[0, gap < 3 && i === 1 ? 4.3 : 2.35, 0]} scale={gap < 3 ? [3.7, 1.56, 1] : [3.5, 1.48, 1]} renderOrder={9}><spriteMaterial map={tex} transparent depthTest={false} fog={false} /></sprite>
     </group>
   );
 }
 
-/** Giông tím dâng dần theo đồng hồ. */
+const DARK = Array.from({ length: 34 }, (_, i) => { const p = cyl(4 + Math.sqrt(i / 34) * 25, i * 2.4, ((i * 5) % 4) * 0.35 - 0.6); return { p: p.toArray() as V3, s: 11 + ((i * 7) % 5) * 1.6 }; });
+/** Mây giông dâng dần theo đồng hồ. Ở tầng thấp mây nằm trên mặt cỏ và đặc dần, không chìm một nửa xuống đất. */
 function Storm({ y }: { y: RefObject<number> }) {
-  const m = useRef<InstancedMesh>(null), root = useRef<Group>(null), bolt = useRef<Group>(null), o = useMemo(() => new Object3D(), []);
+  const root = useRef<Group>(null), bolt = useRef<Group>(null);
   useFrame(({ clock }) => {
-    const e = clock.elapsedTime; if (root.current) root.current.position.y = y.current;
-    if (m.current) { for (let i = 0; i < 80; i++) { const a = i * 2.4 + e * 0.07, r = 3 + Math.sqrt(i / 80) * 27, s = 4 + ((i * 7) % 5); cyl(r, a, Math.sin(e * 1.2 + i) * 0.4, o.position); o.scale.set(s, s * 0.5, s); o.updateMatrix(); m.current.setMatrixAt(i, o.matrix); } m.current.instanceMatrix.needsUpdate = true; }
-    if (bolt.current) bolt.current.visible = Math.sin(e * 2.3) + Math.sin(e * 5.1) > 1.45;
-  });
-  return <group ref={root}><instancedMesh ref={m} args={[GEO.BALL, mat("#6b52b8", 0.16), 80]} frustumCulled={false} /><group ref={bolt}>{[0.6, 2.4, 4.3].map((a) => <Glow key={a} c="#d9c4ff" s={16} opacity={0.85} position={cyl(15, a, 1.5).toArray()} />)}</group></group>;
+    const e = clock.elapsedTime, seen = Math.min(1, Math.max(0, (y.current + 5.6) / 3.6));
+    if (root.current) {
+      root.current.position.y = y.current; root.current.rotation.y = e * 0.06; root.current.visible = seen > 0;
+      DARK.forEach((q, i) => { const s = root.current!.children[i] as Sprite; s.position.y = Math.max(q.p[1], q.s * 0.2 - 1.45 - y.current); s.material.opacity = 0.95 * seen; });
+    } if (bolt.current) bolt.current.visible = Math.sin(e * 2.3) + Math.sin(e * 5.1) > 1.45; });
+  return <group ref={root}>{DARK.map((q, i) => <Cloud key={i} s={q.s} k={i} c={["#565b74", "#6b7088", "#484c66"][i % 3]!} opacity={0.95} position={q.p} />)}<group ref={bolt}>{[0.6, 2.4, 4.3].map((a) => <Glow key={a} c="#dfe6ff" s={16} opacity={0.85} position={cyl(15, a, 1.5).toArray()} />)}</group></group>;
 }
 
-const Ground = () => <group><mesh geometry={GEO.TUBE} material={mat("#7fd069")} scale={[60, 1, 60]} position={[0, -1.95, 0]} /><mesh geometry={ROCKS[1]} material={mat("#a3775a")} scale={[29, 16, 29]} position={[0, -10.3, 0]} />{Array.from({ length: 16 }, (_, i) => { const p = cyl(16 + (i % 4) * 3, i * 0.42 + 0.2, -1.4); return <group key={i} position={[p.x, p.y, p.z]}><Tube c="#8a5a3c" s={[0.5, 1.6, 0.5]} position={[0, 0.7, 0]} /><Ball c={i % 3 ? "#45ad5b" : "#ff9fc0"} s={[2.8, 2.6, 2.8]} position={[0, 2.4, 0]} /></group>; })}</group>;
+/** Đồng cỏ quanh gốc cây đậu. */
+function Ground() {
+  const g = useMemo(() => ({
+    trees: ring(40, 19, 46, 4).map(({ x, z, i }): TreeAt => ({ x, z, s: 1.1 + ((i * 7) % 5) * 0.14, ...(i % 7 === 3 ? { k: 0, c: "#d9a3b4" } : {}) })), bushes: ring(18, 5, 30, 6).map(({ x, z, i }) => ({ p: [x, 0, z] as V3, s: 0.9 + (i % 3) * 0.3 })), tufts: ring(330, 4, 32, 9).map(({ x, z, i }) => ({ p: [x, 0, z] as V3, s: 0.8 + (i % 4) * 0.16 })), flowers: ring(110, 4, 26, 12).map(({ x, z }): V3 => [x, 0, z]), rocks: ring(9, 6, 28, 15).map(({ x, z, i }) => ({ p: [x, 0.1, z] as V3, s: [0.6 + (i % 3) * 0.35, 0.55, 0.6 + (i % 2) * 0.3] as V3 })),
+  }), []);
+  return <group position={[0, -1.45, 0]}><Land flat={34} amp={8} /><Mountains c="#cfe8f4" r={150} h={24} /><Trees at={g.trees} cast={false} /><Bushes at={g.bushes} /><Tufts at={g.tufts} /><Flowers at={g.flowers} /><Boulders at={g.rocks} /></group>;
+}
 /** Lâu đài mây ở đỉnh. */
-const Castle = ({ y }: { y: number }) => <group position={[0, y, 0]}><Ink w={0.12}>{[[0, 0, 13], [5, 2, 7], [-5, 1, 7.5], [1, -5, 7], [-1, 5, 7]].map(([x, z, s]) => <Ball key={`${x}${z}`} c="#ffffff" s={[s!, s! * 0.36, s! * 0.9]} position={[x!, -0.6, z!]} />)}{[[0, 0, 5.4, 1.7], [2.6, 0.6, 3.6, 1.1], [-2.6, 0.6, 3.8, 1.1], [0.4, 2.6, 2.8, 1.1]].map(([x, z, h, w]) => <group key={`${x}${z}`} position={[x!, 0, z!]}><Tube c="#fdf0ff" s={[w! * 2, h!, w! * 2]} position={[0, h! / 2, 0]} /><Tube c="#e6cffa" s={[w! * 2.3, 0.4, w! * 2.3]} position={[0, h!, 0]} /><Cone c="#7a5aff" s={[w! * 2.5, w! * 2.3, w! * 2.5]} position={[0, h! + w! * 1.3, 0]} /><Box c="#ffe08a" glow={1} s={[0.4, 0.8, w! * 2.06]} position={[0, h! * 0.62, 0]} /></group>)}</Ink><Glow c="#ffe6a8" s={26} opacity={0.4} position={[0, 4, 0]} /></group>;
+const CASTLE = (): Part[] => [[0, 0, 5.4, 1.7], [2.6, 0.6, 3.6, 1.1], [-2.6, 0.6, 3.8, 1.1], [0.4, 2.6, 2.8, 1.1]].flatMap(([x, z, h, w]): Part[] => [{ g: "TUBE", c: "#ffe3ee", m: "blocks", s: [w! * 2, h!, w! * 2], p: [x!, h! / 2, z!] }, { g: "TUBE", c: "#ffc2d6", m: "slab", s: [w! * 2.3, 0.34, w! * 2.3], p: [x!, h!, z!] }, { g: "CONE", c: "#5a6b8f", m: "roof", s: [w! * 2.5, w! * 2.3, w! * 2.5], p: [x!, h! + w! * 1.3, z!] }, { c: "#ffdf9e", glow: 0.9, s: [0.34, 0.8, w! * 2.04], p: [x!, h! * 0.62, z!] }]);
+const Castle = ({ y }: { y: number }) => <group position={[0, y, 0]}><Solid id="castle" parts={CASTLE} />{[[0, 0, 22], [5, 2, 13], [-5, 1, 14], [1, -5, 13], [-1, 5, 14]].map(([x, z, s], i) => <Cloud key={`${x}${z}`} s={s!} k={i} position={[x!, -1, z!]} />)}<Glow c="#ffe6b8" s={22} opacity={0.3} position={[0, 4, 0]} /></group>;
 
 interface Live { jump: { t: number; i: number } | null; want: number | null }
 function Scene({ p, g, live, sel, land, onTap }: { p: StageProps; g: Quest; live: RefObject<Live>; sel: number; land: (i: number) => void; onTap: (i: number) => void }) {
   const { camera, size } = useThree(), tall = size.width / size.height < 1, gap = tall ? 2.9 : 3.9;
   const climbs = useRef<{ lv: number; i: number }[]>([{ lv: 0, i: 1 }]), [trail, setTrail] = useState(climbs.current), here = trail[trail.length - 1]!, next = here.lv + 1;
-  const hero = useRef<Group>(null), lift = useRef<Group>(null), storm = useRef(-5), spark = useRef<SparkApi | null>(null), motion = useRef<OwlMotion>({ run: 0, air: false, mood: "idle" }), fall = useRef(-1), turn = useRef(here.lv * STEP), high = useRef(0), a = useMemo(() => new Vector3(), []), b = useMemo(() => new Vector3(), []), feet = useRef(padAt(0, 1, gap));
+  const hero = useRef<Group>(null), lift = useRef<Group>(null), storm = useRef(-5), spark = useRef<SparkApi | null>(null), motion = useRef<Motion>({ run: 0, air: false, mood: "idle" }), fall = useRef(-1), turn = useRef(here.lv * STEP), high = useRef(0), a = useMemo(() => new Vector3(), []), b = useMemo(() => new Vector3(), []), feet = useRef(padAt(0, 1, gap));
   useLayoutEffect(() => { if (camera instanceof PerspectiveCamera) { camera.fov = tall ? 68 : 50; camera.updateProjectionMatrix(); } }, [camera, tall]);
   // sang câu mới: nếu vừa nhảy đúng thì bệ đó thành chỗ đứng, tầng kế mọc lên
   const last = useRef<{ rid: string; i: number } | null>(null);
@@ -135,14 +147,14 @@ function Scene({ p, g, live, sel, land, onTap }: { p: StageProps; g: Quest; live
   });
   return (
     <>
-      <Sky look={skyFor(here.lv)} near={36} far={120} speed={0.9} /><Lights sky="#ffffff" ground="#a5d79a" />
+      <Sky look={skyFor(here.lv)} near={36} far={120} speed={0.9} /><Lights sky="#f2f7ff" ground={here.lv < 6 ? "#c2e89a" : "#c4b8f5"} area={16} />
       <group dispose={null}>
-        {here.lv < 6 && <Ground />}<Stalk /><group position={[0, RISE * 3.4, 0]}><Clouds n={9} r={26} y={2} /></group><group position={[0, RISE * 7, 0]}><Clouds n={9} r={30} y={3} /></group>
+        {here.lv < 6 && <Ground />}<Stalk /><group position={[0, RISE * 3.4, 0]}><Clouds n={9} r={34} y={2} spread={5} /></group><group position={[0, RISE * 7, 0]}><Clouds n={9} r={36} y={3} spread={5} night={here.lv >= 8} /></group>
         <Castle y={RISE * (p.total + 2.6)} /><Storm y={storm} />
-        {trail.map((s) => { const q = padAt(s.lv, s.i, gap); return <group key={s.lv} position={[q.x, q.y, q.z]} rotation={[0, s.lv * STEP, 0]} scale={gap < 3 ? 0.78 : 1}>{s.lv === 0 ? <Ink w={0.07}><Tube c="#b98a5a" s={[3.2, 1.8, 3.2]} position={[0, -0.92, 0]} /><Tube c="#e8c48e" s={[2.7, 0.1, 2.7]} position={[0, 0, 0]} /></Ink> : <PadBody kind={kindOf(s.lv)} c={PADS[s.i % 3]![0]} soft={PADS[s.i % 3]![1]} />}</group>; })}
+        {trail.map((s) => { const q = padAt(s.lv, s.i, gap); return <group key={s.lv} position={[q.x, q.y, q.z]} rotation={[0, s.lv * STEP, 0]} scale={gap < 3 ? 0.78 : 1}>{s.lv === 0 ? <Solid id="stump" parts={STUMP} /> : <PadBody kind={kindOf(s.lv)} c={PADS[s.i % 3]!} />}</group>; })}
         {p.round.options.map((o, i) => <Pad key={`${p.round.rid}-${o}-${next}`} p={p} g={g} i={i} lv={next} gap={gap} sel={sel === i} onTap={onTap} />)}
-        <group ref={hero}><Blob r={0.7} />{p.hopeArmed && <Glow c="#ffd35c" s={5} opacity={0.6} position={[0, 0.9, 0]} />}<Owl motion={motion} items={p.equipped} /><group position={[0.95, 0, -0.35]}><Pet items={p.equipped} /></group></group>
-        <group ref={lift} visible={false}><Ball c="#ffffff" s={[2.6, 0.9, 2]} position={[0, -0.4, 0]} /><Ball c="#f0eaff" s={[1.4, 0.9, 1.3]} position={[1, -0.35, 0.2]} /><Ball c="#f0eaff" s={[1.4, 0.9, 1.3]} position={[-1, -0.35, 0]} /></group>
+        <group ref={hero}><Blob r={0.55} />{p.hopeArmed && <Glow c="#ffd35c" s={5} opacity={0.6} position={[0, 0.9, 0]} />}<Person motion={motion} look={hero3d()} items={p.equipped} /><group position={[0.85, 0, -0.2]}><Pet items={p.equipped} /></group></group>
+        <group ref={lift} visible={false}><Cloud s={4.6} k={0} position={[0, -0.5, 0]} /><Cloud s={3.6} k={1} position={[0.4, -0.5, 0.5]} /></group>
         <Sparks api={spark} max={200} />
       </group>
     </>
@@ -171,10 +183,9 @@ export default function Beanstalk({ onLost, ...p }: StageProps & { onLost: () =>
   return (
     <div className="egs">
       <div ref={box} className={`eg-field eg3d ${g.done && !g.hit ? "shake" : ""} ${g.done && g.hit ? "flash" : ""} ${g.frozen ? "frozen" : ""}`}>
-        <Canvas flat dpr={startDpr()} camera={{ fov: 50, near: 0.3, far: 220, position: [0, 6, 20] }} gl={{ antialias: true }} aria-hidden>
+        <View camera={{ fov: 50, near: 0.3, far: 220, position: [0, 6, 20] }} onLost={onLost} aria-hidden>
           <Scene p={p} g={g} live={live} sel={sel} land={land} onTap={choose} />
-          <PerfGuard /><ContextGuard onLost={onLost} />
-        </Canvas>
+        </View>
         <StageOverlay p={p} g={g} bossKey="arcade.climb_boss" />
       </div>
       <StageControls p={p} g={g} choose={choose} label={t("arcade.climb_pick")} hint={t("arcade.climb_hint")} on={sel} />

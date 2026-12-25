@@ -38,6 +38,8 @@ export interface Life {
   touch: (place: string, word: string) => void;
   read: (place: string, article: string) => Promise<void>;
   act: (id: string) => Promise<LifeState>;
+  /** câu lệnh tiếng Anh Lucy vừa làm theo */
+  command: (text: string) => Promise<LifeState>;
   claim: (b: { kind: "DAILY" } | { kind: "STAMP"; zone: string }) => Promise<ClaimResult>;
   reload: () => Promise<void>;
 }
@@ -61,6 +63,7 @@ export function useLife(): Life {
     },
     read: async (place, article) => { if (on) putLife(await api<LifeState>("/api/life/touch", "POST", { place, words: [], article })); },
     act: async (id) => { const s = await api<LifeState>("/api/life/act", "POST", { act: id, key: newKey() }); putLife(s); return s; },
+    command: async (text) => { const s = await api<LifeState>("/api/life/command", "POST", { text, key: newKey() }); putLife(s); return s; },
     claim: async (b) => { const r = await api<ClaimResult>("/api/life/claim", "POST", b); putLife(r.state); return r; },
   }), [on, reload, v]);
 }

@@ -15,7 +15,7 @@ async function main() {
   const plan = JSON.parse(readFileSync(join(ROOT, "content/world/plan.json"), "utf8")) as WorldPlan;
   const emoji = JSON.parse(readFileSync(join(ROOT, "content/world/emoji.json"), "utf8")) as Record<string, string>;
   const byZone = Object.fromEntries(Object.entries(topics as Record<string, { words: { word: string }[] }>).map(([z, t]) => [z, t.words.map((w) => w.word.toLowerCase())]));
-  const want = new Set([...Object.values(plan.places).flat(), ...plan.actions, ...plan.foods, ...Object.values(byZone).flat()]);
+  const want = new Set([...Object.values(plan.places).flat(), ...plan.actions, ...plan.foods, ...(plan.feelings ?? []), ...Object.values(byZone).flat()]);
   const entries = new Map<string, WiktEntry[]>();
   for await (const line of createInterface({ input: createReadStream(join(OPEN, "viwiktionary.jsonl.gz")).pipe(createGunzip()), crlfDelay: Infinity })) {
     const hit = parseWiktLine(line, want);

@@ -27,14 +27,14 @@ export function Modal({ title, onClose, children, dismissible = true }: { title:
     <div className="modal-back" onMouseDown={(e) => { if (dismissible && e.target === e.currentTarget) onClose?.(); }}>
       <div ref={ref} className="modal pop" role="dialog" aria-modal="true" aria-label={title} tabIndex={-1}>
         {children}
-        {dismissible && onClose && <button className="underline text-sm muted mt-3 block mx-auto" onClick={onClose}>{t("common.close")}</button>}
+        {dismissible && onClose && <button className="underline text-sm font-bold muted mt-3 block mx-auto min-h-[44px] px-4" onClick={onClose}>{t("common.close")}</button>}
       </div>
     </div>
   );
 }
 
 export function Confetti() {
-  const colors = ["#22c55e", "#f59e0b", "#38bdf8", "#f472b6", "#a78bfa"];
+  const colors = ["var(--mint)", "var(--butter)", "var(--sky)", "var(--pink)", "var(--violet)"];
   return (
     <div className="confetti" aria-hidden style={{ position: "relative", height: 0 }}>
       {Array.from({ length: 18 }, (_, i) => <i key={i} style={{ left: `${(i * 37) % 100}%`, background: colors[i % colors.length], animationDelay: `${(i % 6) * 0.08}s` }} />)}

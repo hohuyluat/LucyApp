@@ -2,7 +2,7 @@
 import { forwardRef, type ButtonHTMLAttributes } from "react";
 import { t } from "@/i18n";
 
-type Variant = "primary" | "alt" | "purple" | "warn" | "bad" | "good";
+type Variant = "primary" | "alt" | "purple" | "warn" | "pink" | "bad" | "good";
 interface Props extends ButtonHTMLAttributes<HTMLButtonElement> { variant?: Variant; size?: "sm" | "md" | "lg"; block?: boolean; loading?: boolean }
 
 /** US-3.2 GameButton3D: nút nhấn 3D, vùng chạm ≥ 44px, trạng thái loading chặn bấm đúp. */

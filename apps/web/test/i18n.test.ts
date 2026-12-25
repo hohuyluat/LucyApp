@@ -1,11 +1,15 @@
+import { AVATARS, THEMES } from "@lucy/schemas";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { GRAMMAR_RULES } from "@lucy/content";
-import { LIFE_ACTS, NEEDS, QUIZ_KINDS, WEATHERS } from "@lucy/game-engine";
+import { EXAM_TASK_KINDS } from "@lucy/schemas";
+import { CRITERIA } from "@/lib/exam-score";
+import { COMMANDS, EXAM_SECTIONS, LIFE_ACTS, NEEDS, QUIZ_KINDS, WEATHERS } from "@lucy/game-engine";
 import { DECOR_SLOTS } from "@/server/db";
 import { ZONE_TABS } from "@/lib/zone-space";
 import { GAME_INFO } from "@/components/arcade/games";
+import { SAY_KEYS } from "@/lib/say-vi";
 import { allKeys, lookup, t } from "@/i18n";
 
 const SRC = join(__dirname, "../src");
@@ -25,6 +29,14 @@ const DYNAMIC: Record<string, string[]> = {
   "rarity.": ["COMMON", "RARE", "EPIC", "LEGENDARY"],
   "slot.": ["ALL", "OUTFIT", "FRAME", "PET", "NONE", "ROOM", ...DECOR_SLOTS],
   "life.act.": LIFE_ACTS.map((a) => a.id),
+  "life.cmd.": [...new Set(COMMANDS.map((c) => c.id)), "LOOK_window", "LOOK_mirror", "MAKE_cake", "MAKE_soup"],
+  "life.now.": ["SLEEP", "SIT", "LIE", "REST"],
+  "life.noun.": [...new Set(COMMANDS.flatMap((c) => (c.x ? [c.x] : [])))],
+  "life.say.": SAY_KEYS,
+  "life.fix.": ["SPELL", "SMALL", "VERB", "ARTICLE", "AN"],
+  "life.huh.": ["NOT_ENGLISH", "DONT", "UNKNOWN", "NEED_OBJECT", "NEED_VERB", "CANNOT", "UNSURE"],
+  "life.group.": ["HOUSE", "FOOD", "CARE", "MOVE", "FUN", "ASK"],
+  "life.fact.": ["tv", "radio", "lamp", "window", "refrigerator", "box", "door"],
   "life.kind.": [...QUIZ_KINDS],
   "life.need.": [...NEEDS],
   "life.part.": ["MORNING", "DAY", "EVENING", "NIGHT"],
@@ -38,6 +50,18 @@ const DYNAMIC: Record<string, string[]> = {
   "zone.rule.": GRAMMAR_RULES.map((r) => r.id),
   "sources.k_": ["ARTICLE", "PHOTO", "WORD"],
   "source.": ["PURCHASE", "LEVEL_UP", "WELCOME", "STREAK_MILESTONE", "ADMIN", "EVENT"],
+  "exam.sec.": [...EXAM_SECTIONS, "SPEAKING", "WRITING"],
+  "exam.desc.": [...EXAM_SECTIONS, "SPEAKING", "WRITING"],
+  "exam.how.P": ["1", "2", "3", "4", "5", "6", "7"],
+  "exam.kind.": [...EXAM_TASK_KINDS],
+  "exam.do.": [...EXAM_TASK_KINDS],
+  "exam.no_reward.": ["LATE", "LOW", "LIMIT"],
+  "exam.mic.": ["insecure", "unsupported", "denied"],
+  "exam.c.": [...new Set(Object.values(CRITERIA).flatMap((x) => x.map((c) => c.id)))],
+  "life.street.": ["EARLY", "PAST", "HUH"],
+  "folk.": ["oaq", "rps", "r1", "r2", "r3", "r4", "r5"],
+  "folk.lv": ["1", "2", "3"],
+  "style.": [...AVATARS, ...THEMES],
   "report.kinds.": ["WRONG_MEANING", "WRONG_AUDIO", "BAD_VIDEO", "TYPO", "OTHER"],
 };
 
@@ -59,7 +83,7 @@ describe("i18n (US-0.10)", () => {
     expect(missing).toEqual([]);
   });
   it("khóa nav/admin truyền qua biến cũng có đủ", () => {
-    for (const k of ["nav.play", "nav.shop", "nav.inventory", "nav.profile", "nav.leaderboard", "nav.admin", "nav.arcade", ...Object.values(GAME_INFO).flatMap((g) => [g.name, g.desc, g.play, ...g.rules, ...g.rules2d]), "arcade.boss_nest", "arcade.final_boss", "arcade.ship_boss", "arcade.climb_boss", "admin.nav.metrics", "admin.nav.lessons", "admin.nav.reports", "admin.nav.shop", "admin.nav.users", "admin.nav.feedback", "admin.nav.audit", "admin.nav.import"]) expect(lookup(k), k).toBeTruthy();
+    for (const k of ["nav.play", "nav.shop", "nav.inventory", "nav.profile", "nav.leaderboard", "nav.admin", "nav.arcade", "nav.exam", "exam.group_listening", "exam.group_reading", "exam.group_output", ...Object.values(GAME_INFO).flatMap((g) => [g.name, g.desc, g.play, ...g.rules, ...g.rules2d]), "arcade.boss_nest", "arcade.final_boss", "arcade.ship_boss", "arcade.climb_boss", "admin.nav.metrics", "admin.nav.lessons", "admin.nav.reports", "admin.nav.shop", "admin.nav.users", "admin.nav.feedback", "admin.nav.audit", "admin.nav.import"]) expect(lookup(k), k).toBeTruthy();
   });
   it("không còn chuỗi tiếng Việt viết thẳng trong component/trang (trừ src/content, i18n, test)", () => {
     const offenders: string[] = [];

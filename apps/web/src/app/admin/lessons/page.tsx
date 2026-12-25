@@ -5,7 +5,7 @@ import { t } from "@/i18n";
 import { api, ApiError } from "@/lib/api";
 
 interface Row { lesson_id: string; zone: string; difficulty: number; title_vi: string; state: "DRAFT" | "REVIEWED" | "PUBLISHED"; qa: "PASS" | "WARN" | "FAIL"; image_pct: number; audio_file_pct: number; clip_pct: number; open_reports: number }
-const QA_COLOR = { PASS: "#22c55e", WARN: "#f59e0b", FAIL: "#ef4444" } as const;
+const QA_COLOR = { PASS: "var(--brand)", WARN: "var(--warn)", FAIL: "var(--bad)" } as const;
 
 export default function LessonsAdmin() {
   const [rows, setRows] = useState<Row[] | null>(null);
@@ -54,7 +54,7 @@ export default function LessonsAdmin() {
       </div>
       {msg && <p role="status">{msg}</p>}
       {rows.length === 0 && <p className="card">{t("admin.lessons.empty")}</p>}
-      <div className="overflow-x-auto"><table className="w-full text-sm">
+      <div className="card overflow-x-auto !p-2"><table className="w-full text-sm">
         <thead><tr className="text-left"><th scope="col">ID</th><th scope="col">{t("admin.lessons.zone")}</th><th scope="col">{t("admin.lessons.title")}</th><th scope="col">{t("admin.lessons.state")}</th><th scope="col">QA</th><th scope="col">{t("admin.lessons.image")}</th><th scope="col">{t("admin.lessons.audio")}</th><th scope="col">{t("admin.lessons.clip")}</th><th scope="col">{t("admin.lessons.reports")}</th></tr></thead>
         <tbody>{list.map((r) => (
           <tr key={r.lesson_id} className="border-t" style={{ borderColor: "var(--line)" }}>

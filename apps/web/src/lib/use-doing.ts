@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { LifeAct } from "@lucy/game-engine";
 import { t } from "@/i18n";
-import type { Pose } from "@/components/three/Owl";
+import type { Pose } from "@/components/three/Person";
 import { ApiError } from "./api";
 import type { LifeWord } from "./life";
 import type { Life } from "./use-life";

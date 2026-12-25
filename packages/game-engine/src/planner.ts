@@ -280,6 +280,28 @@ export function buildStagePlan(input: PlanInput): Question[] {
   return result;
 }
 
+/**
+ * Phiên ôn tập: mỗi từ đến hạn một câu. Từ càng thuộc thì dạng câu càng khó: nhận ra nghĩa → nghe và điền vào câu → tự viết ra.
+ * Nhờ vậy "đã thuộc" nghĩa là dùng được từ, không chỉ nhìn quen.
+ */
+const REVIEW_BY_LEVEL: readonly WordQuestionType[][] = [
+  ["MEANING", "REVERSE", "LISTEN"],
+  ["LISTEN", "REVERSE", "CLOZE"],
+  ["CLOZE", "LISTEN", "BLOCKS"],
+  ["SPELL", "CLOZE", "BLOCKS"],
+];
+export function buildReviewPlan(input: { items: readonly { word: Word; level: number }[]; /** từ làm nhiễu thêm khi phiên quá ít từ */ fillers?: readonly Word[]; bank: ReadonlyMap<string, BankWord>; seed: number }): Question[] {
+  const rng = mulberry32(input.seed);
+  const ctx: BuildCtx = { lessonWords: [...input.items.map((x) => x.word), ...(input.fillers ?? [])], bank: input.bank, rng };
+  const questions = input.items.map(({ word, level }, i) => {
+    const order = REVIEW_BY_LEVEL[Math.min(REVIEW_BY_LEVEL.length - 1, Math.max(0, level))]!;
+    const cands = candidateTypes(word, ctx, order);
+    const type = order.map((_, j) => order[(i + j) % order.length]!).find((t) => cands.includes(t)) ?? "MEANING";
+    return { ...(builders[type](word, ctx) ?? builders.MEANING(word, ctx)!), qid: `r:${word.word_id}:${type}`, stage_idx: 0, is_review: true };
+  });
+  return shuffle(questions, rng);
+}
+
 export interface GradeResult {
   perQuestion: { qid: string; correct: boolean; word_id: string; is_review: boolean; type: QuestionType }[];
   correct: number;

@@ -38,9 +38,9 @@ export function checkOrigin(req: NextRequest): void {
   if (["GET", "HEAD", "OPTIONS"].includes(req.method)) return;
   const origin = req.headers.get("origin");
   if (!origin) throw new AppError("FORBIDDEN", "Thiếu Origin");
-  const allowed = new Set([env().APP_ORIGIN, req.nextUrl.origin]);
+  const allowed = new Set([env().APP_ORIGIN, ...env().APP_ORIGIN_EXTRA, req.nextUrl.origin]);
   // Dev mở qua IP LAN (điện thoại, máy khác): nextUrl.origin vẫn là localhost nên phải so với Host thật.
-  // Production chỉ tin APP_ORIGIN/nextUrl.
+  // Production chỉ tin APP_ORIGIN/APP_ORIGIN_EXTRA/nextUrl, không tin Host.
   const host = req.headers.get("host");
   if (env().NODE_ENV !== "production" && host) allowed.add(`http://${host}`);
   if (!allowed.has(origin)) throw new AppError("FORBIDDEN", "Origin không hợp lệ");

@@ -32,9 +32,9 @@ ok((await fetch(BASE + "/sw.js")).headers.get("cache-control")?.includes("no-cac
 
 console.log("xác thực & CSRF");
 const anon = new Client();
-for (const p of ["/api/me", "/api/zones", "/api/inventory", "/api/shop/items", "/api/feedback", "/api/leaderboard", "/api/admin/lessons", "/api/admin/metrics", "/api/me/export"]) ok((await anon.call(p)).status === 401, `GET ${p} khi chưa đăng nhập → 401`);
+for (const p of ["/api/me", "/api/zones", "/api/inventory", "/api/shop/items", "/api/feedback", "/api/leaderboard", "/api/admin/lessons", "/api/admin/metrics", "/api/me/export", "/api/exam", "/api/exam/tasks?mode=SPEAKING&minutes=10"]) ok((await anon.call(p)).status === 401, `GET ${p} khi chưa đăng nhập → 401`);
 const CS = await mk("csrf"); // dùng lại một người dùng (giới hạn đăng ký 10/giờ/IP)
-for (const [p, b] of [["/api/shop/purchase", { sku: "HAT_BOW", idempotency_key: "k-1234567890" }], ["/api/lessons/start", {}], ["/api/events", { events: [{ name: "shop_viewed" }] }], ["/api/reports", { word_id: "x", kind: "TYPO" }], ["/api/me/settings", { music: false }]] as const) {
+for (const [p, b] of [["/api/shop/purchase", { sku: "HAT_BOW", idempotency_key: "k-1234567890" }], ["/api/lessons/start", {}], ["/api/events", { events: [{ name: "shop_viewed" }] }], ["/api/reports", { word_id: "x", kind: "TYPO" }], ["/api/life/command", { text: "Sit down.", key: "k-1234567890" }], ["/api/me/settings", { music: false }]] as const) {
   const A = CS;
   ok((await A.c.call(p, p === "/api/me/settings" ? "PATCH" : "POST", b, { origin: "https://evil.example" })).status === 403, `POST ${p} với Origin lạ → 403`);
   const noOrigin = await fetch(BASE + p, { method: p === "/api/me/settings" ? "PATCH" : "POST", headers: { "content-type": "application/json", cookie: Object.entries(A.c.cookies).map(([k, v]) => `${k}=${v}`).join("; ") }, body: JSON.stringify(b) });
@@ -51,6 +51,12 @@ ok((await B.c.call("/api/lessons/claim-chest", "POST", { session_id: sa.session_
 const startB = (await B.c.call("/api/lessons/start", "POST", {})).json;
 ok(startB.session_id !== sa.session_id, "mỗi người có phiên riêng");
 ok((await B.c.call("/api/me")).json.id === B.id && (await B.c.call("/api/me")).json.email === B.email, "/api/me luôn là của chính mình");
+const ex = await A.c.call("/api/exam/start", "POST", { section: "P5", minutes: 10 });
+ok(ex.status === 200 && ex.json.sets.length > 0 && !/"(answer|note|why|evidence|key)"/.test(JSON.stringify(ex.json)), "đề phát về máy không kèm đáp án hay giải thích");
+ok((await B.c.call("/api/exam/finish", "POST", { run_id: ex.json.run_id, answers: [] })).status === 404, "B nộp bài thi của A → 404");
+const od = await A.c.call("/api/life/start", "POST", { kind: "ORDERS" });
+ok(od.status === 200 && od.json.orders.length > 0, "A bắt đầu thử thách ra lệnh");
+ok((await B.c.call("/api/life/finish", "POST", { run_id: od.json.run_id, answers: [] })).status === 404, "B nộp thử thách của A → 404");
 const aInv = (await A.c.call("/api/inventory")).json.items, bInv = (await B.c.call("/api/inventory")).json.items;
 ok(JSON.stringify(aInv.map((i: any) => i.sku).sort()) === JSON.stringify(bInv.map((i: any) => i.sku).sort()) && !JSON.stringify(bInv).includes(A.id), "kho đồ không lẫn dữ liệu người khác");
 ok(!JSON.stringify((await B.c.call("/api/me/export")).json).includes(A.email), "export của B không chứa dữ liệu của A");
@@ -90,6 +96,9 @@ const xss = await B.c.call("/api/me/settings", "PATCH", { display_name: "<svg on
 ok(xss.status === 200 && (await B.c.call("/api/me")).json.display_name === "<svg onload=X=1>", "tên ≤ 20 ký tự chứa HTML được lưu nguyên dạng chữ (thoát HTML ở lớp hiển thị)");
 ok((await B.c.call("/api/me/settings", "PATCH", { toeic_target: { $ne: null } })).status === 422, "NoSQL operator trong body bị từ chối (zod)");
 ok((await B.c.call("/api/auth/login", "POST", { email: { $gt: "" }, password: { $gt: "" } })).status === 422, "NoSQL injection ở login → 422");
+const say = (text: unknown, c = B.c) => c.call("/api/life/command", "POST", { text, key: `sec-${Date.now()}-${Math.random()}` });
+ok((await say({ $gt: "" })).status === 422 && (await say("x".repeat(5_000))).status === 422 && (await say("<img src=x onerror=alert(1)>")).status === 422, "lệnh cho Lucy: object, câu quá dài, HTML đều → 422");
+ok((await say("Sit down.", anon)).status === 401 && (await say("Sit down.")).status === 200, "lệnh cho Lucy: chưa đăng nhập → 401, câu đúng → 200");
 ok((await B.c.call("/api/events", "POST", { events: Array.from({ length: 21 }, () => ({ name: "shop_viewed" })) })).status === 422, "events: tối đa 20/lô");
 
 console.log("đối soát sau kiểm thử");

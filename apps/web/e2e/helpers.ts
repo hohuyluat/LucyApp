@@ -35,8 +35,8 @@ export async function loginUI(page: Page, email: string, o: { expectSuccess?: bo
   await page.getByLabel("Email").fill(email);
   await page.getByLabel(/Mật khẩu/).fill(PASSWORD);
   await page.getByRole("button", { name: "Đăng nhập", exact: true }).click();
-  // chờ phiên sẵn sàng: nếu điều hướng ngay sẽ hủy request đăng nhập đang bay
-  if (o.expectSuccess !== false) await expect(page.getByRole("heading", { name: "Chọn vùng học" })).toBeVisible();
+  // chờ phiên sẵn sàng (có thanh điều hướng): nếu điều hướng ngay sẽ hủy request đăng nhập đang bay. Không chờ thị trấn 3D ở đây: máy vẽ bằng CPU phải biên dịch shader 5–12 giây, ca nào cần thì tự chờ
+  if (o.expectSuccess !== false) await expect(page.getByRole("navigation", { name: "Điều hướng chính" }).first()).toBeVisible();
 }
 
 /** Lấy lại kế hoạch câu hỏi giống hệt UI (cùng seed) để trả lời đúng một cách tất định. */

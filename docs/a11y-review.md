@@ -6,10 +6,12 @@
 Công khai: `/`, `/terms`, `/privacy`, `/virtual-items`, `/cookies`, `/contact`, `/sources`, `/forgot-password`, `/offline`.
 Sau đăng nhập: trang chính (bản đồ vùng), `/shop`, `/inventory`, `/profile`.
 
+Luyện đề, ôn tập, nhà Lucy, phòng chủ đề, khu giải trí và trang quản trị cũng có quét axe trong file test riêng (`exam`, `review`, `house`, `life`, `arcade`, `admin`). Giao diện đổi bảng màu ngày 2026-12-25: **phải chạy lại toàn bộ** rồi mới coi là đạt.
+
 ## Lỗi tìm thấy và đã sửa nhờ quét này
 1. `/contact`: liên kết `mailto` chỉ phân biệt bằng màu (axe `link-in-text-block`) → liên kết trong văn bản luôn gạch chân.
 2. Bản đồ vùng: `aria-label` của nút không chứa chữ hiển thị (axe `label-content-name-mismatch`, WCAG 2.5.3) → bỏ `aria-label`, chữ đọc được lấy từ nội dung + mô tả `sr-only`.
-3. Nút nguy hiểm đỏ (`.btn3d.bad`): tương phản chữ trắng chưa đủ AA → đổi `#dc2626` (4,8:1).
+3. Nút nguy hiểm đỏ (`.btn3d.bad`): tương phản chữ trắng chưa đủ AA → đổi sang đỏ đậm hơn, đạt ≥ 4,5:1.
 4. Công tắc "Giảm hiệu ứng chuyển động" không đổi trạng thái ngay (đợi server) → cập nhật lạc quan, hoàn lại nếu lỗi.
 
 ## Kiểm tra hành vi (Playwright)
@@ -23,6 +25,7 @@ Sau đăng nhập: trang chính (bản đồ vùng), `/shop`, `/inventory`, `/pr
 - **Axe không thay thế kiểm thủ công.** Chưa thử bằng trình đọc màn hình thật (NVDA/VoiceOver/TalkBack).
 - Axe mới quét các trang tĩnh sau đăng nhập; **chưa quét màn hình đang chơi** (Thẻ Thử Thách, 4 mini-game, Rương, modal lên level) — Playwright chơi được các màn này, chỉ chưa gắn quét axe vào từng bước (A11Y-1).
 - Tương phản của trạng thái hover/disabled/focus và trên nền động chưa đo từng cặp; chữ phóng 200% chưa kiểm (A11Y-2).
+- Clip ti vi trong nhà Lucy chưa có phụ đề; thẻ video ẩn với trình đọc màn hình.
 - Phụ đề video: có bản En/Vi và chuyển Ẩn/Hiện; không có caption chính thức của YouTube trong iframe (không kiểm soát được).
 - Bàn phím trong mini-game BLOCKS (ghép khối): thao tác bằng Tab+Enter chạy được vì là `button`, chưa có phím tắt.
 

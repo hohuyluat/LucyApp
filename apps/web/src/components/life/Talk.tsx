@@ -11,13 +11,27 @@ import { useSession } from "@/components/SessionProvider";
 import { GameButton } from "@/components/ui/GameButton";
 import { Icon } from "@/components/ui/Icon";
 import { LevelUpModal } from "@/components/LevelUpModal";
+import { Chat } from "./Chat";
 import { Reward } from "./Reward";
 
+interface TalkProps { npc: string; place: string; /** mở là nói luôn (vừa chạm vào người ấy) */ auto?: boolean; /** ai đang nói, để cảnh 3D diễn */ onSpeaker?: (who: "npc" | "you" | null) => void }
+/** Hai cách nói chuyện: theo kịch bản (có điểm và Xu) hoặc tự ghép câu hỏi. */
+export function Talk(p: TalkProps) {
+  const [free, setFree] = useState(false);
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="talk-modes" role="group" aria-label={t("life.chat.mode")}>
+        {[false, true].map((v) => <button key={String(v)} type="button" aria-pressed={free === v} onClick={() => setFree(v)}>{t(v ? "life.chat.free" : "life.chat.script")}</button>)}
+      </div>
+      {free ? <Chat npc={p.npc} onSpeaker={p.onSpeaker} /> : <Scripted {...p} />}
+    </div>
+  );
+}
 /**
  * Nói chuyện với một cư dân: người ấy nói tiếng Anh, người chơi thấy ý cần nói bằng tiếng Việt và chọn đúng câu tiếng Anh.
  * Phản hồi ngay ở máy; điểm và thưởng do server chấm lại khi xong.
  */
-export function Talk({ npc, place, auto = false, onSpeaker }: { npc: string; place: string; /** mở là nói luôn (vừa chạm vào người ấy) */ auto?: boolean; /** ai đang nói, để cảnh 3D diễn */ onSpeaker?: (who: "npc" | "you" | null) => void }) {
+function Scripted({ npc, place, auto = false, onSpeaker }: TalkProps) {
   const { me, refresh } = useSession(), name = npcById(npc)?.name ?? npc;
   const [run, setRun] = useState<TalkStart | null>(null), [at, setAt] = useState(0), [picks, setPicks] = useState<Record<string, string>>({});
   const [vi, setVi] = useState(false), [done, setDone] = useState<LifeResult | null>(null), [err, setErr] = useState(""), [busy, setBusy] = useState(false), [level, setLevel] = useState(false);

@@ -1,15 +1,15 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { ObjectId } from "mongodb";
-import { gameClock, LIFE_ACTS, localDate, NPCS, scenesFor, WEATHER_MS } from "@lucy/game-engine";
+import { commandOf, COMMANDS, gameClock, keyOf, LIFE_ACTS, localDate, NPCS, STREET, streetById, scenesFor, WEATHER_MS } from "@lucy/game-engine";
 import { DEFAULT_CONFIG } from "@lucy/schemas";
-import { lifeAct, lifeClaim, lifeFinish, lifeStart, lifeState, lifeTouch, lifeWorld } from "@/server/life";
+import { lifeAct, lifeClaim, lifeCommand, lifeFinish, lifeStart, lifeState, lifeTouch, lifeWorld } from "@/server/life";
 import { BANK_WORDS, quizItems, roomVocabulary, WORLD, WORLD_LESSON, worldCredits, worldWord } from "@/server/world";
 import { arcadeInfo, finishArcade, startArcade } from "@/server/arcade";
 import { exportData } from "@/server/account";
 import { TOPICS } from "@/server/topics";
 import { reconcileWallets } from "@/server/wallet";
 import type { Database } from "@/server/db";
-import type { QuizStart, TalkStart } from "@/lib/life";
+import type { OrdersStart, QuizStart, StreetStart, TalkStart } from "@/lib/life";
 import { dropTestDb, makeTestDb, makeUser } from "./helpers";
 
 const ZONES = DEFAULT_CONFIG.zones.map((z) => z.zone_id);
@@ -18,7 +18,7 @@ beforeAll(async () => { db = await makeTestDb({ lessons: true }); });
 afterAll(async () => { await dropTestDb(db); });
 const coins = async (id: ObjectId) => (await db.c.users.findOne({ _id: id }))!.wallet.coins;
 let k = 0; const key = () => `test-key-${++k}`;
-const right = (s: TalkStart | QuizStart) => (s.kind === "TALK" ? s.turns.filter((t) => t.who === "you").map((t) => ({ qid: t.qid, value: t.en })) : s.questions.map((q) => ({ qid: q.qid, value: q.answer })));
+const right = (s: TalkStart | QuizStart | OrdersStart | StreetStart) => (s.kind === "STREET" ? streetById(s.scene)!.steps.map((x, i) => ({ qid: String(i + 1), value: x.say })) : s.kind === "ORDERS" ? s.orders.map((o) => ({ qid: o.qid, value: commandOf(o.id, o.x)!.say })) : s.kind === "TALK" ? s.turns.filter((t) => t.who === "you").map((t) => ({ qid: t.qid, value: t.en })) : s.questions.map((q) => ({ qid: q.qid, value: q.answer })));
 
 describe("nội dung của thế giới sống", () => {
   it("mọi từ, câu ví dụ và câu thoại đều có nguồn mở do người viết", () => {
@@ -73,6 +73,32 @@ describe("API thế giới sống", () => {
     expect((await lifeState(db, u._id)).today.act).toBe(1);
     expect(await reconcileWallets(db)).toEqual([]);
   });
+  it("ra lệnh bằng tiếng Anh: server tự hiểu câu, áp đúng việc một lần dù gửi song song; câu lạ thì từ chối", async () => {
+    const u = await makeUser(db), was = (await lifeState(db, u._id)).needs, id = key();
+    const all = await Promise.all(Array.from({ length: 5 }, () => lifeCommand(db, u._id, { text: "please eat the bannana", key: id })));
+    const gain = commandOf("EAT", "banana")!.effect.food!;
+    for (const s of all) expect(s.needs.food).toBeCloseTo(was.food + gain, 0);
+    expect(await db.c.life_runs.countDocuments({ user_id: u._id, kind: "ACT" })).toBe(1);
+    const s = await lifeCommand(db, u._id, { text: "Turn on the TV.", key: key() });
+    expect(s.today).toMatchObject({ act: 2 }); expect(s.today.words).toBeGreaterThanOrEqual(4);
+    expect(await coins(u._id)).toBe(0);
+    for (const text of ["ăn chuối", "eat the sofa", "asdf qwer"]) await expect(lifeCommand(db, u._id, { text, key: key() }), text).rejects.toMatchObject({ code: "VALIDATION" });
+    // mọi từ trong câu lệnh đều có thẻ nghĩa
+    expect([...new Set(COMMANDS.flatMap((c) => c.words))].filter((w) => !worldWord(w))).toEqual([]);
+  });
+  it("thử thách ra lệnh: chấm theo ý câu ở server, thưởng một lần khi nộp song song, từ sai vào lịch ôn", async () => {
+    const u = await makeUser(db), s = await lifeStart(db, u._id, { kind: "ORDERS" }, new Date(), 11) as OrdersStart, n = DEFAULT_CONFIG.life.order_questions;
+    expect(s.orders).toHaveLength(n); expect(new Set(s.orders.map(keyOf)).size).toBe(n);
+    const answers = right(s).map((a, i) => (i === 0 ? { ...a, value: "I don't know" } : { ...a, value: `Please ${a.value.toLowerCase()}` }));
+    const all = await Promise.all(Array.from({ length: 5 }, () => lifeFinish(db, u._id, { run_id: s.run_id, answers })));
+    expect(all.filter((r) => !r.replayed)).toHaveLength(1);
+    expect(all[0]).toMatchObject({ kind: "ORDERS", correct: n - 1, total: n, rewarded: true, coins_gained: (n - 1) * DEFAULT_CONFIG.life.coins_per_correct });
+    expect(all[0]!.results[0]).toMatchObject({ correct: false, answer: commandOf(s.orders[0]!.id, s.orders[0]!.x)!.say });
+    expect(await coins(u._id)).toBe((n - 1) * DEFAULT_CONFIG.life.coins_per_correct); expect((await lifeState(db, u._id)).today.act).toBe(1);
+    expect(await db.c.user_word_progress.countDocuments({ user_id: u._id })).toBeGreaterThan(0);
+    const other = await makeUser(db); await expect(lifeFinish(db, other._id, { run_id: s.run_id, answers })).rejects.toMatchObject({ code: "NOT_FOUND" });
+    expect(await reconcileWallets(db)).toEqual([]);
+  });
   it("nhu cầu giảm theo thời gian và sang ngày mới thì làm lại mục tiêu", async () => {
     const u = await makeUser(db), now = new Date();
     await lifeAct(db, u._id, { act: "SLEEP", key: key() }, now);
@@ -103,6 +129,19 @@ describe("API thế giới sống", () => {
     const all = await Promise.all(runs.map((s) => lifeFinish(db, u._id, { run_id: s.run_id, answers: right(s) })));
     expect(all.filter((r) => r.rewarded)).toHaveLength(max);
     expect((await lifeState(db, u._id)).rewarded_left).toBe(0);
+    expect(await reconcileWallets(db)).toEqual([]);
+  });
+  it("tình huống ngoài phố: server chấm lại từng bước, nộp song song chỉ trả một lần, câu bẫy không được điểm, xoay vòng", async () => {
+    const u = await makeUser(db), before = await coins(u._id), s = await lifeStart(db, u._id, { kind: "STREET" }) as StreetStart;
+    expect(s.scene).toBe(STREET[0]!.id);
+    const all = await Promise.all([1, 2, 3, 4].map(() => lifeFinish(db, u._id, { run_id: s.run_id, answers: right(s) })));
+    expect(all.filter((r) => !r.replayed)).toHaveLength(1); for (const r of all) expect(r).toMatchObject({ kind: "STREET", correct: 4, total: 4, rewarded: true });
+    expect(await coins(u._id) - before).toBe(all[0]!.coins_gained); expect(await db.c.wallet_transactions.countDocuments({ user_id: u._id, type: "EARN_LIFE" })).toBe(1);
+    const n = await lifeStart(db, u._id, { kind: "STREET" }) as StreetStart; expect(n.scene).toBe(STREET[1]!.id);
+    const p = await lifeStart(db, u._id, { kind: "STREET", scene: "CROSS" }) as StreetStart, steps = STREET[0]!.steps;
+    const r = await lifeFinish(db, u._id, { run_id: p.run_id, answers: [{ qid: "1", value: STREET[0]!.traps[0]!.say }, { qid: "1", value: steps[0]!.say }, { qid: "2", value: steps[3]!.say }, { qid: "3", value: steps[2]!.say }] });
+    expect(r.results.map((x) => x.correct)).toEqual([false, false, true, false]); expect(r.results[0]!.answer).toBe(steps[0]!.say);
+    await expect(lifeStart(db, u._id, { kind: "STREET", scene: "???" })).rejects.toMatchObject({ code: "NOT_FOUND" });
     expect(await reconcileWallets(db)).toEqual([]);
   });
   it("làm sai từ trong đề thì từ đó phải ôn lại; làm đúng nhiều lần trong ngày không lên bậc", async () => {

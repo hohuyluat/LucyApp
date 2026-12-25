@@ -3,6 +3,7 @@ import { addDays, effectiveStreak, levelTitle, localDate, unlockedZoneIds, xpPro
 import type { Database } from "./db";
 import { getConfig } from "./config";
 import { getUser } from "./users";
+import { studyStats } from "./review";
 
 /** GET /api/me: hồ sơ, ví, level/xp, streak hiệu lực, trần Xu hôm nay, vật phẩm đang mặc. */
 export async function buildMe(database: Database, userId: ObjectId, now = new Date()) {
@@ -75,9 +76,10 @@ export async function buildHome(database: Database, userId: ObjectId, now = new 
     { $project: { n: { $size: "$lessons" } } },
   ]).toArray();
   const playedBy = new Map(played.map((p) => [p._id, p.n]));
-  const me = await buildMe(database, userId, now);
+  const [me, study] = await Promise.all([buildMe(database, userId, now), studyStats(database, userId, now)]);
   return {
     me,
+    study,
     week,
     zones: zones.zones.map((z) => ({ ...z, played: Math.min(playedBy.get(z.zone_id) ?? 0, z.lesson_count) })),
     in_progress: zones.in_progress,

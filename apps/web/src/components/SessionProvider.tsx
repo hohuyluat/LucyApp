@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import { t } from "@/i18n";
 import { api, ApiError, type Me } from "@/lib/api";
 import { configureEvents } from "@/lib/events";
+import { applyStyle, restoreStyle } from "@/lib/style";
 import { Auth } from "./Auth";
 import { Onboarding } from "./Onboarding";
 import { GameButton } from "./ui/GameButton";
@@ -21,10 +22,10 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
   const [onStage, setOnStage] = useState(false);
 
   const refresh = useCallback(async () => {
-    try { setMe(await api<Me>("/api/me")); setErr(""); }
+    try { const m = await api<Me>("/api/me"); applyStyle(m.settings); setMe(m); setErr(""); }
     catch (e) { if (e instanceof ApiError && e.status === 401) setMe(null); else setErr(e instanceof ApiError ? e.message : t("common.network_error")); }
   }, []);
-  useEffect(() => { void refresh(); }, [refresh]);
+  useEffect(() => { restoreStyle(); void refresh(); }, [refresh]);
   // Máy chủ/DB chưa sẵn sàng (vừa khởi động…): tự thử lại sau vài giây thay vì để người dùng kẹt ở màn hình lỗi
   useEffect(() => { if (me !== undefined || !err) return; const id = setTimeout(() => void refresh(), 4000); return () => clearTimeout(id); }, [me, err, refresh]);
   useEffect(() => {

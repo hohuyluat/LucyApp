@@ -1,6 +1,13 @@
 /** Âm thanh game tổng hợp bằng WebAudio (không tải file). Chỉ phát sau thao tác của người dùng (NFR-15). */
 export type Sfx = "right" | "wrong" | "done" | "chest" | "hit" | "miss" | "boss" | "freeze" | "win" | "combo" | "shield" | "star" | "crash" | "tick" | "go" | "crack" | "whoosh" | "coin";
-let ctx: AudioContext | null = null;
+let shared: AudioContext | null = null;
+/** Bộ phát âm dùng chung (tiếng sinh hoạt trong nhà ở foley.ts cũng dùng). */
+export function audio(): AudioContext | null {
+  if (typeof window === "undefined" || !window.AudioContext) return null;
+  shared ??= new AudioContext();
+  void shared.resume();
+  return shared;
+}
 
 const TONES: Record<Sfx, [freq: number, at: number, dur: number, type: OscillatorType][]> = {
   right: [[660, 0, 0.09, "sine"], [990, 0.08, 0.16, "sine"]],
@@ -25,8 +32,7 @@ const TONES: Record<Sfx, [freq: number, at: number, dur: number, type: Oscillato
 
 export function playSfx(name: Sfx, enabled = true): void {
   if (!enabled || typeof window === "undefined" || !window.AudioContext) return;
-  ctx ??= new AudioContext();
-  void ctx.resume();
+  const ctx = audio()!;
   for (const [freq, at, dur, type] of TONES[name]) {
     const osc = ctx.createOscillator(), gain = ctx.createGain(), t0 = ctx.currentTime + at;
     osc.type = type;

@@ -26,6 +26,10 @@ export async function initDatabase({ db, c }: Database): Promise<void> {
   await c.life_runs.createIndex({ user_id: 1, started_at: -1 });
   await c.life_runs.createIndex({ user_id: 1, act_key: 1 }, { unique: true, partialFilterExpression: { act_key: { $type: "string" } }, name: "one_act_per_key" });
   await c.life_runs.createIndex({ started_at: 1 }, { expireAfterSeconds: 90 * 86400 });
+  await c.review_runs.createIndex({ user_id: 1, started_at: -1 });
+  await c.review_runs.createIndex({ started_at: 1 }, { expireAfterSeconds: 90 * 86400 });
+  await c.exam_runs.createIndex({ user_id: 1, started_at: -1 });
+  await c.exam_runs.createIndex({ started_at: 1 }, { expireAfterSeconds: 180 * 86400 });
   await c.wallet_transactions.createIndex({ idempotency_key: 1 }, { unique: true });
   await c.wallet_transactions.createIndex({ user_id: 1, created_at: -1 });
   await c.shop_items.createIndex({ sku: 1 }, { unique: true });

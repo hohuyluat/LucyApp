@@ -129,7 +129,7 @@ export function EggShooter(p: StageProps) {
                   <b lang="en" className="egg-word">{o}</b>
                 </div>
                 {ok && hit && <Burst colors={[shell, "#fff", "#ffd35c"]} n={12} spread={110} reduced={reduced} />}
-                {bad && <Burst colors={[shell, "#6b2540", "#222"]} n={8} spread={80} reduced={reduced} size={10} />}
+                {bad && <Burst colors={[shell, "#c02447", "#ffc2cd"]} n={8} spread={80} reduced={reduced} size={10} />}
                 {ok && hit && <b className="fx-pop gold" aria-hidden>+{step?.gained}{step?.hope_placed ? " ×2" : ""}</b>}
               </div>
             );

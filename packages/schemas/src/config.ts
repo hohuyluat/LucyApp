@@ -81,6 +81,8 @@ export const FlagsSchema = z.object({
   life_enabled: z.boolean().default(true),
   /** thị trấn và game 3D (docs/07); tắt → mọi người dùng bản 2D */
   world3d_enabled: z.boolean().default(true),
+  /** luyện đề theo Part, Nói và Viết (docs/09) */
+  exam_enabled: z.boolean().default(true),
 });
 export type Flags = z.infer<typeof FlagsSchema>;
 
@@ -114,6 +116,8 @@ export const LifeSchema = z.object({
   happy_bonus_xp: z.number().int().nonnegative(),
   rewarded_runs_per_day: z.number().int().nonnegative(),
   quiz_questions: z.number().int().min(3).max(10),
+  /** số câu trong một thử thách ra lệnh bằng tiếng Anh */
+  order_questions: z.number().int().min(3).max(10).default(5),
   /** từ mới chạm vào được đưa vào lịch ôn mỗi ngày, tối đa */
   new_words_per_day: z.number().int().nonnegative(),
   prices: z.object({ meal: z.number().int().nonnegative(), drink: z.number().int().nonnegative() }),
@@ -124,11 +128,49 @@ export const LifeSchema = z.object({
 });
 export type LifeConfig = z.infer<typeof LifeSchema>;
 export const DEFAULT_LIFE: LifeConfig = {
-  need_decay_per_hour: 6, xp_per_correct: 6, coins_per_correct: 2, happy_bonus_xp: 5, rewarded_runs_per_day: 8, quiz_questions: 5, new_words_per_day: 15,
+  need_decay_per_hour: 6, xp_per_correct: 6, coins_per_correct: 2, happy_bonus_xp: 5, rewarded_runs_per_day: 8, quiz_questions: 5, order_questions: 5, new_words_per_day: 15,
   prices: { meal: 8, drink: 4 }, room: { read: 1, hear: 5, quiz: 3, talk: 1, coins: 30 }, stamp_gift: "ROOM_TROPHY", daily: { talk: 2, words: 5, act: 3, coins: 15 },
 };
 
+/** Ôn tập ngắt quãng (docs/09): độ dài phiên, thưởng và ngưỡng "đang dồn từ". */
+export const ReviewSchema = z.object({
+  session_words: z.number().int().min(5).max(50),
+  xp_per_correct: z.number().int().nonnegative(),
+  coins_per_correct: z.number().int().nonnegative(),
+  /** đúng ít nhất chừng này từ đến hạn thì phiên ôn giữ được chuỗi ngày */
+  streak_min_correct: z.number().int().min(1),
+  /** số từ QUÁ hạn (bỏ lỡ từ hôm trước) chạm mốc này: ưu tiên ôn, thế giới sống ngừng thêm từ mới.
+   *  Không tính từ đến hạn hôm nay: học đều 15 từ/ngày thì mỗi ngày vẫn có khoảng 70 từ tới lượt */
+  behind_at: z.number().int().min(1),
+  /** mục tiêu từ mới mỗi ngày (một bài học = 15 từ) */
+  new_words_goal: z.number().int().min(1),
+});
+export type ReviewConfig = z.infer<typeof ReviewSchema>;
+export const DEFAULT_REVIEW: ReviewConfig = { session_words: 20, xp_per_correct: 5, coins_per_correct: 1, streak_min_correct: 5, behind_at: 40, new_words_goal: 15 };
+
+/** Luyện đề (docs/09): các mức thời gian, nhịp làm bài từng Part và thưởng. */
+export const ExamConfigSchema = z.object({
+  minutes: z.array(z.number().int().min(5).max(120)).min(1),
+  /** giây cho mỗi câu, theo Part: quyết định một lượt có bao nhiêu câu */
+  seconds: z.record(z.enum(["1", "2", "3", "4", "5", "6", "7"]), z.number().int().min(5).max(300)),
+  /** nộp trễ hơn hạn quá chừng này giây thì vẫn chấm nhưng không có thưởng */
+  grace_seconds: z.number().int().nonnegative(),
+  xp_per_correct: z.number().int().nonnegative(),
+  coins_per_correct: z.number().int().nonnegative(),
+  /** đúng từ chừng này phần trăm mới có thưởng: chọn bừa không cày được */
+  reward_min_percent: z.number().int().min(0).max(100),
+  rewarded_runs_per_day: z.number().int().nonnegative(),
+  streak_min_correct: z.number().int().min(1),
+});
+export type ExamConfig = z.infer<typeof ExamConfigSchema>;
+export const DEFAULT_EXAM: ExamConfig = {
+  minutes: [10, 15, 20], seconds: { "1": 25, "2": 20, "3": 35, "4": 35, "5": 25, "6": 35, "7": 60 },
+  grace_seconds: 60, xp_per_correct: 4, coins_per_correct: 1, reward_min_percent: 40, rewarded_runs_per_day: 6, streak_min_correct: 5,
+};
+
 export const AppConfigSchema = z.object({
+  exam: ExamConfigSchema.default(DEFAULT_EXAM),
+  review: ReviewSchema.default(DEFAULT_REVIEW),
   life: LifeSchema.default(DEFAULT_LIFE),
   arcade: ArcadeSchema,
   economy: EconomySchema,
@@ -202,8 +244,10 @@ export const DEFAULT_CONFIG: AppConfig = {
     { zone_id: "INTERVIEW", name_vi: "Phỏng vấn", min_level: 15 },
     { zone_id: "TOEIC", name_vi: "Ôn TOEIC chung", min_level: 1 },
   ],
-  flags: { shop_enabled: true, arena_enabled: false, leaderboard_enabled: false, payments_enabled: false, arcade_enabled: true, life_enabled: true, world3d_enabled: true },
+  flags: { shop_enabled: true, arena_enabled: false, leaderboard_enabled: false, payments_enabled: false, arcade_enabled: true, life_enabled: true, world3d_enabled: true, exam_enabled: true },
   life: DEFAULT_LIFE,
+  review: DEFAULT_REVIEW,
+  exam: DEFAULT_EXAM,
   arcade: { lives: 3, rounds: 10, xp_per_correct: 6, coins_per_correct: 2, rewarded_runs_per_day: 5 },
   access: {
     registration_open: true,

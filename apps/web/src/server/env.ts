@@ -6,6 +6,8 @@ const EnvSchema = z.object({
   MONGODB_DB: z.string().min(1).default("lucyapp"),
   JWT_SECRET: z.string().min(32, "JWT_SECRET phải dài ≥ 32 ký tự"),
   APP_ORIGIN: z.string().url().default("http://localhost:3000"),
+  /** địa chỉ khác cũng được mở app (cách nhau bằng dấu phẩy), vd IP LAN khi tự chạy ở nhà. Trên domain thật để trống. */
+  APP_ORIGIN_EXTRA: z.string().default("").transform((s) => s.split(",").map((x) => x.trim()).filter(Boolean)).pipe(z.array(z.string().url().transform((u) => new URL(u).origin))),
   NODE_ENV: z.string().default("development"),
 });
 export type Env = z.infer<typeof EnvSchema>;
