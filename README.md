@@ -2,6 +2,8 @@
 
 Game học tiếng Anh/TOEIC cho người Việt: chơi vô hạn, mỗi bài 15 từ lấy ngẫu nhiên từ kho nội dung dựng sẵn, XP → Level (tối đa 30), Xu → cửa hàng vật phẩm. **Không dùng AI** trong sản phẩm lẫn lúc dựng nội dung (CI chặn).
 
+![Thị trấn 3D của Lucy: ghép từ tiếng Anh để giúp cụ bà qua đường](docs/images/lucy-town.webp)
+
 ## Chạy thử
 ```
 pnpm i && pnpm play                       # MỘT LỆNH: cài deps, tạo .env.local, bật Mongo (docker), nạp dữ liệu, chạy dev và mở khi sẵn sàng
